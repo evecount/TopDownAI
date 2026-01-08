@@ -32,6 +32,8 @@ const GenerateModifiedRecipeAndImageOutputSchema = z.object({
     .describe(
       "A new top-down flat-lay image of the modified dish, as a data URI that must include a MIME type and use Base64 encoding."
     ),
+  isFood: z.boolean().describe("Whether or not the image appears to be food."),
+  funnyErrorMessage: z.string().optional().describe("A funny error message if the image is not food.")
 });
 export type GenerateModifiedRecipeAndImageOutput = z.infer<
   typeof GenerateModifiedRecipeAndImageOutputSchema
@@ -43,82 +45,71 @@ export async function generateModifiedRecipeAndImage(
   return generateModifiedRecipeAndImageFlow(input);
 }
 
-const recipePrompt = ai.definePrompt({
-  name: 'generateModifiedRecipePrompt',
-  input: {
-    schema: GenerateModifiedRecipeAndImageInputSchema
-  },
-  output: {
-    schema: z.object({
-        recipe: z.string().describe('The detailed recipe for the modified dish, formatted in Markdown with ingredients and steps.')
-    })
-  },
-  prompt: `You are an expert chef who specializes in adapting recipes for various dietary needs.
-
-  Analyze the provided image of a food dish. Based on the image and the required dietary modifications, create a new recipe.
-  
-  The dietary modifications are: {{{dietaryModifications}}}.
-  
-  Your generated recipe should be:
-  1. For the dish you see in the image, but adapted to fit the dietary requirements.
-  2. Formatted clearly in Markdown with a title, a list of ingredients, and numbered steps for the instructions.
-  3. Delicious and practical.
-  
-  Image of the dish: {{media url=photoDataUri}}`,
-});
-
-const imagePrompt = ai.definePrompt({
-    name: 'generateModifiedImagePrompt',
+const mainPrompt = ai.definePrompt({
+    name: 'generateModifiedRecipeAndImagePrompt',
     input: {
-        schema: GenerateModifiedRecipeAndImageInputSchema
+      schema: GenerateModifiedRecipeAndImageInputSchema,
     },
     output: {
-        schema: z.object({
-            image: z.string().describe("A new top-down flat-lay image of the modified dish, as a data URI.")
-        })
+      schema: GenerateModifiedRecipeAndImageOutputSchema,
     },
-    prompt: `Based on the provided image of a food dish and the specified dietary modifications, generate a new, realistic, top-down, flat-lay photograph of the modified dish.
-    
-    Dietary modifications: {{{dietaryModifications}}}.
-    
-    The new image should look like a professional food photograph.
-    
-    Original Image: {{media url=photoDataUri}}`,
-});
-
-
-const generateModifiedRecipeAndImageFlow = ai.defineFlow(
-  {
-    name: 'generateModifiedRecipeAndImageFlow',
-    inputSchema: GenerateModifiedRecipeAndImageInputSchema,
-    outputSchema: GenerateModifiedRecipeAndImageOutputSchema,
-  },
-  async input => {
-    // Run recipe and image generation in parallel
-    const [recipeResponse, imageGenerationResponse] = await Promise.all([
-      recipePrompt(input),
-      ai.generate({
+    prompt: `You are an expert chef who doubles as a witty food critic. Your primary job is to create recipes based on images, but you're not afraid to be funny if someone shows you something that isn't food.
+  
+    1.  **First, determine if the image provided is food.**
+        - If it IS food, set "isFood" to true. Then, analyze the dish in the image. Create a new, delicious, and practical recipe that adapts the dish to the following dietary modifications: {{{dietaryModifications}}}. The recipe should be formatted in Markdown with a title, ingredients, and numbered steps. Also, generate a new top-down flat-lay image of this modified dish.
+        - If it is NOT food, set "isFood" to false. Do not generate a recipe or an image. Instead, create a short, witty, and funny "funnyErrorMessage" explaining why you can't create a recipe for the object. For example, if you see a person, you could say "I'm a chef, not a cannibal! I can't make a recipe out of a person." or for a car, "As tempting as a '98 sedan sauté sounds, I'm not equipped for that kind of horsepower."
+  
+    Image to analyze: {{media url=photoDataUri}}`,
+  });
+  
+  
+  const generateModifiedRecipeAndImageFlow = ai.defineFlow(
+    {
+      name: 'generateModifiedRecipeAndImageFlow',
+      inputSchema: GenerateModifiedRecipeAndImageInputSchema,
+      outputSchema: GenerateModifiedRecipeAndImageOutputSchema,
+    },
+    async input => {
+      const response = await mainPrompt(input);
+      const output = response.output;
+  
+      if (!output) {
+        throw new Error('No output from AI model.');
+      }
+  
+      if (!output.isFood) {
+        return {
+          ...output,
+          recipe: '',
+          image: '',
+        };
+      }
+  
+      // If it is food, we still need to generate the image separately.
+      // The main prompt gave us the recipe, but we'll ask the image model for the picture.
+      const imageGenerationResponse = await ai.generate({
         model: 'googleai/gemini-2.5-flash-image-preview',
         prompt: [
-          { media: { url: input.photoDataUri } },
-          { text: `Generate a new, realistic, top-down, flat-lay photograph of this dish, but modified for the following diets: ${input.dietaryModifications.join(', ')}.` }
+          {media: {url: input.photoDataUri}},
+          {
+            text: `Generate a new, realistic, top-down, flat-lay photograph of this dish, but modified for the following diets: ${input.dietaryModifications.join(', ')}. The original recipe has been adapted to be: ${output.recipe}`,
+          },
         ],
         config: {
           responseModalities: ['TEXT', 'IMAGE'],
         },
-      })
-    ]);
-
-    const recipe = recipeResponse.output?.recipe || '';
-    const imageUrl = imageGenerationResponse.media?.url || '';
-
-    if (!recipe || !imageUrl) {
-        throw new Error('Failed to generate recipe or image.');
+      });
+  
+      const imageUrl = imageGenerationResponse.media?.url || '';
+  
+      if (!imageUrl) {
+        throw new Error('Failed to generate image.');
+      }
+  
+      return {
+        ...output,
+        image: imageUrl,
+      };
     }
-
-    return {
-      recipe,
-      image: imageUrl,
-    };
-  }
-);
+  );
+  

@@ -107,8 +107,20 @@ export default function VisualStudioPage() {
                     photoDataUri: dataUri,
                     dietaryModifications: selectedDiets,
                 });
-                setResultImage(result.image);
-                setResultRecipe(result.recipe);
+                
+                if (!result.isFood) {
+                    toast({
+                        variant: "destructive",
+                        title: "That's not food!",
+                        description: result.funnyErrorMessage || "I can only create recipes for food. Try again with a tasty dish!",
+                    });
+                    setResultImage(null);
+                    setResultRecipe(null);
+                } else {
+                    setResultImage(result.image);
+                    setResultRecipe(result.recipe);
+                }
+
             } catch (error) {
                 console.error("Failed to generate recipe and image:", error);
                 toast({
