@@ -1,7 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, Camera } from 'lucide-react';
+import { ArrowRight, Camera, ScanLine } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -28,21 +28,35 @@ export default function Home() {
 
       <main className="flex-1">
         <section className="w-full py-12 md:py-24 lg:py-32">
-          <div className="container px-4 md:px-6 text-center">
-            <div className="space-y-4">
-              <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline">
-                Scan, Modify, and Create Recipes with AI
-              </h1>
-              <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-                Our AI-powered tools transform your food photos into new recipes and professional flat-lays based on your dietary needs. Elevate your cooking effortlessly.
-              </p>
-            </div>
-            <div className="mt-8">
-              <Button size="lg" asChild>
-                <Link href="/dashboard">
-                  Try the AI Studio
-                </Link>
-              </Button>
+          <div className="container px-4 md:px-6">
+            <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+                <div className="space-y-4">
+                  <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline">
+                    Scan, Modify, and Create Recipes with AI
+                  </h1>
+                  <p className="max-w-[700px] text-muted-foreground md:text-xl">
+                    Our AI-powered tools transform your food photos into new recipes and professional flat-lays based on your dietary needs. Elevate your cooking effortlessly.
+                  </p>
+                   <div className="mt-8">
+                      <Button size="lg" asChild>
+                        <Link href="/visual-studio">
+                          Try the AI Studio
+                        </Link>
+                      </Button>
+                    </div>
+                </div>
+                 <div className="flex justify-center">
+                    <Link href="/visual-studio" className="relative w-80 h-80 group">
+                        <div className="absolute inset-0 rounded-full border-4 border-dashed border-muted group-hover:border-primary transition-all duration-300 group-hover:scale-105 group-hover:rotate-6"></div>
+                        <div className="absolute inset-4 rounded-full bg-muted/50 flex items-center justify-center scanner-animation-container overflow-hidden">
+                             <div className="absolute inset-0 scanner-animation"></div>
+                             <div className="text-center text-primary z-10">
+                                <ScanLine className="mx-auto h-24 w-24 opacity-80" />
+                                <p className="mt-4 font-bold text-xl uppercase tracking-widest">Scan Dish</p>
+                             </div>
+                        </div>
+                    </Link>
+                </div>
             </div>
           </div>
         </section>

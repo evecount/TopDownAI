@@ -98,6 +98,10 @@
         animation: scan 2.5s ease-in-out infinite;
     }
 
+    .scanner-animation-container:hover .scanner-animation {
+        animation-duration: 1s;
+    }
+
     @keyframes scan {
         0% {
             transform: translateY(-100%);
