@@ -1,6 +1,7 @@
+
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, BotMessageSquare } from 'lucide-react';
+import { ArrowRight, Camera } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -13,7 +14,7 @@ export default function Home() {
         <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-              <BotMessageSquare className="w-5 h-5 text-primary-foreground" />
+              <Camera className="w-5 h-5 text-primary-foreground" />
             </div>
             <span className="font-headline text-lg font-bold">TopDownAI</span>
           </Link>
@@ -30,10 +31,10 @@ export default function Home() {
           <div className="container px-4 md:px-6 text-center">
             <div className="space-y-4">
               <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline">
-                Generate Stunning Visuals for Your Menu
+                Scan, Modify, and Create Recipes with AI
               </h1>
               <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-                Our AI-powered tools transform your food photos into professional flat-lays and write compelling, SEO-optimized copy. Elevate your brand effortlessly.
+                Our AI-powered tools transform your food photos into new recipes and professional flat-lays based on your dietary needs. Elevate your cooking effortlessly.
               </p>
             </div>
             <div className="mt-8">

@@ -14,8 +14,7 @@ import {
 import {
   LayoutDashboard,
   FolderKanban,
-  BotMessageSquare,
-  FileImage,
+  Camera,
   MessageSquare,
   Shield,
   Settings,
@@ -28,7 +27,7 @@ import { useAuth } from '@/hooks/use-auth';
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/projects', label: 'My Recipes', icon: FolderKanban },
-  { href: '/visual-studio', label: 'AI Recipe Studio', icon: BotMessageSquare },
+  { href: '/visual-studio', label: 'AI Recipe Studio', icon: Camera },
   { href: '/messages', label: 'Messages', icon: MessageSquare },
 ];
 
@@ -49,7 +48,7 @@ export default function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2 p-2 flex-1">
             <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                <BotMessageSquare className="w-5 h-5 text-primary-foreground" />
+                <Camera className="w-5 h-5 text-primary-foreground" />
             </div>
             <span className="font-headline text-lg font-bold text-sidebar-foreground">TopDownAI</span>
         </div>

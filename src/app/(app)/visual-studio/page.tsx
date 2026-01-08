@@ -1,15 +1,18 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { UploadCloud, Wand2, Image as ImageIcon, Share2, Save } from 'lucide-react';
+import { Wand2, Image as ImageIcon, Share2, Save, Camera, ScanLine } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
 import { generateModifiedRecipeAndImage } from '@/ai/flows/generate-modified-recipe';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const dietaryOptions = [
   { id: 'keto', label: 'Keto' },
@@ -20,27 +23,45 @@ const dietaryOptions = [
 export default function VisualStudioPage() {
     const { toast } = useToast();
     const [isLoading, setIsLoading] = useState(false);
-    const [uploadedFile, setUploadedFile] = useState<File | null>(null);
-    const [uploadedFileDataUri, setUploadedFileDataUri] = useState<string | null>(null);
+    const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+    const [capturedImageDataUri, setCapturedImageDataUri] = useState<string | null>(null);
     const [selectedDiets, setSelectedDiets] = useState<string[]>([]);
     
     const [resultImage, setResultImage] = useState<string | null>(null);
     const [resultRecipe, setResultRecipe] = useState<string | null>(null);
 
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0];
-        if (file) {
-            setUploadedFile(file);
-            setResultImage(null);
-            setResultRecipe(null);
-            
-            const reader = new FileReader();
-            reader.onload = (loadEvent) => {
-                setUploadedFileDataUri(loadEvent.target?.result as string);
-            };
-            reader.readAsDataURL(file);
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+
+    useEffect(() => {
+        const getCameraPermission = async () => {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+            setHasCameraPermission(true);
+    
+            if (videoRef.current) {
+              videoRef.current.srcObject = stream;
+            }
+          } catch (error) {
+            console.error('Error accessing camera:', error);
+            setHasCameraPermission(false);
+            toast({
+              variant: 'destructive',
+              title: 'Camera Access Denied',
+              description: 'Please enable camera permissions in your browser settings to use this feature.',
+            });
+          }
+        };
+    
+        getCameraPermission();
+
+        return () => {
+            if (videoRef.current && videoRef.current.srcObject) {
+                const stream = videoRef.current.srcObject as MediaStream;
+                stream.getTracks().forEach(track => track.stop());
+            }
         }
-    };
+    }, [toast]);
     
     const handleDietChange = (dietId: string) => {
         setSelectedDiets(prev => 
@@ -48,15 +69,16 @@ export default function VisualStudioPage() {
         );
     }
 
-    const handleGenerate = async () => {
-        if (!uploadedFileDataUri) {
-            toast({
+    const handleCaptureAndGenerate = async () => {
+        if (!videoRef.current || !canvasRef.current) {
+             toast({
                 variant: 'destructive',
-                title: 'No file selected',
-                description: 'Please upload an image first.',
+                title: 'Camera not ready',
+                description: 'The camera is not available or ready yet.',
             });
             return;
         }
+
         if (selectedDiets.length === 0) {
              toast({
                 variant: 'destructive',
@@ -66,26 +88,37 @@ export default function VisualStudioPage() {
             return;
         }
 
-        setIsLoading(true);
-        setResultImage(null);
-        setResultRecipe(null);
+        const video = videoRef.current;
+        const canvas = canvasRef.current;
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const context = canvas.getContext('2d');
+        if (context) {
+            context.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+            const dataUri = canvas.toDataURL('image/jpeg');
+            setCapturedImageDataUri(dataUri);
 
-        try {
-            const result = await generateModifiedRecipeAndImage({
-                photoDataUri: uploadedFileDataUri,
-                dietaryModifications: selectedDiets,
-            });
-            setResultImage(result.image);
-            setResultRecipe(result.recipe);
-        } catch (error) {
-            console.error("Failed to generate recipe and image:", error);
-            toast({
-                variant: 'destructive',
-                title: 'Generation Failed',
-                description: 'There was an error generating the recipe and image. Please try again.',
-            });
-        } finally {
-            setIsLoading(false);
+            setIsLoading(true);
+            setResultImage(null);
+            setResultRecipe(null);
+
+            try {
+                const result = await generateModifiedRecipeAndImage({
+                    photoDataUri: dataUri,
+                    dietaryModifications: selectedDiets,
+                });
+                setResultImage(result.image);
+                setResultRecipe(result.recipe);
+            } catch (error) {
+                console.error("Failed to generate recipe and image:", error);
+                toast({
+                    variant: 'destructive',
+                    title: 'Generation Failed',
+                    description: 'There was an error generating the recipe and image. Please try again.',
+                });
+            } finally {
+                setIsLoading(false);
+            }
         }
     };
 
@@ -94,7 +127,7 @@ export default function VisualStudioPage() {
       <div>
         <h1 className="text-3xl font-bold font-headline">AI Recipe Studio</h1>
         <p className="text-muted-foreground">
-          Transform a photo of a dish into a new recipe and image based on your dietary needs.
+          Scan a dish, choose your diet, and watch the magic happen.
         </p>
       </div>
 
@@ -102,32 +135,33 @@ export default function VisualStudioPage() {
         {/* INPUT COLUMN */}
         <Card>
             <CardHeader>
-                <CardTitle className="font-headline">1. Start with a Photo</CardTitle>
-                <CardDescription>Upload a top-down photo of a dish.</CardDescription>
+                <CardTitle className="font-headline">1. Scan a Dish</CardTitle>
+                <CardDescription>Point your camera at a top-down view of your food.</CardDescription>
             </CardHeader>
             <CardContent>
-                <div className="flex items-center justify-center w-full">
-                    <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted">
-                        <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center">
-                            {uploadedFile ? (
-                                <>
-                                    <div className="relative w-32 h-32 mb-2 rounded-md overflow-hidden">
-                                        <Image src={URL.createObjectURL(uploadedFile)} alt="Uploaded preview" fill className="object-cover" />
-                                    </div>
-                                    <p className="mb-1 text-sm text-foreground"><span className="font-semibold">{uploadedFile.name}</span></p>
-                                    <p className="text-xs text-muted-foreground">Click to change file</p>
-                                </>
-                            ) : (
-                                <>
-                                    <UploadCloud className="w-8 h-8 mb-4 text-muted-foreground" />
-                                    <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                                    <p className="text-xs text-muted-foreground">PNG, JPG or WEBP (MAX. 10MB)</p>
-                                </>
-                            )}
+                <div className="relative w-full aspect-video rounded-lg bg-muted overflow-hidden flex items-center justify-center">
+                    <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
+                    <canvas ref={canvasRef} className="hidden" />
+                    
+                    {hasCameraPermission === false && (
+                         <div className="text-center text-muted-foreground p-4">
+                            <Camera className="mx-auto h-12 w-12" />
+                            <p className="mt-2 font-semibold">Camera Access Required</p>
+                            <p className="text-sm">Please allow camera access in your browser to continue.</p>
                         </div>
-                        <input id="dropzone-file" type="file" className="hidden" accept="image/png, image/jpeg, image/webp" onChange={handleFileChange} />
-                    </label>
+                    )}
+                    {hasCameraPermission === true && <div className="absolute inset-0 scanner-animation"></div>}
                 </div>
+
+                {capturedImageDataUri && (
+                    <div className="mt-4">
+                        <h3 className="font-semibold text-sm mb-2">Last Scan:</h3>
+                        <div className="relative w-24 h-24 rounded-md overflow-hidden border-2 border-primary">
+                            <Image src={capturedImageDataUri} alt="Captured preview" fill className="object-cover" />
+                        </div>
+                    </div>
+                )}
+                
                  <div className="mt-6 space-y-4">
                     <h3 className="font-semibold font-headline">2. Choose Modifications</h3>
                     <div className="space-y-2">
@@ -139,9 +173,9 @@ export default function VisualStudioPage() {
                         ))}
                     </div>
                 </div>
-                <Button onClick={handleGenerate} disabled={!uploadedFile || isLoading || selectedDiets.length === 0} className="w-full mt-6">
-                    <Wand2 className="mr-2 h-4 w-4" />
-                    {isLoading ? 'Generating...' : 'Generate Recipe & Image'}
+                <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full mt-6">
+                    <ScanLine className="mr-2 h-4 w-4" />
+                    {isLoading ? 'Generating...' : 'Scan Dish & Generate'}
                 </Button>
             </CardContent>
         </Card>
@@ -206,3 +240,4 @@ export default function VisualStudioPage() {
     </div>
   );
 }
+
