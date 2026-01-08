@@ -1,6 +1,6 @@
 import AppSidebar from '@/components/app-sidebar';
 import Header from '@/components/header';
-import { SidebarProvider, SidebarInset, SidebarCollapseButton } from '@/components/ui/sidebar';
+import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { AuthProvider } from '@/contexts/auth-context';
 
 export default function AppLayout({
@@ -11,14 +11,16 @@ export default function AppLayout({
   return (
     <AuthProvider>
       <SidebarProvider>
-        <div className="flex min-h-screen">
+        <div className="relative min-h-screen md:flex">
           <AppSidebar />
-          <div className="flex flex-col flex-1">
-            <Header />
-            <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-background">
-              {children}
-            </main>
-          </div>
+          <SidebarInset>
+            <div className="flex flex-col flex-1">
+              <Header />
+              <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-background">
+                {children}
+              </main>
+            </div>
+          </SidebarInset>
         </div>
       </SidebarProvider>
     </AuthProvider>

@@ -25,13 +25,10 @@ import {
 
 type SidebarContextProps = {
   isCollapsed: boolean;
-  isDesktopCollapsed: boolean;
   isMobileOpen: boolean;
   isCollapsible: boolean;
-  isResizing: boolean;
   toggleCollapse: () => void;
   toggleMobile: () => void;
-  startResize: (e: React.PointerEvent<HTMLButtonElement>) => void;
 };
 
 const SidebarContext = React.createContext<SidebarContextProps | undefined>(
@@ -49,85 +46,34 @@ const useSidebar = () => {
 const SidebarProvider = ({
   children,
   defaultCollapsed = false,
-  collapsible = 'icon',
+  collapsible = true,
 }: {
   children: React.ReactNode;
   defaultCollapsed?: boolean;
-  collapsible?: 'icon' | 'button' | false;
+  collapsible?: boolean;
 }) => {
-  const [isDesktopCollapsed, setIsDesktopCollapsed] = React.useState(defaultCollapsed);
+  const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed);
   const [isMobileOpen, setIsMobileOpen] = React.useState(false);
-  const [isResizing, setIsResizing] = React.useState(false);
-  const sidebarRef = React.useRef<HTMLDivElement>(null);
-
-  const isCollapsed = isDesktopCollapsed; // Keep for components that use this
 
   const toggleCollapse = () => {
-    setIsDesktopCollapsed((prev) => !prev);
+    setIsCollapsed((prev) => !prev);
   };
 
   const toggleMobile = () => {
     setIsMobileOpen((prev) => !prev);
   }
 
-  const startResize = (e: React.PointerEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    setIsResizing(true);
-    document.documentElement.style.cursor = 'col-resize';
-  };
-
-  const stopResize = React.useCallback(() => {
-    setIsResizing(false);
-    document.documentElement.style.cursor = '';
-  }, []);
-
-  const onResize = React.useCallback(
-    (e: PointerEvent) => {
-      if (isResizing && sidebarRef.current) {
-        const sidebar = sidebarRef.current;
-        const newWidth = e.clientX - sidebar.getBoundingClientRect().left;
-        sidebar.style.width = `${newWidth}px`;
-      }
-    },
-    [isResizing]
-  );
-
-  React.useEffect(() => {
-    if (isResizing) {
-      window.addEventListener('pointermove', onResize);
-      window.addEventListener('pointerup', stopResize);
-    }
-    return () => {
-      window.removeEventListener('pointermove', onResize);
-      window.removeEventListener('pointerup', stopResize);
-    };
-  }, [isResizing, onResize, stopResize]);
-
   return (
     <SidebarContext.Provider
       value={{
-        isCollapsed: isDesktopCollapsed,
-        isDesktopCollapsed,
+        isCollapsed,
         isMobileOpen,
         isCollapsible: !!collapsible,
-        isResizing,
         toggleCollapse,
         toggleMobile,
-        startResize,
       }}
     >
-      <div
-        ref={sidebarRef}
-        className={cn(
-          'relative transition-all duration-300 ease-in-out',
-          'md:block',
-          isResizing && 'transition-none',
-          isDesktopCollapsed ? 'md:w-16' : 'md:w-64',
-          isMobileOpen ? 'block w-64' : 'hidden w-0'
-        )}
-      >
-        {children}
-      </div>
+      {children}
     </SidebarContext.Provider>
   );
 };
@@ -139,20 +85,22 @@ const Sidebar = React.forwardRef<
     collapsible?: 'icon' | 'button' | false;
   }
 >(({ className, variant = 'default', ...props }, ref) => {
-  const { isDesktopCollapsed, isMobileOpen } = useSidebar();
+  const { isCollapsed, isMobileOpen, toggleMobile } = useSidebar();
   return (
-    <aside
-      ref={ref}
-      className={cn(
-        'fixed inset-y-0 left-0 z-20 flex h-full flex-col bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out',
-        variant === 'inset' && 'ml-4 my-4 rounded-lg',
-        'md:w-64',
-        isDesktopCollapsed ? 'md:w-16' : 'md:w-64',
-        isMobileOpen ? 'w-64' : 'w-0 -translate-x-full md:translate-x-0',
-        className
-      )}
-      {...props}
-    />
+    <>
+      <aside
+        ref={ref}
+        className={cn(
+          'fixed inset-y-0 left-0 z-20 flex h-full flex-col bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out md:flex',
+          variant === 'inset' && 'md:my-4 md:ml-4 md:rounded-lg',
+          isCollapsed ? 'md:w-16' : 'md:w-64',
+          isMobileOpen ? 'w-64 flex' : 'w-0 hidden',
+          className
+        )}
+        {...props}
+      />
+      {isMobileOpen && <div className="fixed inset-0 z-10 bg-black/50 md:hidden" onClick={toggleMobile}></div>}
+    </>
   );
 });
 Sidebar.displayName = 'Sidebar';
@@ -161,13 +109,13 @@ const SidebarHeader = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => {
-  const { isDesktopCollapsed, isCollapsible } = useSidebar();
+  const { isCollapsed, isCollapsible } = useSidebar();
   return (
     <div
       ref={ref}
       className={cn(
         'flex items-center',
-        isCollapsible && !isDesktopCollapsed ? 'justify-between' : 'justify-center',
+        isCollapsible && !isCollapsed ? 'justify-between' : 'justify-center',
         'p-2 h-16 border-b border-sidebar-border',
         className
       )}
@@ -219,12 +167,12 @@ const SidebarMenuButton = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button> & { isActive?: boolean; tooltip: string }
 >(({ className, isActive, tooltip, children, ...props }, ref) => {
-  const { isDesktopCollapsed } = useSidebar();
+  const { isCollapsed } = useSidebar();
   const childArray = React.Children.toArray(children);
   const icon = childArray[0];
   const label = childArray.slice(1);
 
-  if (isDesktopCollapsed) {
+  if (isCollapsed) {
     return (
       <TooltipProvider>
         <Tooltip delayDuration={0}>
@@ -287,6 +235,7 @@ const SidebarTrigger = React.forwardRef<
       variant="ghost"
       size="icon"
       onClick={toggleMobile}
+      className="md:hidden"
       {...props}
     >
       <Menu />
@@ -300,7 +249,7 @@ const SidebarCollapseButton = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
 >((props, ref) => {
-    const { isDesktopCollapsed, toggleCollapse } = useSidebar();
+    const { isCollapsed, toggleCollapse } = useSidebar();
     return (
       <div className="hidden md:block">
         <Button
@@ -310,7 +259,7 @@ const SidebarCollapseButton = React.forwardRef<
           onClick={toggleCollapse}
           {...props}
         >
-          {isDesktopCollapsed ? <ChevronsRight /> : <ChevronsLeft />}
+          {isCollapsed ? <ChevronsRight /> : <ChevronsLeft />}
           <span className="sr-only">Toggle Collapse</span>
         </Button>
       </div>
@@ -323,9 +272,9 @@ const SidebarInset = ({
   }: {
     children: React.ReactNode;
   }) => {
-    const { isDesktopCollapsed } = useSidebar();
+    const { isCollapsed } = useSidebar();
     return (
-      <div className={cn('transition-all duration-300 ease-in-out', isDesktopCollapsed ? 'md:pl-16' : 'md:pl-64')}>
+      <div className={cn('flex-1 transition-all duration-300 ease-in-out', isCollapsed ? 'md:ml-16' : 'md:ml-64')}>
         {children}
       </div>
     );
