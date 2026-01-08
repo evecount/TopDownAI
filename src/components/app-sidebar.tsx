@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -8,6 +9,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  SidebarCollapseButton,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -44,14 +46,15 @@ export default function AppSidebar() {
   };
 
   return (
-    <Sidebar variant="inset" collapsible="icon">
+    <Sidebar variant="inset">
       <SidebarHeader>
-        <div className="flex items-center gap-2 p-2">
+        <div className="flex items-center gap-2 p-2 flex-1">
             <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                 <BotMessageSquare className="w-5 h-5 text-primary-foreground" />
             </div>
             <span className="font-headline text-lg font-bold text-sidebar-foreground">TopDownAI</span>
         </div>
+        <SidebarCollapseButton />
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>

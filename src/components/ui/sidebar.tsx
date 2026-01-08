@@ -25,9 +25,12 @@ import {
 
 type SidebarContextProps = {
   isCollapsed: boolean;
+  isDesktopCollapsed: boolean;
+  isMobileOpen: boolean;
   isCollapsible: boolean;
   isResizing: boolean;
   toggleCollapse: () => void;
+  toggleMobile: () => void;
   startResize: (e: React.PointerEvent<HTMLButtonElement>) => void;
 };
 
@@ -52,13 +55,20 @@ const SidebarProvider = ({
   defaultCollapsed?: boolean;
   collapsible?: 'icon' | 'button' | false;
 }) => {
-  const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed);
+  const [isDesktopCollapsed, setIsDesktopCollapsed] = React.useState(defaultCollapsed);
+  const [isMobileOpen, setIsMobileOpen] = React.useState(false);
   const [isResizing, setIsResizing] = React.useState(false);
   const sidebarRef = React.useRef<HTMLDivElement>(null);
 
+  const isCollapsed = isDesktopCollapsed; // Keep for components that use this
+
   const toggleCollapse = () => {
-    setIsCollapsed((prev) => !prev);
+    setIsDesktopCollapsed((prev) => !prev);
   };
+
+  const toggleMobile = () => {
+    setIsMobileOpen((prev) => !prev);
+  }
 
   const startResize = (e: React.PointerEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -96,10 +106,13 @@ const SidebarProvider = ({
   return (
     <SidebarContext.Provider
       value={{
-        isCollapsed,
+        isCollapsed: isDesktopCollapsed,
+        isDesktopCollapsed,
+        isMobileOpen,
         isCollapsible: !!collapsible,
         isResizing,
         toggleCollapse,
+        toggleMobile,
         startResize,
       }}
     >
@@ -107,8 +120,10 @@ const SidebarProvider = ({
         ref={sidebarRef}
         className={cn(
           'relative transition-all duration-300 ease-in-out',
+          'md:block',
           isResizing && 'transition-none',
-          isCollapsed ? 'w-16' : 'w-64'
+          isDesktopCollapsed ? 'md:w-16' : 'md:w-64',
+          isMobileOpen ? 'block w-64' : 'hidden w-0'
         )}
       >
         {children}
@@ -124,14 +139,16 @@ const Sidebar = React.forwardRef<
     collapsible?: 'icon' | 'button' | false;
   }
 >(({ className, variant = 'default', ...props }, ref) => {
-  const { isCollapsed } = useSidebar();
+  const { isDesktopCollapsed, isMobileOpen } = useSidebar();
   return (
     <aside
       ref={ref}
       className={cn(
         'fixed inset-y-0 left-0 z-20 flex h-full flex-col bg-sidebar text-sidebar-foreground transition-all duration-300 ease-in-out',
         variant === 'inset' && 'ml-4 my-4 rounded-lg',
-        isCollapsed ? 'w-16' : 'w-64',
+        'md:w-64',
+        isDesktopCollapsed ? 'md:w-16' : 'md:w-64',
+        isMobileOpen ? 'w-64' : 'w-0 -translate-x-full md:translate-x-0',
         className
       )}
       {...props}
@@ -144,13 +161,13 @@ const SidebarHeader = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => {
-  const { isCollapsed, isCollapsible } = useSidebar();
+  const { isDesktopCollapsed, isCollapsible } = useSidebar();
   return (
     <div
       ref={ref}
       className={cn(
         'flex items-center',
-        isCollapsible && !isCollapsed ? 'justify-between' : 'justify-center',
+        isCollapsible && !isDesktopCollapsed ? 'justify-between' : 'justify-center',
         'p-2 h-16 border-b border-sidebar-border',
         className
       )}
@@ -202,12 +219,12 @@ const SidebarMenuButton = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button> & { isActive?: boolean; tooltip: string }
 >(({ className, isActive, tooltip, children, ...props }, ref) => {
-  const { isCollapsed } = useSidebar();
+  const { isDesktopCollapsed } = useSidebar();
   const childArray = React.Children.toArray(children);
   const icon = childArray[0];
   const label = childArray.slice(1);
 
-  if (isCollapsed) {
+  if (isDesktopCollapsed) {
     return (
       <TooltipProvider>
         <Tooltip delayDuration={0}>
@@ -217,7 +234,7 @@ const SidebarMenuButton = React.forwardRef<
               variant={isActive ? 'primary' : 'ghost'}
               size="icon"
               className={cn(
-                'w-full justify-start gap-2',
+                'w-full justify-center gap-2',
                 !isActive && 'text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent',
                 isActive && 'bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90',
                 className
@@ -247,7 +264,7 @@ const SidebarMenuButton = React.forwardRef<
       {...props}
     >
       {icon}
-      {!isCollapsed && label}
+      {label}
     </Button>
   );
 });
@@ -263,13 +280,13 @@ const SidebarTrigger = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
 >((props, ref) => {
-  const { toggleCollapse } = useSidebar();
+  const { toggleMobile } = useSidebar();
   return (
     <Button
       ref={ref}
       variant="ghost"
       size="icon"
-      onClick={toggleCollapse}
+      onClick={toggleMobile}
       {...props}
     >
       <Menu />
@@ -283,18 +300,20 @@ const SidebarCollapseButton = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
 >((props, ref) => {
-    const { isCollapsed, toggleCollapse } = useSidebar();
+    const { isDesktopCollapsed, toggleCollapse } = useSidebar();
     return (
+      <div className="hidden md:block">
         <Button
-        ref={ref}
-        variant="ghost"
-        size="icon"
-        onClick={toggleCollapse}
-        {...props}
+          ref={ref}
+          variant="ghost"
+          size="icon"
+          onClick={toggleCollapse}
+          {...props}
         >
-        {isCollapsed ? <ChevronsRight /> : <ChevronsLeft />}
-        <span className="sr-only">Toggle Collapse</span>
+          {isDesktopCollapsed ? <ChevronsRight /> : <ChevronsLeft />}
+          <span className="sr-only">Toggle Collapse</span>
         </Button>
+      </div>
     );
 });
 SidebarCollapseButton.displayName = 'SidebarCollapseButton';
@@ -304,9 +323,9 @@ const SidebarInset = ({
   }: {
     children: React.ReactNode;
   }) => {
-    const { isCollapsed } = useSidebar();
+    const { isDesktopCollapsed } = useSidebar();
     return (
-      <div className={cn('transition-all duration-300 ease-in-out', isCollapsed ? 'md:pl-16' : 'md:pl-64')}>
+      <div className={cn('transition-all duration-300 ease-in-out', isDesktopCollapsed ? 'md:pl-16' : 'md:pl-64')}>
         {children}
       </div>
     );
