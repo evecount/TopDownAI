@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-1",
+      "description": "Admin user avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1557053910-d9eadeed1c58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2Nzc3MTAzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "user-2",
+      "description": "Client user avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1583195763986-0231686dcd43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njc3ODczNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "user-3",
+      "description": "Support user avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njc4NjAzMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "project-1",
+      "description": "Project image for Summer Menu",
+      "imageUrl": "https://images.unsplash.com/photo-1624286372434-2581e8f44334?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3VtbWVyJTIwZm9vZHxlbnwwfHx8fDE3Njc4Njk4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "summer food"
+    },
+    {
+      "id": "project-2",
+      "description": "Project image for Brunch Specials",
+      "imageUrl": "https://images.unsplash.com/photo-1559293145-ed7593e00990?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxicnVuY2glMjBmb29kfGVufDB8fHx8MTc2NzgxMDIyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "brunch food"
+    },
+    {
+      "id": "project-3",
+      "description": "Project image for Holiday Campaign",
+      "imageUrl": "https://images.unsplash.com/photo-1481390915718-84930b788814?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxob2xpZGF5JTIwZm9vZHxlbnwwfHx8fDE3Njc4Njk4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "holiday food"
+    },
+    {
+      "id": "asset-image-1",
+      "description": "Generated flat-lay image of a salad",
+      "imageUrl": "https://images.unsplash.com/photo-1679744034783-818531344257?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzYWxhZCUyMGZsYXRsYXl8ZW58MHx8fHwxNzY3ODY5ODQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salad flatlay"
+    },
+    {
+      "id": "asset-image-2",
+      "description": "Generated flat-lay image of a pasta dish",
+      "imageUrl": "https://images.unsplash.com/photo-1658924573216-761d1dcefd01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYXN0YSUyMGZsYXRsYXl8ZW58MHx8fHwxNzY3ODY5ODQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pasta flatlay"
+    },
+    {
+      "id": "asset-image-3",
+      "description": "Generated flat-lay image of a cocktail",
+      "imageUrl": "https://images.unsplash.com/photo-1594756202413-cd5a309ecfd1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb2NrdGFpbCUyMGZsYXRsYXl8ZW58MHx8fHwxNzY3ODY5ODQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cocktail flatlay"
+    },
+    {
+      "id": "visual-studio-output",
+      "description": "Placeholder for AI Visual Studio output",
+      "imageUrl": "https://images.unsplash.com/photo-1683260644159-e8423e0fb44f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmb29kJTIwZmxhdGxheXxlbnwwfHx8fDE3Njc4Njk4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food flatlay"
+    }
+  ]
 }
