@@ -27,9 +27,8 @@ import { useAuth } from '@/hooks/use-auth';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/projects', label: 'Projects', icon: FolderKanban },
-  { href: '/copy-engine', label: 'Copy Engine', icon: BotMessageSquare },
-  { href: '/visual-studio', label: 'AI Visual Studio', icon: FileImage },
+  { href: '/projects', label: 'My Recipes', icon: FolderKanban },
+  { href: '/visual-studio', label: 'AI Recipe Studio', icon: BotMessageSquare },
   { href: '/messages', label: 'Messages', icon: MessageSquare },
 ];
 
@@ -42,11 +41,11 @@ export default function AppSidebar() {
   const { user } = useAuth();
 
   const isActive = (href: string) => {
-    return pathname === href;
+    return pathname.startsWith(href);
   };
 
   return (
-    <Sidebar variant="inset">
+    <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2 p-2 flex-1">
             <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">

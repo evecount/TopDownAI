@@ -25,7 +25,7 @@ export default function DashboardPage() {
       <div>
         <h1 className="text-3xl font-bold font-headline">Welcome back, {user.name}!</h1>
         <p className="text-muted-foreground">
-          Here&apos;s a quick overview of your workspace.
+          Ready to create something new?
         </p>
       </div>
 
@@ -33,14 +33,14 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Active Projects
+              Saved Recipes
             </CardTitle>
             <Package className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{userProjects.filter(p => p.status === 'active').length}</div>
+            <div className="text-2xl font-bold">0</div>
             <p className="text-xs text-muted-foreground">
-              {userProjects.length} total projects
+              You haven't saved any recipes yet.
             </p>
           </CardContent>
         </Card>
@@ -52,7 +52,7 @@ export default function DashboardPage() {
           <CardContent>
             <div className="text-2xl font-bold">+{userAssets.length}</div>
             <p className="text-xs text-muted-foreground">
-              Images, blogs, and descriptions
+              Images and recipes generated.
             </p>
           </CardContent>
         </Card>
@@ -73,32 +73,19 @@ export default function DashboardPage() {
       <Card>
         <CardHeader>
             <CardTitle className="font-headline">Quick Start</CardTitle>
-            <CardDescription>Jump right into content creation with our AI tools.</CardDescription>
+            <CardDescription>Jump right into creation with our AI studio.</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
-            <Link href="/copy-engine" className="block">
-                <Card className="h-full hover:border-primary transition-colors">
-                    <CardHeader>
-                        <CardTitle className="text-xl font-headline flex items-center justify-between">
-                            Copy Engine
-                            <ArrowUpRight className="w-5 h-5 text-muted-foreground"/>
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-sm text-muted-foreground">Generate SEO-optimized blog posts and menu descriptions in seconds.</p>
-                    </CardContent>
-                </Card>
-            </Link>
+        <CardContent>
             <Link href="/visual-studio" className="block">
                  <Card className="h-full hover:border-primary transition-colors">
                     <CardHeader>
                         <CardTitle className="text-xl font-headline flex items-center justify-between">
-                            AI Visual Studio
+                            AI Recipe Studio
                             <ArrowUpRight className="w-5 h-5 text-muted-foreground"/>
                         </CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-sm text-muted-foreground">Transform your food photos into professional, top-down flat-lays.</p>
+                        <p className="text-sm text-muted-foreground">Transform your food photos into new recipes and professional, top-down flat-lays.</p>
                     </CardContent>
                 </Card>
             </Link>
