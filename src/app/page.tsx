@@ -7,6 +7,7 @@ import { ArrowRight, ScanLine, Globe, Database, BarChart3, Cpu, Layers, Microsco
 import Image from 'next/image';
 import Link from 'next/link';
 import { Progress } from '@/components/ui/progress';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function Home() {
   const [year, setYear] = useState<number>(2025);
@@ -66,30 +67,33 @@ export default function Home() {
 
       <main className="flex-1">
         {/* HERO COLOR BLOCK */}
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-primary text-primary-foreground">
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-primary">
           <div className="container px-4 md:px-6">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
-                <div className="space-y-6 text-center lg:text-left">
-                  <div className="inline-flex items-center rounded-full border border-primary-foreground/20 px-3 py-1 text-xs font-semibold bg-primary-foreground/10 text-primary-foreground mb-2">
-                    An Eve Count Singapore Property
-                  </div>
-                  <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline leading-tight">
-                    Turnkey Nutritional Intelligence for B2B
-                  </h1>
-                  <p className="max-w-[700px] text-primary-foreground/90 md:text-xl mx-auto lg:mx-0 leading-relaxed">
-                    Our AI labeling pipeline transforms consumer food scans into high-fidelity, research-ready datasets. Deploy gamified scanner apps to your customer base and collect proprietary dietary data at scale.
-                  </p>
-                   <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                      <Button size="lg" variant="secondary" className="font-bold" asChild>
-                        <Link href="/visual-studio">
-                          Launch Deployment Demo
-                        </Link>
-                      </Button>
-                      <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary">
-                        Request API Credentials
-                      </Button>
+                {/* HERO TEXT CARD */}
+                <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm">
+                  <CardContent className="p-8 md:p-12 space-y-6">
+                    <div className="inline-flex items-center rounded-full border border-primary/20 px-3 py-1 text-xs font-semibold bg-primary/10 text-primary mb-2">
+                      An Eve Count Singapore Property
                     </div>
-                </div>
+                    <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline leading-tight text-foreground">
+                      Turnkey Nutritional Intelligence for B2B
+                    </h1>
+                    <p className="max-w-[700px] text-muted-foreground md:text-xl leading-relaxed">
+                      Our AI labeling pipeline transforms consumer food scans into high-fidelity, research-ready datasets. Deploy gamified scanner apps to your customer base and collect proprietary dietary data at scale.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                        <Button size="lg" className="font-bold shadow-lg shadow-primary/20" asChild>
+                          <Link href="/visual-studio">
+                            Launch Deployment Demo
+                          </Link>
+                        </Button>
+                        <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/5">
+                          Request API Credentials
+                        </Button>
+                      </div>
+                  </CardContent>
+                </Card>
                  
                  {/* MOBILE MOCKUP SECTION */}
                  <div className="flex justify-center">
