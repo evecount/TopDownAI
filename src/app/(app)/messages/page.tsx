@@ -33,9 +33,9 @@ export default function MessagesPage() {
   useEffect(() => {
     if (userConversations.length > 0 && !selectedConvo) {
         setSelectedConvo(userConversations[0]);
-    } else if (userConversations.length > 0) {
+    } else if (userConversations.length > 0 && selectedConvo) {
         // If user switched roles, make sure the selected convo is still in the new list
-        const exists = userConversations.find(c => c.id === selectedConvo?.id);
+        const exists = userConversations.find(c => c.id === selectedConvo.id);
         if (!exists) setSelectedConvo(userConversations[0]);
     }
   }, [userConversations, selectedConvo]);
@@ -120,7 +120,7 @@ function ConversationList({ conversations, onSelectConvo, selectedConvoId }: { c
                     <div className="flex-1 truncate">
                         <div className="flex justify-between items-baseline mb-0.5">
                             <p className="font-bold text-sm uppercase tracking-tight text-foreground">{participant?.name}</p>
-                            <span className="text-[10px] font-mono text-muted-foreground uppercase">14m</span>
+                            <span className="text-[10px] font-mono text-muted-foreground uppercase">Live</span>
                         </div>
                         <p className="text-xs text-muted-foreground truncate italic">"{convo.lastMessageContent}"</p>
                     </div>
