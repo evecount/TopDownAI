@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -10,6 +9,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarCollapseButton,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -38,6 +38,7 @@ const adminMenuItems = [
 export default function AppSidebar() {
   const pathname = usePathname();
   const { user } = useAuth();
+  const { isCollapsed } = useSidebar();
 
   const isActive = (href: string) => {
     return pathname.startsWith(href);
@@ -86,6 +87,11 @@ export default function AppSidebar() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
+        {!isCollapsed && (
+          <div className="px-4 py-2 mt-2 text-[10px] text-muted-foreground/40 border-t border-sidebar-border text-center font-medium">
+            &copy; {new Date().getFullYear()} Eve Count Singapore
+          </div>
+        )}
       </SidebarFooter>
     </Sidebar>
   );
