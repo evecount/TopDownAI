@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { clients, users } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/hooks/use-auth';
-import { ShieldAlert, Users, Globe2, Target, TrendingUp, Radar, Activity, Zap, Lock } from 'lucide-react';
+import { Users, Globe2, Target, TrendingUp, Radar, Activity, Zap, ShieldAlert, Sparkles } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -21,35 +21,40 @@ export default function AdminPage() {
 
     if (user.role !== 'admin') {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[70vh] text-center space-y-8 max-w-md mx-auto p-6">
+            <div className="flex flex-col items-center justify-center min-h-[70vh] text-center space-y-8 max-w-lg mx-auto p-6">
                 <div className="relative">
-                    <div className="w-24 h-24 rounded-full bg-destructive/10 flex items-center justify-center mx-auto">
-                        <ShieldAlert className="w-12 h-12 text-destructive" />
+                    <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+                        <Radar className="w-12 h-12 text-primary animate-pulse" />
                     </div>
                     <div className="absolute -bottom-2 -right-2 bg-background border rounded-full p-2 shadow-sm">
-                        <Lock className="w-4 h-4 text-muted-foreground" />
+                        <Sparkles className="w-4 h-4 text-primary" />
                     </div>
                 </div>
                 
-                <div className="space-y-3">
-                    <h1 className="text-3xl font-bold font-headline tracking-tight">Access Denied</h1>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                        You are currently authenticated with <span className="font-bold text-foreground">Standard Client Clearance</span>. This Strategic Intelligence Command is restricted to personnel with administrative credentials.
+                <div className="space-y-4 text-left">
+                    <h1 className="text-4xl font-bold font-headline tracking-tight text-center">Operational Expansion Required</h1>
+                    <p className="text-muted-foreground text-base leading-relaxed text-center">
+                        You are currently operating with <span className="font-bold text-foreground">Standard Client Clearance</span>. To unlock global competitive telemetry and oversee the enterprise data flow, you must elevate your clearance levels.
                     </p>
+                    <div className="pt-6 border-t border-dashed">
+                        <p className="text-sm text-muted-foreground italic leading-relaxed text-center">
+                            Mastering these administrative control planes adds a high-stakes "Strategic Intelligence" layer to your professional arsenal, preparing you for lead analyst roles in the data-moat era.
+                        </p>
+                    </div>
                 </div>
 
-                <div className="w-full p-5 rounded-xl bg-primary/5 border border-primary/20 text-left space-y-3 shadow-inner">
+                <div className="w-full p-6 rounded-2xl bg-primary/5 border border-primary/20 text-left space-y-4 shadow-inner">
                     <div className="flex items-center gap-2">
-                        <Activity className="w-3 h-3 text-primary animate-pulse" />
-                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Protocol for Elevation:</span>
+                        <Zap className="w-4 h-4 text-primary animate-pulse" />
+                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Self-Initiated Promotion Protocol:</span>
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                        To access global competitive telemetry and client pipeline data, open your <span className="font-bold text-foreground">Profile Menu</span> (top-right avatar) and use the <span className="font-bold text-foreground">"Switch Role"</span> toggle to elevate to <span className="font-bold text-foreground italic">Admin</span> status.
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                        To activate global reconnaissance and manage client pipeline data, open your <span className="font-bold text-foreground">Profile Menu</span> (top-right avatar) and use the <span className="font-bold text-foreground">"Switch Role"</span> toggle to elevate to <span className="font-bold text-foreground">Admin</span> status.
                     </p>
                 </div>
 
                 <div className="flex flex-col w-full gap-3 pt-4">
-                    <Button variant="outline" asChild className="w-full">
+                    <Button variant="outline" asChild className="w-full h-12 font-bold uppercase tracking-widest text-xs">
                         <Link href="/dashboard">Return to Enterprise Hub</Link>
                     </Button>
                 </div>
