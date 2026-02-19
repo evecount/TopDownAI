@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, ScanLine, Globe, Database, BarChart3, Cpu, Layers, Microscope, Factory, ShoppingBasket, Trophy, Star, Zap, TrendingUp, Wand2 } from 'lucide-react';
+import { ArrowRight, Globe, Database, Cpu, Layers, Microscope, Factory, ShoppingBasket, Trophy, Star, Zap, TrendingUp, Wand2, ScanLine } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Progress } from '@/components/ui/progress';
@@ -58,14 +58,14 @@ export default function Home() {
             <span className="font-headline text-2xl font-bold text-foreground">TopDownAI</span>
           </Link>
           <div className="flex items-center gap-6">
-             <nav className="hidden md:flex items-center gap-8 text-base font-bold">
+             <nav className="hidden md:flex items-center gap-8 text-base font-bold text-foreground/80">
                 <Link href="#" className="hover:text-primary transition-colors">Data Engine</Link>
-                <Link href="#" className="hover:text-primary transition-colors">API Access</Link>
-                <Link href="#" className="hover:text-primary transition-colors">Enterprise</Link>
+                <Link href="/contact" className="hover:text-primary transition-colors">Services</Link>
+                <Link href="/dashboard" className="hover:text-primary transition-colors">Client Portal</Link>
             </nav>
             <Button size="lg" className="font-bold px-8 h-12 text-base shadow-lg shadow-primary/20" asChild>
-                <Link href="/dashboard">
-                Client Portal <ArrowRight className="ml-2 h-5 w-5" />
+                <Link href="/contact">
+                Contact Analysts <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
             </Button>
           </div>
@@ -77,15 +77,15 @@ export default function Home() {
         <section className="w-full py-12 md:py-20 bg-primary overflow-hidden">
           <div className="container px-4 md:px-6 mx-auto">
             <div className="grid gap-12 lg:grid-cols-2 items-center max-w-7xl mx-auto">
-                {/* HERO TEXT CARD - SLIMMED DOWN */}
-                <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit overflow-hidden max-w-2xl">
-                  <CardContent className="p-8 md:p-12 space-y-8 text-left">
+                {/* HERO TEXT CARD */}
+                <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit overflow-hidden max-w-xl">
+                  <CardContent className="p-8 md:p-10 space-y-8 text-left">
                     <div className="space-y-6">
                         <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl font-headline leading-[1.1] text-foreground">
                           Own the Data of Global Consumption
                         </h1>
                         <p className="max-w-md text-muted-foreground text-lg md:text-xl leading-relaxed font-medium">
-                          Enterprise-grade visual engine for CPG brands. Utilize computer vision with high-fidelity datasets to optimize procurement and shorten R&D cycles.
+                          Bespoke visual engines for CPG brands. Utilize computer vision with high-fidelity datasets to optimize procurement and shorten R&D cycles.
                         </p>
                     </div>
                     
@@ -95,17 +95,17 @@ export default function Home() {
                             Launch Deployment Demo
                           </Link>
                         </Button>
-                        <Button size="lg" variant="outline" className="h-12 px-8 text-lg border-primary text-primary hover:bg-primary/5 w-full sm:w-auto whitespace-nowrap font-bold">
-                          Request API Credentials
+                        <Button size="lg" variant="outline" className="h-12 px-8 text-lg border-primary text-primary hover:bg-primary/5 w-full sm:w-auto whitespace-nowrap font-bold" asChild>
+                          <Link href="/contact">
+                            Contact Strategic Analysts
+                          </Link>
                         </Button>
                     </div>
 
-                    <div className="pt-8 flex flex-col sm:flex-row items-center gap-4 border-t border-primary/10">
+                    <div className="pt-6 flex items-center gap-4 border-t border-primary/10">
                         <div className="flex items-center gap-4">
-                            <Globe className="w-8 h-8 text-primary" />
-                            <div className="flex flex-col">
-                                <p className="text-sm font-bold uppercase tracking-[0.1em] text-foreground">Proudly Engineered in Singapore</p>
-                            </div>
+                            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                            <p className="text-sm font-bold uppercase tracking-[0.2em] text-foreground">Proudly Engineered in Singapore</p>
                         </div>
                     </div>
                   </CardContent>
@@ -114,10 +114,7 @@ export default function Home() {
                  {/* MOBILE MOCKUP SECTION */}
                  <div className="flex justify-center lg:justify-end">
                     <div className="relative w-[300px] h-[580px] md:w-[340px] md:h-[680px] bg-sidebar rounded-[3.5rem] border-[10px] border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group scale-95 md:scale-100 origin-center transition-transform duration-500 hover:rotate-1">
-                        {/* Notch */}
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-8 bg-sidebar-accent rounded-b-2xl z-20"></div>
-                        
-                        {/* Mock App UI */}
                         <div className="flex-1 bg-background p-8 flex flex-col gap-6 pt-16 text-foreground text-left">
                             <div className="flex justify-between items-center">
                                 <div className="space-y-1.5">
@@ -160,8 +157,6 @@ export default function Home() {
                                 <p className="text-sm text-muted-foreground leading-relaxed">Scan your top-down meal flatlays. Our AI identifies dietary markers. You earn rewards, we get the data.</p>
                             </div>
                         </div>
-
-                        {/* Home Indicator */}
                         <div className="h-1.5 w-28 bg-muted/30 mx-auto mb-4 rounded-full"></div>
                     </div>
                 </div>
@@ -182,7 +177,6 @@ export default function Home() {
                 <div className="flex flex-col md:flex-row items-start justify-between gap-12 max-w-6xl mx-auto relative px-4 md:px-0">
                     <div className="absolute top-12 left-0 w-full h-1 bg-primary/20 -translate-y-1/2 hidden md:block z-0" />
                     
-                    {/* Step 1 */}
                     <div className="flex flex-col items-center gap-6 relative z-10 bg-background md:px-6">
                         <div className="w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-2xl shadow-primary/30 ring-[12px] ring-background">
                             <ScanLine className="w-12 h-12 text-primary-foreground" />
@@ -193,7 +187,6 @@ export default function Home() {
                         </div>
                     </div>
 
-                    {/* Step 2 */}
                     <div className="flex flex-col items-center gap-6 relative z-10 bg-background md:px-6">
                         <div className="w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-2xl shadow-primary/30 ring-[12px] ring-background">
                             <Wand2 className="w-12 h-12 text-primary-foreground" />
@@ -204,7 +197,6 @@ export default function Home() {
                         </div>
                     </div>
 
-                    {/* Step 3 */}
                     <div className="flex flex-col items-center gap-6 relative z-10 bg-background md:px-6">
                         <div className="w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-2xl shadow-primary/30 ring-[12px] ring-background">
                             <Database className="w-12 h-12 text-primary-foreground" />
@@ -215,7 +207,6 @@ export default function Home() {
                         </div>
                     </div>
 
-                    {/* Step 4 */}
                     <div className="flex flex-col items-center gap-6 relative z-10 bg-background md:px-6">
                         <div className="w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-2xl shadow-primary/30 ring-[12px] ring-background">
                             <TrendingUp className="w-12 h-12 text-primary-foreground" />
@@ -225,14 +216,6 @@ export default function Home() {
                             <p className="text-lg text-muted-foreground max-w-[200px] leading-relaxed font-medium">You receive aggregated market signals to inform global R&D and procurement cycles.</p>
                         </div>
                     </div>
-                </div>
-
-                <div className="mt-20 text-center max-w-4xl mx-auto p-12 rounded-[2rem] bg-muted/20 border border-dashed">
-                    <p className="text-sm font-bold text-primary uppercase tracking-[0.4em] mb-4">The ROI of Intelligence</p>
-                    <p className="text-2xl text-muted-foreground leading-relaxed font-medium">
-                        By capturing visual intent directly from your consumer base, we eliminate the 3-6 month lag time of traditional retail reporting. 
-                        Every dollar spent on consumer activations feeds directly into your R&D data moat, reducing new product development and procurement forecasting cycles by up to 40%.
-                    </p>
                 </div>
             </div>
         </section>
@@ -268,7 +251,7 @@ export default function Home() {
                 <div className="flex flex-col items-center mb-20 text-center">
                     <h2 className="text-4xl font-bold tracking-tighter font-headline mb-6 lg:text-5xl">Proprietary Research Nodes</h2>
                     <p className="text-muted-foreground max-w-3xl text-xl lg:text-2xl leading-relaxed">
-                        Explore the high-fidelity signals captured across our global deployment network. Begin creating digital assets to inform data moats of the world's leading CPG brands and unlock new revenue streams.
+                        Explore high-fidelity signals captured across our global deployment network. Begin creating digital assets to inform the data moats of the world's leading CPG brands.
                     </p>
                 </div>
                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -284,12 +267,9 @@ export default function Home() {
                                     className="object-cover opacity-70 transition-opacity duration-500"
                                     data-ai-hint={image.imageHint}
                                 />
-                                {/* PERMANENT TECHNICAL INDICATOR */}
                                 <div className="absolute top-4 left-4 px-4 py-2 bg-black/70 text-primary text-xs font-mono rounded backdrop-blur-md border border-primary/20 font-bold uppercase tracking-widest">
                                     Research Node
                                 </div>
-                                
-                                {/* PERMANENT HUD OVERLAY */}
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent flex flex-col justify-end p-8">
                                     <div className="space-y-4 text-left">
                                         <div className="flex items-center gap-3">
@@ -333,9 +313,9 @@ export default function Home() {
                     </div>
                     <div className="flex flex-col items-center text-center space-y-8">
                         <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center">
-                            <BarChart3 className="w-12 h-12 text-primary" />
+                            <TrendingUp className="w-12 h-12 text-primary" />
                         </div>
-                        <h3 className="text-2xl font-bold font-headline leading-tight">Enterprise Analytics</h3>
+                        <h3 className="text-2xl font-bold font-headline leading-tight">Market Analytics</h3>
                         <p className="text-lg text-muted-foreground leading-relaxed max-w-xs font-medium">
                             Aggregate real-world dietary shifts. Track the rise of keto, celiac-compliance, and diabetic-friendly choices across demographics.
                         </p>
@@ -352,7 +332,6 @@ export default function Home() {
                 </div>
             </div>
         </section>
-
       </main>
 
       <footer className="border-t py-24 bg-muted/40">
@@ -362,7 +341,7 @@ export default function Home() {
               <h4 className="font-headline font-bold text-2xl text-primary">Data Engine</h4>
               <ul className="space-y-5 text-lg text-muted-foreground font-medium">
                 <li><Link href="#" className="hover:text-primary transition-colors">Labelled Datasets</Link></li>
-                <li><Link href="#" className="hover:text-primary transition-colors">API Docs</Link></li>
+                <li><Link href="/contact" className="hover:text-primary transition-colors">Support Services</Link></li>
                 <li><Link href="#" className="hover:text-primary transition-colors">Synthetic Models</Link></li>
               </ul>
             </div>
@@ -377,7 +356,7 @@ export default function Home() {
             <div className="space-y-8 text-left">
               <h4 className="font-headline font-bold text-2xl text-primary">Corporate</h4>
               <ul className="space-y-5 text-lg text-muted-foreground font-medium">
-                <li><Link href="#" className="hover:text-primary transition-colors">About Us</Link></li>
+                <li><Link href="/contact" className="hover:text-primary transition-colors">About Our Analysts</Link></li>
                 <li><Link href="#" className="hover:text-primary transition-colors">Eve Count Singapore</Link></li>
                 <li><Link href="#" className="hover:text-primary transition-colors">Ethics Board</Link></li>
               </ul>
