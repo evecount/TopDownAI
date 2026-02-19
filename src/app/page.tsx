@@ -272,7 +272,7 @@ export default function Home() {
                 <div className="flex flex-col items-center mb-20 text-center">
                     <h2 className="text-4xl font-bold tracking-tighter font-headline mb-6 lg:text-5xl">Proprietary Research Nodes</h2>
                     <p className="text-muted-foreground max-w-3xl text-xl lg:text-2xl leading-relaxed">
-                        Explore the high-fidelity signals captured across our global deployment network. Begin creating digital assets to inform data moats for the world's leading CPG brands and unlock new revenue streams.
+                        Explore the high-fidelity signals captured across our global deployment network. Begin creating digital assets to inform data moats of the world's leading CPG brands and unlock new revenue streams.
                     </p>
                 </div>
                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -283,22 +283,22 @@ export default function Home() {
                             <div key={image.id} className="relative aspect-square overflow-hidden rounded-2xl border-2 shadow-2xl bg-black group">
                                 <Image 
                                     src={image.imageUrl}
-                                    alt={image.description}
+                                    alt={item.label}
                                     fill
                                     className="object-cover opacity-70 transition-opacity duration-500"
                                     data-ai-hint={image.imageHint}
                                 />
-                                {/* PERMANENT TECHNICAL LABEL */}
-                                <div className="absolute top-4 left-4 px-4 py-2 bg-black/70 text-primary text-sm font-mono rounded backdrop-blur-md border border-primary/20 font-bold">
-                                    {item.label.toUpperCase()}
+                                {/* PERMANENT TECHNICAL INDICATOR */}
+                                <div className="absolute top-4 left-4 px-4 py-2 bg-black/70 text-primary text-xs font-mono rounded backdrop-blur-md border border-primary/20 font-bold uppercase tracking-widest">
+                                    Research Node
                                 </div>
                                 
                                 {/* PERMANENT HUD OVERLAY */}
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent flex flex-col justify-end p-8">
-                                    <div className="space-y-4">
+                                    <div className="space-y-4 text-left">
                                         <div className="flex items-center gap-3">
                                             <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
-                                            <span className="text-primary text-sm font-bold uppercase tracking-[0.2em]">Active Research Signal</span>
+                                            <span className="text-primary text-sm font-bold uppercase tracking-[0.2em]">{item.label}</span>
                                         </div>
                                         <div className="grid grid-cols-2 gap-4 pt-6 border-t border-white/20">
                                             <div>
