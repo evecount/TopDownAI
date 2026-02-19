@@ -1,10 +1,9 @@
-
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Wand2, Image as ImageIcon, Share2, Save, Camera, ScanLine } from 'lucide-react';
+import { Wand2, Image as ImageIcon, Share2, Save, Camera, ScanLine, RotateCcw } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -29,6 +28,7 @@ export default function VisualStudioPage() {
     
     const [resultImage, setResultImage] = useState<string | null>(null);
     const [resultRecipe, setResultRecipe] = useState<string | null>(null);
+    const [funnyError, setFunnyError] = useState<string | null>(null);
 
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -45,11 +45,6 @@ export default function VisualStudioPage() {
           } catch (error) {
             console.error('Error accessing camera:', error);
             setHasCameraPermission(false);
-            toast({
-              variant: 'destructive',
-              title: 'Camera Access Denied',
-              description: 'Please enable camera permissions in your browser settings to use this feature.',
-            });
           }
         };
     
@@ -61,7 +56,7 @@ export default function VisualStudioPage() {
                 stream.getTracks().forEach(track => track.stop());
             }
         }
-    }, [toast]);
+    }, []); // Empty dependency array to prevent infinite loops
     
     const handleDietChange = (dietId: string) => {
         setSelectedDiets(prev => 
@@ -101,6 +96,7 @@ export default function VisualStudioPage() {
             setIsLoading(true);
             setResultImage(null);
             setResultRecipe(null);
+            setFunnyError(null);
 
             try {
                 const result = await generateModifiedRecipeAndImage({
@@ -109,13 +105,12 @@ export default function VisualStudioPage() {
                 });
                 
                 if (!result.isFood) {
+                    setFunnyError(result.funnyErrorMessage || "I'm a chef, not a wizard! Try scanning actual food.");
                     toast({
                         variant: "destructive",
-                        title: "That's not food!",
-                        description: result.funnyErrorMessage || "I can only create recipes for food. Try again with a tasty dish!",
+                        title: "Scan Failed",
+                        description: "Check the result panel for details!",
                     });
-                    setResultImage(null);
-                    setResultRecipe(null);
                 } else {
                     setResultImage(result.image);
                     setResultRecipe(result.recipe);
@@ -132,6 +127,13 @@ export default function VisualStudioPage() {
                 setIsLoading(false);
             }
         }
+    };
+
+    const handleReset = () => {
+        setResultImage(null);
+        setResultRecipe(null);
+        setFunnyError(null);
+        setCapturedImageDataUri(null);
     };
 
     return (
@@ -162,15 +164,23 @@ export default function VisualStudioPage() {
                             <p className="text-sm">Please allow camera access in your browser to continue.</p>
                         </div>
                     )}
-                    {hasCameraPermission === true && <div className="absolute inset-0 scanner-animation"></div>}
+                    {hasCameraPermission === true && !isLoading && !resultRecipe && !funnyError && <div className="absolute inset-0 scanner-animation"></div>}
                 </div>
 
                 {capturedImageDataUri && (
-                    <div className="mt-4">
-                        <h3 className="font-semibold text-sm mb-2">Last Scan:</h3>
-                        <div className="relative w-24 h-24 rounded-md overflow-hidden border-2 border-primary">
-                            <Image src={capturedImageDataUri} alt="Captured preview" fill className="object-cover" />
+                    <div className="mt-4 flex items-center justify-between">
+                        <div>
+                            <h3 className="font-semibold text-sm mb-2">Last Scan:</h3>
+                            <div className="relative w-20 h-20 rounded-md overflow-hidden border-2 border-primary">
+                                <Image src={capturedImageDataUri} alt="Captured preview" fill className="object-cover" />
+                            </div>
                         </div>
+                        {(resultRecipe || funnyError) && (
+                            <Button variant="outline" size="sm" onClick={handleReset}>
+                                <RotateCcw className="mr-2 h-4 w-4" />
+                                New Scan
+                            </Button>
+                        )}
                     </div>
                 )}
                 
@@ -187,7 +197,7 @@ export default function VisualStudioPage() {
                 </div>
                 <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full mt-6">
                     <ScanLine className="mr-2 h-4 w-4" />
-                    {isLoading ? 'Generating...' : 'Scan Dish & Generate'}
+                    {isLoading ? 'Processing Scan...' : 'Scan & Generate'}
                 </Button>
             </CardContent>
         </Card>
@@ -200,46 +210,57 @@ export default function VisualStudioPage() {
             </CardHeader>
             <CardContent>
                 <div className="space-y-6">
-                    <div>
-                        <h4 className="font-semibold mb-2">Generated Image</h4>
-                        <div className="aspect-video w-full rounded-lg bg-muted/50 flex items-center justify-center relative overflow-hidden">
-                            {isLoading ? (
-                                <Skeleton className="w-full h-full" />
-                            ) : resultImage ? (
-                                <Image src={resultImage} alt="AI Generated Flat-Lay" fill className="object-cover" data-ai-hint="food flatlay"/>
-                            ) : (
-                                <div className="text-center text-muted-foreground">
-                                    <ImageIcon className="mx-auto h-12 w-12" />
-                                    <p>Image will be displayed here</p>
+                    {funnyError ? (
+                         <Alert variant="destructive" className="bg-destructive/10 border-destructive/20">
+                            <AlertTitle className="text-lg font-headline">🚨 Not Food Detected!</AlertTitle>
+                            <AlertDescription className="text-base italic">
+                                "{funnyError}"
+                            </AlertDescription>
+                        </Alert>
+                    ) : (
+                        <>
+                            <div>
+                                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wider text-muted-foreground">Generated Image</h4>
+                                <div className="aspect-video w-full rounded-lg bg-muted/50 flex items-center justify-center relative overflow-hidden border">
+                                    {isLoading ? (
+                                        <Skeleton className="w-full h-full" />
+                                    ) : resultImage ? (
+                                        <Image src={resultImage} alt="AI Generated Flat-Lay" fill className="object-cover" data-ai-hint="food flatlay"/>
+                                    ) : (
+                                        <div className="text-center text-muted-foreground">
+                                            <ImageIcon className="mx-auto h-12 w-12 opacity-20" />
+                                            <p className="text-xs">Image will be displayed here</p>
+                                        </div>
+                                    )}
                                 </div>
-                            )}
-                        </div>
-                    </div>
-                     <div>
-                        <h4 className="font-semibold mb-2">Generated Recipe</h4>
-                        <div className="h-80 w-full rounded-lg bg-muted/50 p-4 overflow-y-auto">
-                           {isLoading && !resultRecipe ? (
-                                <div className="space-y-4">
-                                    <Skeleton className="h-4 w-1/3" />
-                                    <Skeleton className="h-4 w-3/4" />
-                                    <Skeleton className="h-4 w-full" />
-                                    <Skeleton className="h-4 w-full" />
-                                    <Skeleton className="h-4 w-1/2" />
+                            </div>
+                            <div>
+                                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wider text-muted-foreground">Generated Recipe</h4>
+                                <div className="h-80 w-full rounded-lg bg-muted/50 p-4 overflow-y-auto border shadow-inner">
+                                {isLoading && !resultRecipe ? (
+                                        <div className="space-y-4">
+                                            <Skeleton className="h-4 w-1/3" />
+                                            <Skeleton className="h-4 w-3/4" />
+                                            <Skeleton className="h-4 w-full" />
+                                            <Skeleton className="h-4 w-full" />
+                                            <Skeleton className="h-4 w-1/2" />
+                                        </div>
+                                ) : resultRecipe ? (
+                                        <article className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap">{resultRecipe}</article>
+                                ) : (
+                                    <div className="text-center text-muted-foreground pt-12">
+                                            <p className="text-xs">Recipe will be displayed here</p>
+                                        </div>
+                                )}
                                 </div>
-                           ) : resultRecipe ? (
-                                <article className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap">{resultRecipe}</article>
-                           ) : (
-                               <div className="text-center text-muted-foreground pt-12">
-                                    <p>Recipe will be displayed here</p>
-                                </div>
-                           )}
-                        </div>
-                    </div>
+                            </div>
+                        </>
+                    )}
                 </div>
                  <div className="flex gap-4 mt-6">
                      <Button disabled={!resultRecipe} className="w-full">
                         <Save className="mr-2 h-4 w-4"/>
-                        Save Recipe
+                        Save
                     </Button>
                     <Button disabled={!resultRecipe} variant="outline" className="w-full">
                         <Share2 className="mr-2 h-4 w-4"/>
@@ -252,4 +273,3 @@ export default function VisualStudioPage() {
     </div>
   );
 }
-

@@ -33,7 +33,7 @@ const GenerateModifiedRecipeAndImageOutputSchema = z.object({
       "A new top-down flat-lay image of the modified dish, as a data URI that must include a MIME type and use Base64 encoding."
     ),
   isFood: z.boolean().describe("Whether or not the image appears to be food."),
-  funnyErrorMessage: z.string().optional().describe("A funny error message if the image is not food.")
+  funnyErrorMessage: z.string().optional().describe("A witty, slightly sarcastic, and funny error message if the image is not food.")
 });
 export type GenerateModifiedRecipeAndImageOutput = z.infer<
   typeof GenerateModifiedRecipeAndImageOutputSchema
@@ -53,11 +53,17 @@ const mainPrompt = ai.definePrompt({
     output: {
       schema: GenerateModifiedRecipeAndImageOutputSchema,
     },
-    prompt: `You are an expert chef who doubles as a witty food critic. Your primary job is to create recipes based on images, but you're not afraid to be funny if someone shows you something that isn't food.
-  
-    1.  **First, determine if the image provided is food.**
-        - If it IS food, set "isFood" to true. Then, analyze the dish in the image. Create a new, delicious, and practical recipe that adapts the dish to the following dietary modifications: {{{dietaryModifications}}}. The recipe should be formatted in Markdown with a title, ingredients, and numbered steps. Also, generate a new top-down flat-lay image of this modified dish.
-        - If it is NOT food, set "isFood" to false. Do not generate a recipe or an image. Instead, create a short, witty, and funny "funnyErrorMessage" explaining why you can't create a recipe for the object. For example, if you see a person, you could say "I'm a chef, not a cannibal! I can't make a recipe out of a person." or for a car, "As tempting as a '98 sedan sauté sounds, I'm not equipped for that kind of horsepower."
+    prompt: `You are a world-class chef with a razor-sharp wit and a side-hustle as a comedy critic. Your job is to analyze food photos and create dietary-specific recipes.
+
+    1. **Food Detection**: Look closely at the image. Is it actually food? 
+       - If it's a person, a pet, a car, a piece of furniture, or anything NOT edible, set "isFood" to false.
+       - If it IS food, set "isFood" to true.
+
+    2. **The "Not Food" Protocol**: If "isFood" is false, DO NOT generate a recipe. Instead, write a hilariously biting "funnyErrorMessage". Be creative! If it's a human, mention how you're a chef, not a biological researcher. If it's a shoe, mention that "Leather Soles" isn't a literal recipe suggestion.
+
+    3. **The "Food" Protocol**: If "isFood" is true:
+       - Create a delicious Markdown recipe adapting the dish to these diets: {{{dietaryModifications}}}. 
+       - Ensure the recipe includes a Title, Ingredients list, and clear Instructions.
   
     Image to analyze: {{media url=photoDataUri}}`,
   });
@@ -85,8 +91,6 @@ const mainPrompt = ai.definePrompt({
         };
       }
   
-      // If it is food, we still need to generate the image separately.
-      // The main prompt gave us the recipe, but we'll ask the image model for the picture.
       const imageGenerationResponse = await ai.generate({
         model: 'googleai/gemini-2.5-flash-image-preview',
         prompt: [
@@ -112,4 +116,3 @@ const mainPrompt = ai.definePrompt({
       };
     }
   );
-  
