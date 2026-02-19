@@ -214,7 +214,7 @@ export default function VisualStudioPage() {
                         </div>
                     </div>
 
-                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-12 rounded-2xl shadow-2xl shadow-primary/30 text-[11px] font-bold uppercase tracking-widest px-2 whitespace-nowrap">
+                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-12 rounded-2xl shadow-2xl shadow-primary/30 text-[11px] font-bold uppercase tracking-wider px-2 whitespace-nowrap">
                         <ScanLine className="mr-2 h-4 w-4" />
                         {isLoading ? 'UPLOADING...' : 'SCAN & SUBMIT ENTRY'}
                     </Button>
@@ -334,4 +334,3 @@ export default function VisualStudioPage() {
     </div>
   );
 }
-
