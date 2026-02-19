@@ -156,7 +156,7 @@ export default function VisualStudioPage() {
         </div>
         <div className="flex items-center gap-3 bg-primary/10 px-4 py-2 rounded-full border border-primary/20">
             <CheckCircle2 className="w-5 h-5 text-primary" />
-            <span className="text-sm font-bold uppercase tracking-widest text-primary">Inference Engine v3.0 Ready</span>
+            <span className="text-sm font-bold uppercase tracking-widest text-primary">Strategic Intelligence Active</span>
         </div>
       </div>
 
@@ -187,7 +187,7 @@ export default function VisualStudioPage() {
                         {hasCameraPermission === false && (
                             <div className="text-center text-muted-foreground p-6">
                                 <Camera className="mx-auto h-12 w-12 opacity-30" />
-                                <p className="mt-4 text-xs font-bold uppercase tracking-widest">Uplink Offline</p>
+                                <p className="mt-4 text-[12px] font-bold uppercase tracking-widest">Uplink Offline</p>
                                 <p className="text-xs mt-1">Grant camera access to start data capture.</p>
                             </div>
                         )}
@@ -214,9 +214,9 @@ export default function VisualStudioPage() {
                         </div>
                     </div>
 
-                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-12 rounded-2xl shadow-2xl shadow-primary/30 text-xs font-bold uppercase tracking-[0.1em] px-2 whitespace-nowrap">
+                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-12 rounded-2xl shadow-2xl shadow-primary/30 text-[11px] font-bold uppercase tracking-widest px-2 whitespace-nowrap">
                         <ScanLine className="mr-2 h-4 w-4" />
-                        {isLoading ? 'Uploading Signal...' : 'Scan & Submit Entry'}
+                        {isLoading ? 'UPLOADING...' : 'SCAN & SUBMIT ENTRY'}
                     </Button>
 
                     <div className="mt-2 text-center">
@@ -231,7 +231,7 @@ export default function VisualStudioPage() {
             </div>
             
             {(capturedImageDataUri || resultRecipe || funnyError) && (
-                <Button variant="ghost" size="sm" onClick={handleReset} className="mt-6 text-muted-foreground hover:text-primary font-bold uppercase tracking-widest text-xs">
+                <Button variant="ghost" size="sm" onClick={handleReset} className="mt-6 text-muted-foreground hover:text-primary font-bold uppercase tracking-widest text-[12px]">
                     <RotateCcw className="mr-2 h-4 w-4" />
                     Reset Deployment
                 </Button>
@@ -241,7 +241,7 @@ export default function VisualStudioPage() {
         {/* OUTPUT COLUMN */}
         <div className="space-y-8">
             <Card className="border-4 shadow-xl overflow-hidden">
-                <CardHeader className="bg-muted/10 border-b p-8">
+                <CardHeader className="bg-muted/10 border-b p-8 text-left">
                     <div className="flex justify-between items-start">
                         <div>
                             <CardTitle className="font-headline text-2xl">Resultant Data Product</CardTitle>
@@ -261,11 +261,11 @@ export default function VisualStudioPage() {
                     ) : (
                         <>
                             <div className="space-y-4">
-                                <h4 className="font-bold text-sm uppercase tracking-widest text-muted-foreground flex justify-between items-center">
+                                <h4 className="font-bold text-[12px] uppercase tracking-widest text-muted-foreground flex justify-between items-center">
                                     <span className="flex items-center gap-2"><ImageIcon className="w-4 h-4" /> Synthetic R&D Prototype</span>
                                     {resultImage && <span className="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded">VERIFIED_NODE</span>}
                                 </h4>
-                                <div className="aspect-[16/10] w-full rounded-2xl bg-muted/20 flex items-center justify-center relative overflow-hidden border-4 border-dashed border-muted shadow-inner">
+                                <div className="aspect-[16/10] w-full rounded-2xl bg-muted/20 flex items-center justify-center relative overflow-hidden border-4 border-dashed border-muted shadow-inner text-left">
                                     {isLoading ? (
                                         <Skeleton className="w-full h-full" />
                                     ) : resultImage ? (
@@ -273,17 +273,17 @@ export default function VisualStudioPage() {
                                     ) : (
                                         <div className="text-center text-muted-foreground p-10">
                                             <ImageIcon className="mx-auto h-20 w-20 opacity-10 mb-4" />
-                                            <p className="text-sm uppercase font-bold tracking-widest max-w-[200px] mx-auto opacity-40">Capture a node to generate a synthetic variant.</p>
+                                            <p className="text-[12px] uppercase font-bold tracking-widest max-w-[200px] mx-auto opacity-40">Capture a node to generate a synthetic variant.</p>
                                         </div>
                                     )}
                                 </div>
                             </div>
 
                             <div className="space-y-4">
-                                <h4 className="font-bold text-sm uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                                <h4 className="font-bold text-[12px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                                     <FileJson className="w-4 h-4" /> Structured Labeling Object
                                 </h4>
-                                <div className="h-96 w-full rounded-2xl bg-black p-6 overflow-y-auto border-4 border-black shadow-2xl relative group">
+                                <div className="h-96 w-full rounded-2xl bg-black p-6 overflow-y-auto border-4 border-black shadow-2xl relative group text-left">
                                     <div className="absolute top-4 right-4 text-xs font-mono text-green-500/50 uppercase tracking-widest font-bold">JSON_OUTPUT</div>
                                     {isLoading && !resultRecipe ? (
                                             <div className="space-y-6">
@@ -293,14 +293,14 @@ export default function VisualStudioPage() {
                                                 <Skeleton className="h-5 w-1/2 bg-muted/20" />
                                             </div>
                                     ) : resultRecipe ? (
-                                            <div className="font-mono text-[13px] text-green-500/90 leading-relaxed text-left">
+                                            <div className="font-mono text-[13px] text-green-500/90 leading-relaxed">
                                                 <div className="text-muted-foreground/50 italic mb-4">// TELEMETRY_SUCCESS: Signal parsed into research weights</div>
                                                 <article className="prose prose-sm prose-invert max-w-none whitespace-pre-wrap font-mono text-[13px]">{resultRecipe}</article>
                                             </div>
                                     ) : (
                                         <div className="flex flex-col items-center justify-center h-full text-muted-foreground/30 text-center space-y-4">
                                             <Terminal className="w-16 h-16 opacity-10" />
-                                            <p className="text-xs uppercase font-bold tracking-[0.3em]">Awaiting Uplink Stream</p>
+                                            <p className="text-[12px] uppercase font-bold tracking-[0.3em]">Awaiting Uplink Stream</p>
                                         </div>
                                     )}
                                 </div>
@@ -320,11 +320,11 @@ export default function VisualStudioPage() {
                 </CardFooter>
             </Card>
 
-            <div className="p-8 rounded-3xl bg-primary/5 border border-primary/20 flex gap-6 items-start">
+            <div className="p-8 rounded-3xl bg-primary/5 border border-primary/20 flex gap-6 items-start text-left">
                 <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
                     <Star className="w-8 h-8 text-primary" />
                 </div>
-                <div className="text-left">
+                <div>
                     <h5 className="text-lg font-bold uppercase tracking-tight text-foreground">Agency-Grade Resale Ready</h5>
                     <p className="text-muted-foreground leading-relaxed font-medium">This high-fidelity signal can be white-labeled and bundled into proprietary research packages for high-margin upsells to CPG retail partners.</p>
                 </div>
@@ -334,3 +334,4 @@ export default function VisualStudioPage() {
     </div>
   );
 }
+
