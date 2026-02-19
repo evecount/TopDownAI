@@ -67,39 +67,55 @@ export default function Home() {
 
       <main className="flex-1">
         {/* HERO COLOR BLOCK */}
-        <section className="w-full py-8 md:py-12 bg-primary overflow-hidden">
-          <div className="container px-4 md:px-6">
-            <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 items-center max-w-5xl mx-auto">
+        <section className="w-full py-12 md:py-20 bg-primary overflow-hidden">
+          <div className="container px-4 md:px-6 mx-auto">
+            <div className="grid gap-12 lg:grid-cols-2 items-center max-w-6xl mx-auto">
                 {/* HERO TEXT CARD */}
-                <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit">
-                  <CardContent className="p-8 md:p-10 lg:p-12 space-y-6">
-                    <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline leading-tight text-foreground text-left">
-                      Own the Data of Global Consumption
-                    </h1>
-                    <p className="max-w-[700px] text-muted-foreground md:text-base leading-relaxed text-left">
-                      The enterprise-grade visual engine for CPG brands and food manufacturers. Utilize computer vision with high-fidelity labeled datasets to optimize procurement and shorten R&D cycles.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                        <Button size="lg" className="font-bold shadow-lg shadow-primary/20" asChild>
+                <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit overflow-hidden">
+                  <CardContent className="p-8 md:p-12 lg:p-14 space-y-8">
+                    <div className="space-y-4">
+                        <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline leading-[1.1] text-foreground text-left">
+                          Own the Data of Global Consumption
+                        </h1>
+                        <p className="max-w-lg text-muted-foreground text-sm md:text-base leading-relaxed text-left">
+                          The enterprise-grade visual engine for CPG brands and food manufacturers. Utilize computer vision with high-fidelity labeled datasets to optimize procurement and shorten R&D cycles.
+                        </p>
+                    </div>
+                    
+                    <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+                        <Button size="lg" className="font-bold shadow-lg shadow-primary/20 w-full sm:w-auto" asChild>
                           <Link href="/visual-studio">
                             Launch Deployment Demo
                           </Link>
                         </Button>
-                        <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/5">
+                        <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/5 w-full sm:w-auto whitespace-nowrap">
                           Request API Credentials
                         </Button>
-                      </div>
+                    </div>
+
+                    <div className="pt-4 flex items-center gap-4 border-t border-primary/10">
+                        <div className="flex -space-x-2">
+                            {[1, 2, 3].map((i) => (
+                                <div key={i} className="w-8 h-8 rounded-full border-2 border-background bg-muted overflow-hidden">
+                                    <Image src={`https://picsum.photos/seed/${i}/100/100`} alt="User" width={32} height={32} />
+                                </div>
+                            ))}
+                        </div>
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                            Trusted by 12+ Fortune 500 Food Partners
+                        </p>
+                    </div>
                   </CardContent>
                 </Card>
                  
                  {/* MOBILE MOCKUP SECTION */}
                  <div className="flex justify-center lg:justify-end">
-                    <div className="relative w-[280px] h-[500px] md:w-[300px] md:h-[580px] bg-sidebar rounded-[3rem] border-8 border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group scale-90 md:scale-95 origin-center">
+                    <div className="relative w-[280px] h-[500px] md:w-[320px] md:h-[620px] bg-sidebar rounded-[3rem] border-8 border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group scale-95 md:scale-100 origin-center transition-transform duration-500 hover:rotate-1">
                         {/* Notch */}
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-sidebar-accent rounded-b-xl z-20"></div>
                         
                         {/* Mock App UI */}
-                        <div className="flex-1 bg-background p-6 flex flex-col gap-4 pt-10 text-foreground">
+                        <div className="flex-1 bg-background p-6 flex flex-col gap-5 pt-12 text-foreground">
                             <div className="flex justify-between items-center">
                                 <div className="space-y-1">
                                     <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest text-left">Client Campaign</p>
@@ -120,30 +136,30 @@ export default function Home() {
                             </div>
 
                             <div className="flex-1 flex flex-col items-center justify-center relative">
-                                <Link href="/visual-studio" className="relative w-32 h-32 md:w-40 md:h-40 group/scanner">
+                                <Link href="/visual-studio" className="relative w-36 h-36 md:w-44 md:h-44 group/scanner">
                                     <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/40 group-hover/scanner:border-primary transition-all duration-300 group-hover/scanner:scale-105 group-hover/scanner:rotate-6"></div>
                                     <div className="absolute inset-3 rounded-full bg-muted/50 flex items-center justify-center scanner-animation-container overflow-hidden shadow-inner">
                                          <div className="absolute inset-0 scanner-animation"></div>
                                          <div className="text-center text-primary z-10">
-                                            <ScanLine className="mx-auto h-10 w-10 md:h-14 md:w-14 opacity-80" />
+                                            <ScanLine className="mx-auto h-12 w-12 md:h-16 md:w-16 opacity-80" />
                                             <p className="mt-2 font-bold text-[10px] uppercase tracking-widest">Tap to Scan</p>
                                          </div>
                                     </div>
                                 </Link>
-                                <div className="mt-2 flex flex-col items-center gap-1">
+                                <div className="mt-4 flex flex-col items-center gap-1">
                                     <Zap className="w-3 h-3 text-primary animate-pulse" />
-                                    <p className="text-[9px] font-bold text-muted-foreground uppercase">Real-Time Data Uplink</p>
+                                    <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Real-Time Data Uplink</p>
                                 </div>
                             </div>
 
-                            <div className="bg-muted/30 p-3 rounded-xl border border-dashed border-muted">
+                            <div className="bg-muted/30 p-4 rounded-2xl border border-dashed border-muted">
                                 <p className="text-[9px] font-bold uppercase mb-1 text-left">How it works</p>
                                 <p className="text-[9px] text-muted-foreground text-left leading-relaxed">Scan your top-down meal flatlays. Our AI identifies dietary markers. You earn rewards, we get the data.</p>
                             </div>
                         </div>
 
                         {/* Home Indicator */}
-                        <div className="h-1 w-20 bg-muted mx-auto mb-2 rounded-full"></div>
+                        <div className="h-1.5 w-24 bg-muted/30 mx-auto mb-3 rounded-full"></div>
                     </div>
                 </div>
             </div>
@@ -152,7 +168,7 @@ export default function Home() {
 
         {/* INTELLIGENCE PIPELINE SECTION */}
         <section className="w-full py-16 bg-background border-y">
-            <div className="container px-4 md:px-6">
+            <div className="container px-4 md:px-6 mx-auto">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4 uppercase tracking-tighter">The Intelligence Pipeline</h2>
                     <p className="text-muted-foreground max-w-2xl mx-auto italic text-sm">
@@ -221,7 +237,7 @@ export default function Home() {
 
         {/* B2B FOCUS CATEGORIES */}
         <section className="w-full py-12 md:py-20 bg-muted/30">
-            <div className="container px-4 md:px-6">
+            <div className="container px-4 md:px-6 mx-auto">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4">Enterprise Data Vertical Solutions</h2>
                     <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -230,7 +246,7 @@ export default function Home() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {b2bCategories.map((cat, i) => (
-                        <div key={i} className="flex flex-col space-y-4 p-6 bg-background rounded-xl border shadow-sm">
+                        <div key={i} className="flex flex-col space-y-4 p-6 bg-background rounded-xl border shadow-sm transition-all hover:shadow-md hover:border-primary/50">
                             <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
                                 <cat.icon className="w-6 h-6 text-primary" />
                             </div>
@@ -246,7 +262,7 @@ export default function Home() {
 
         {/* SAMPLE HIGH-FIDELITY OUTPUTS */}
         <section className="w-full py-12 md:py-20 lg:py-24">
-            <div className="container px-4 md:px-6">
+            <div className="container px-4 md:px-6 mx-auto">
                 <div className="flex flex-col items-center mb-12 text-center">
                     <h2 className="text-3xl font-bold tracking-tighter font-headline mb-4">Sample High-Fidelity Outputs</h2>
                     <p className="text-muted-foreground max-w-2xl">
@@ -299,7 +315,7 @@ export default function Home() {
 
         {/* DETAILED ENTERPRISE FEATURES */}
         <section className="w-full py-12 md:py-20 border-t">
-            <div className="container px-4 md:px-6">
+            <div className="container px-4 md:px-6 mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                     <div className="flex flex-col items-center text-center space-y-4">
                         <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
