@@ -69,7 +69,7 @@ export default function Home() {
         {/* HERO COLOR BLOCK */}
         <section className="w-full py-8 md:py-12 bg-primary overflow-hidden">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-8 lg:grid-cols-2 lg:gap-16 items-center max-w-5xl mx-auto">
+            <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 items-center max-w-5xl mx-auto">
                 {/* HERO TEXT CARD */}
                 <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit">
                   <CardContent className="p-8 md:p-10 lg:p-12 space-y-6">
@@ -204,7 +204,7 @@ export default function Home() {
                         </div>
                         <div className="text-center">
                             <h4 className="font-bold text-sm uppercase tracking-widest mb-1">4. Inform</h4>
-                            <p className="text-[11px] text-muted-foreground max-w-[140px] leading-relaxed">You receive aggregated market signals to inform global R&D cycles.</p>
+                            <p className="text-[11px] text-muted-foreground max-w-[140px] leading-relaxed">You receive aggregated market signals to inform global R&D and procurement cycles.</p>
                         </div>
                     </div>
                 </div>
@@ -244,41 +244,8 @@ export default function Home() {
             </div>
         </section>
 
-        <section className="w-full py-12 md:py-20">
-            <div className="container px-4 md:px-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                    <div className="flex flex-col items-center text-center space-y-4">
-                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                            <Database className="w-8 h-8 text-primary" />
-                        </div>
-                        <h3 className="text-xl font-bold font-headline">Verified Labeling</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                            Every scan is processed into a structured data object, mapping visual pixels to ingredients, allergens, and dietary intent.
-                        </p>
-                    </div>
-                    <div className="flex flex-col items-center text-center space-y-4">
-                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                            <BarChart3 className="w-8 h-8 text-primary" />
-                        </div>
-                        <h3 className="text-xl font-bold font-headline">Enterprise Analytics</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                            Aggregate real-world dietary shifts. Track the rise of keto, celiac-compliance, and diabetic-friendly choices across demographics.
-                        </p>
-                    </div>
-                    <div className="flex flex-col items-center text-center space-y-4">
-                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                            <Globe className="w-8 h-8 text-primary" />
-                        </div>
-                        <h3 className="text-xl font-bold font-headline">Global Compliance</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                            Built with Singaporean data rigor. Our ethical pipeline ensures HIPAA/GDPR aligned research outputs for global healthcare brands.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section className="w-full pb-12 md:pb-20 lg:pb-24 mt-12">
+        {/* SAMPLE HIGH-FIDELITY OUTPUTS - NOW MOVED UP */}
+        <section className="w-full py-12 md:py-20 lg:py-24">
             <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center mb-12 text-center">
                     <h2 className="text-3xl font-bold tracking-tighter font-headline mb-4">Sample High-Fidelity Outputs</h2>
@@ -327,6 +294,41 @@ export default function Home() {
                         </div>
                     ))}
                  </div>
+            </div>
+        </section>
+
+        {/* DETAILED ENTERPRISE FEATURES - NOW MOVED DOWN */}
+        <section className="w-full py-12 md:py-20 border-t">
+            <div className="container px-4 md:px-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div className="flex flex-col items-center text-center space-y-4">
+                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                            <Database className="w-8 h-8 text-primary" />
+                        </div>
+                        <h3 className="text-xl font-bold font-headline">Verified Labeling</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                            Every scan is processed into a structured data object, mapping visual pixels to ingredients, allergens, and dietary intent.
+                        </p>
+                    </div>
+                    <div className="flex flex-col items-center text-center space-y-4">
+                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                            <BarChart3 className="w-8 h-8 text-primary" />
+                        </div>
+                        <h3 className="text-xl font-bold font-headline">Enterprise Analytics</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                            Aggregate real-world dietary shifts. Track the rise of keto, celiac-compliance, and diabetic-friendly choices across demographics.
+                        </p>
+                    </div>
+                    <div className="flex flex-col items-center text-center space-y-4">
+                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                            <Globe className="w-8 h-8 text-primary" />
+                        </div>
+                        <h3 className="text-xl font-bold font-headline">Global Compliance</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                            Built with Singaporean data rigor. Our ethical pipeline ensures HIPAA/GDPR aligned research outputs for global healthcare brands.
+                        </p>
+                    </div>
+                </div>
             </div>
         </section>
 
