@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Wand2, Image as ImageIcon, Share2, Save, Camera, ScanLine, RotateCcw, Trophy, Star, Zap, Terminal, FileJson, CheckCircle2, Database } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
