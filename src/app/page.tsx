@@ -73,42 +73,38 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        {/* HERO COLOR BLOCK */}
-        <section className="w-full py-16 md:py-24 bg-primary overflow-hidden">
+        {/* HERO SECTION */}
+        <section className="w-full py-12 md:py-20 bg-primary overflow-hidden">
           <div className="container px-4 md:px-6 mx-auto">
-            <div className="grid gap-16 lg:grid-cols-2 items-center max-w-7xl mx-auto">
-                {/* HERO TEXT CARD */}
-                <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit overflow-hidden">
-                  <CardContent className="p-10 md:p-14 lg:p-16 space-y-12 text-left">
-                    <div className="space-y-8">
-                        <div className="flex items-center gap-2 mb-2">
-                            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                            <span className="text-sm font-bold uppercase tracking-[0.3em] text-primary">Headquartered in Singapore | Leading AI Innovation</span>
-                        </div>
-                        <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline leading-[1.1] text-foreground">
+            <div className="grid gap-12 lg:grid-cols-2 items-center max-w-7xl mx-auto">
+                {/* HERO TEXT CARD - SLIMMED DOWN */}
+                <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit overflow-hidden max-w-2xl">
+                  <CardContent className="p-8 md:p-12 space-y-8 text-left">
+                    <div className="space-y-6">
+                        <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl font-headline leading-[1.1] text-foreground">
                           Own the Data of Global Consumption
                         </h1>
-                        <p className="max-w-lg text-muted-foreground text-xl md:text-2xl leading-relaxed font-medium">
-                          The enterprise-grade visual engine for CPG brands and food manufacturers. Utilize computer vision with high-fidelity labeled datasets to optimize procurement and shorten R&D cycles.
+                        <p className="max-w-md text-muted-foreground text-lg md:text-xl leading-relaxed font-medium">
+                          Enterprise-grade visual engine for CPG brands. Utilize computer vision with high-fidelity datasets to optimize procurement and shorten R&D cycles.
                         </p>
                     </div>
                     
-                    <div className="flex flex-wrap gap-6">
-                        <Button size="lg" className="h-14 px-10 text-xl font-bold shadow-2xl shadow-primary/20 w-full sm:w-auto" asChild>
+                    <div className="flex flex-wrap gap-4">
+                        <Button size="lg" className="h-12 px-8 text-lg font-bold shadow-2xl shadow-primary/20 w-full sm:w-auto" asChild>
                           <Link href="/visual-studio">
                             Launch Deployment Demo
                           </Link>
                         </Button>
-                        <Button size="lg" variant="outline" className="h-14 px-10 text-xl border-primary text-primary hover:bg-primary/5 w-full sm:w-auto whitespace-nowrap font-bold">
+                        <Button size="lg" variant="outline" className="h-12 px-8 text-lg border-primary text-primary hover:bg-primary/5 w-full sm:w-auto whitespace-nowrap font-bold">
                           Request API Credentials
                         </Button>
                     </div>
 
-                    <div className="pt-10 flex flex-col sm:flex-row items-center gap-6 border-t border-primary/10">
+                    <div className="pt-8 flex flex-col sm:flex-row items-center gap-4 border-t border-primary/10">
                         <div className="flex items-center gap-4">
-                            <Globe className="w-10 h-10 text-primary" />
+                            <Globe className="w-8 h-8 text-primary" />
                             <div className="flex flex-col">
-                                <p className="text-lg font-bold uppercase tracking-[0.1em] text-foreground">Proudly Engineered in Singapore</p>
+                                <p className="text-sm font-bold uppercase tracking-[0.1em] text-foreground">Proudly Engineered in Singapore</p>
                             </div>
                         </div>
                     </div>
@@ -117,7 +113,7 @@ export default function Home() {
                  
                  {/* MOBILE MOCKUP SECTION */}
                  <div className="flex justify-center lg:justify-end">
-                    <div className="relative w-[300px] h-[580px] md:w-[360px] md:h-[700px] bg-sidebar rounded-[3.5rem] border-[10px] border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group scale-95 md:scale-100 origin-center transition-transform duration-500 hover:rotate-1">
+                    <div className="relative w-[300px] h-[580px] md:w-[340px] md:h-[680px] bg-sidebar rounded-[3.5rem] border-[10px] border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group scale-95 md:scale-100 origin-center transition-transform duration-500 hover:rotate-1">
                         {/* Notch */}
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-8 bg-sidebar-accent rounded-b-2xl z-20"></div>
                         
