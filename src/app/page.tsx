@@ -17,6 +17,16 @@ export default function Home() {
     setYear(new Date().getFullYear());
   }, []);
 
+  const getTechnicalTitle = (hint: string) => {
+    const firstWord = hint.split(' ')[0].toLowerCase();
+    switch (firstWord) {
+      case 'salad': return 'VEGETATIVE SPECTRAL MAPPING';
+      case 'pasta': return 'STARCH MATRIX DECOMPOSITION';
+      case 'cocktail': return 'LIQUID PHASE IDENTIFICATION';
+      default: return 'MULTIVARIATE DIETARY DECOMPOSITION';
+    }
+  };
+
   const b2bCategories = [
     {
       title: 'CPG Synthetic Data',
@@ -291,7 +301,7 @@ export default function Home() {
                                         <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
                                         <span className="text-primary text-sm font-bold uppercase tracking-[0.2em]">Active Research Signal</span>
                                     </div>
-                                    <h4 className="text-white font-headline text-2xl font-bold leading-tight">{image.imageHint.split(' ')[0].toUpperCase()} ANALYSIS</h4>
+                                    <h4 className="text-white font-headline text-2xl font-bold leading-tight">{getTechnicalTitle(image.imageHint)}</h4>
                                     <div className="grid grid-cols-2 gap-4 pt-6 border-t border-white/20">
                                         <div>
                                             <p className="text-xs text-white/60 uppercase font-bold tracking-widest">Format</p>
