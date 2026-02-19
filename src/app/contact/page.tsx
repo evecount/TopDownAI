@@ -1,13 +1,31 @@
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Microscope, Database, Zap, Globe, Cpu, Users, ArrowLeft, Mail, Phone, MapPin } from 'lucide-react';
+import { Microscope, Database, Zap, Globe, Cpu, Users, ArrowLeft, Mail, MapPin } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    scope: '',
+  });
+
+  const handleTransmit = () => {
+    const subject = encodeURIComponent(`Deployment Request: ${formData.name}`);
+    const body = encodeURIComponent(
+      `Full Name: ${formData.name}\n` +
+      `Corporate Email: ${formData.email}\n\n` +
+      `Project Scope & Requirements:\n${formData.scope}`
+    );
+    
+    window.location.href = `mailto:gwen@evecount.com?subject=${subject}&body=${body}`;
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -36,8 +54,8 @@ export default function ContactPage() {
                 <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
                 <span className="text-xs font-bold uppercase tracking-[0.4em] text-primary">Strategic Reconnaissance Unit</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight mb-6">Strategic Support & Data Analytics</h1>
-              <p className="text-xl text-muted-foreground leading-relaxed font-medium">
+              <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight mb-6 text-left">Strategic Support & Data Analytics</h1>
+              <p className="text-xl text-muted-foreground leading-relaxed font-medium text-left">
                 We are a team of Singapore-based analysts and engineers punching above our weight. We provide SME-focused agility with the rigor required for global enterprise deployments.
               </p>
             </div>
@@ -64,7 +82,7 @@ export default function ContactPage() {
                 <h4 className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
                     <Users className="w-4 h-4" /> Global Collaboration
                 </h4>
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <p className="text-lg text-muted-foreground leading-relaxed text-left">
                     Based in Singapore, our analysts work directly with your internal teams to capture consumption intent across demographics, delivering structured research outputs that inform high-stakes procurement.
                 </p>
             </div>
@@ -73,26 +91,47 @@ export default function ContactPage() {
           {/* Contact Form */}
           <div className="space-y-8">
             <Card className="border-2 shadow-2xl">
-              <CardHeader className="p-8 pb-0">
+              <CardHeader className="p-8 pb-0 text-left">
                 <CardTitle className="text-2xl font-headline">Initialize Deployment Request</CardTitle>
                 <CardDescription className="text-lg">Speak directly with a Lead Analyst about your research requirements.</CardDescription>
               </CardHeader>
               <CardContent className="p-8 space-y-6">
                 <div className="grid gap-4">
-                  <div className="space-y-2">
+                  <div className="space-y-2 text-left">
                     <label className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Full Name</label>
-                    <Input placeholder="Enter your name" className="h-12 text-lg" />
+                    <Input 
+                      placeholder="Enter your name" 
+                      className="h-12 text-lg" 
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    />
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-2 text-left">
                     <label className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Corporate Email</label>
-                    <Input type="email" placeholder="email@company.com" className="h-12 text-lg" />
+                    <Input 
+                      type="email" 
+                      placeholder="email@company.com" 
+                      className="h-12 text-lg" 
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    />
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-2 text-left">
                     <label className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Project Scope</label>
-                    <Textarea placeholder="Describe your data vertical requirements..." className="min-h-[150px] text-lg p-4" />
+                    <Textarea 
+                      placeholder="Describe your data vertical requirements..." 
+                      className="min-h-[150px] text-lg p-4" 
+                      value={formData.scope}
+                      onChange={(e) => setFormData({ ...formData, scope: e.target.value })}
+                    />
                   </div>
                 </div>
-                <Button size="lg" className="w-full h-14 text-xl font-bold shadow-xl shadow-primary/20">
+                <Button 
+                  size="lg" 
+                  className="w-full h-14 text-xl font-bold shadow-xl shadow-primary/20"
+                  onClick={handleTransmit}
+                  disabled={!formData.name || !formData.email || !formData.scope}
+                >
                   Transmit Request <Zap className="ml-2 w-5 h-5 fill-primary-foreground" />
                 </Button>
               </CardContent>
@@ -119,7 +158,7 @@ export default function ContactPage() {
 
 function ServiceItem({ icon: Icon, title, description }: { icon: any; title: string; description: string }) {
   return (
-    <div className="flex gap-6 items-start">
+    <div className="flex gap-6 items-start text-left">
       <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
         <Icon className="w-8 h-8 text-primary" />
       </div>
