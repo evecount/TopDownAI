@@ -67,9 +67,9 @@ export default function Home() {
 
       <main className="flex-1">
         {/* HERO COLOR BLOCK */}
-        <section className="w-full py-8 md:py-12 bg-primary overflow-hidden">
+        <section className="w-full py-12 md:py-16 bg-primary overflow-hidden">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 items-center max-w-5xl mx-auto">
+            <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 items-center max-w-6xl mx-auto">
                 {/* HERO TEXT CARD */}
                 <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit">
                   <CardContent className="p-8 md:p-12 lg:p-14 space-y-6">
@@ -77,9 +77,9 @@ export default function Home() {
                       Own the Data of Global Consumption
                     </h1>
                     <p className="max-w-[700px] text-muted-foreground md:text-base leading-relaxed text-left">
-                      The enterprise-grade visual engine for CPG brands and food manufacturers. Turn consumer meal scans into high-fidelity labeled datasets to optimize procurement and shorten R&D cycles.
+                      The enterprise-grade visual engine for CPG brands and food manufacturers. Utilize computer vision with high-fidelity labeled datasets to optimize procurement and shorten R&D cycles.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                    <div className="flex flex-col sm:flex-row gap-4 pt-6">
                         <Button size="lg" className="font-bold shadow-lg shadow-primary/20" asChild>
                           <Link href="/visual-studio">
                             Launch Deployment Demo
