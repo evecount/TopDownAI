@@ -40,35 +40,36 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
                 </div>
             </div>
             <div className="flex items-center gap-2 mt-4">
-                <Badge variant={project.status === 'active' ? 'default' : 'secondary'} className="uppercase text-[10px] tracking-widest">
+                <Badge variant={project.status === 'active' ? 'default' : 'secondary'} className="uppercase text-[12px] tracking-widest">
                     {project.status}
                 </Badge>
-                <Badge variant="outline" className="uppercase text-[10px] tracking-widest">
+                <Badge variant="outline" className="uppercase text-[12px] tracking-widest">
                     CPG-NUTRITIONAL-V1
                 </Badge>
             </div>
         </div>
         <div className="flex gap-2">
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" className="h-10 px-4 text-sm font-bold">
                 <Share2 className="w-4 h-4 mr-2" />
                 Collaborate
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="sm" className="shadow-lg shadow-primary/20">
+                <Button size="sm" className="h-10 px-6 text-sm shadow-lg shadow-primary/20 font-bold">
                     <Download className="w-4 h-4 mr-2" />
                     Download Model Weights
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                 <DropdownMenuItem className="gap-2">
-                    <Database className="w-4 h-4" /> PyTorch Weights (.pt)
+              <DropdownMenuContent align="end" className="w-64 p-2">
+                 <DropdownMenuLabel className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold mb-1">Inference Formats</DropdownMenuLabel>
+                 <DropdownMenuItem className="gap-2 py-3 cursor-pointer">
+                    <Database className="w-4 h-4 text-primary" /> PyTorch Weights (.pt)
                  </DropdownMenuItem>
-                 <DropdownMenuItem className="gap-2">
-                    <Box className="w-4 h-4" /> ONNX Format (.onnx)
+                 <DropdownMenuItem className="gap-2 py-3 cursor-pointer">
+                    <Box className="w-4 h-4 text-blue-500" /> ONNX Format (.onnx)
                  </DropdownMenuItem>
-                 <DropdownMenuItem className="gap-2">
-                    <Terminal className="w-4 h-4" /> TensorRT Plan (.plan)
+                 <DropdownMenuItem className="gap-2 py-3 cursor-pointer">
+                    <Terminal className="w-4 h-4 text-green-500" /> TensorRT Plan (.plan)
                  </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -76,116 +77,99 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
       </div>
 
       <div className="grid gap-4 md:grid-cols-4">
-        <Card className="bg-primary/5 border-primary/20">
-            <CardHeader className="p-4 pb-2">
-                <CardDescription className="text-[10px] uppercase font-bold">Signal Accuracy</CardDescription>
-                <CardTitle className="text-2xl font-mono">99.8%</CardTitle>
-            </CardHeader>
-        </Card>
-        <Card>
-            <CardHeader className="p-4 pb-2">
-                <CardDescription className="text-[10px] uppercase font-bold">Total Tokens</CardDescription>
-                <CardTitle className="text-2xl font-mono">142K</CardTitle>
-            </CardHeader>
-        </Card>
-        <Card>
-            <CardHeader className="p-4 pb-2">
-                <CardDescription className="text-[10px] uppercase font-bold">Uptime Status</CardDescription>
-                <CardTitle className="text-2xl font-mono text-green-500">STABLE</CardTitle>
-            </CardHeader>
-        </Card>
-        <Card>
-            <CardHeader className="p-4 pb-2">
-                <CardDescription className="text-[10px] uppercase font-bold">Compliance</CardDescription>
-                <CardTitle className="text-2xl font-mono">SOC2/HIPAA</CardTitle>
-            </CardHeader>
-        </Card>
+        <MetricSummary title="Signal Accuracy" value="99.8%" />
+        <MetricSummary title="Total Nodes" value="142K" />
+        <MetricSummary title="Sync Status" value="STABLE" success />
+        <MetricSummary title="Compliance" value="SOC2/HIPAA" />
       </div>
 
       <Tabs defaultValue="images" className="w-full">
         <div className="flex items-center justify-between border-b pb-1">
-            <TabsList className="bg-transparent h-auto p-0 gap-6">
-                <TabsTrigger value="images" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 px-0">
+            <TabsList className="bg-transparent h-auto p-0 gap-8">
+                <TabsTrigger value="images" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-3 px-0 text-sm font-bold uppercase tracking-widest">
                     <ImageIcon className="mr-2 h-4 w-4" />Visual Nodes
                 </TabsTrigger>
-                <TabsTrigger value="blogs" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 px-0">
+                <TabsTrigger value="blogs" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-3 px-0 text-sm font-bold uppercase tracking-widest">
                     <FileText className="mr-2 h-4 w-4" />Synthetic Labels
                 </TabsTrigger>
-                <TabsTrigger value="data-scientist" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 px-0">
+                <TabsTrigger value="data-scientist" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-3 px-0 text-sm font-bold uppercase tracking-widest">
                     <Activity className="mr-2 h-4 w-4" />Lab Data
-                </TabsTrigger>
-                <TabsTrigger value="menu-descriptions" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 px-0">
-                    <ShieldCheck className="mr-2 h-4 w-4" />Audit Trails
                 </TabsTrigger>
             </TabsList>
         </div>
 
-        <TabsContent value="images" className="mt-6">
+        <TabsContent value="images" className="mt-8">
             <AssetGrid assets={imageAssets} />
         </TabsContent>
-        <TabsContent value="blogs" className="mt-6">
+        <TabsContent value="blogs" className="mt-8">
             <AssetList assets={blogAssets} />
         </TabsContent>
-        <TabsContent value="data-scientist" className="mt-6">
+        <TabsContent value="data-scientist" className="mt-8">
             <DataScientistView />
-        </TabsContent>
-        <TabsContent value="menu-descriptions" className="mt-6">
-            <AssetList assets={menuAssets} />
         </TabsContent>
       </Tabs>
     </div>
   );
 }
 
+function MetricSummary({ title, value, success }: { title: string; value: string; success?: boolean }) {
+    return (
+        <Card className="bg-muted/10 border-2">
+            <CardHeader className="p-4 pb-2">
+                <CardDescription className="text-[11px] uppercase font-bold tracking-widest text-muted-foreground">{title}</CardDescription>
+                <CardTitle className={cn("text-2xl font-mono font-bold", success ? "text-green-600" : "text-foreground")}>{value}</CardTitle>
+            </CardHeader>
+        </Card>
+    );
+}
+
 function DataScientistView() {
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="bg-muted/30 border-dashed">
-            <CardHeader>
-                <CardTitle className="text-sm font-bold uppercase tracking-widest flex items-center gap-2">
-                  <FileJson className="w-4 h-4 text-primary" /> Dataset JSON
-                </CardTitle>
-                <CardDescription className="text-xs">Proprietary structured labeling objects.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <div className="bg-black/5 p-3 rounded font-mono text-[10px] text-muted-foreground mb-4">
-                  {"{"} "node_id": "ND-891", "label": "KETO_SDR", "confidence": 0.998, "signals": [...] {"}"}
-                </div>
-                <Button variant="outline" size="sm" className="w-full">Download JSON</Button>
-            </CardContent>
-        </Card>
-        <Card className="bg-muted/30 border-dashed">
-            <CardHeader>
-                <CardTitle className="text-sm font-bold uppercase tracking-widest flex items-center gap-2">
-                  <FileSpreadsheet className="w-4 h-4 text-green-500" /> Research CSV
-                </CardTitle>
-                <CardDescription className="text-xs">Flattened tabular consumption signals.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <div className="bg-black/5 p-3 rounded font-mono text-[10px] text-muted-foreground mb-4">
-                  timestamp,node_id,label,conf,lat,lng<br/>
-                  2023-07-20,ND-891,KETO,0.99,1.3521,103.81
-                </div>
-                <Button variant="outline" size="sm" className="w-full">Download CSV</Button>
-            </CardContent>
-        </Card>
-        <Card className="bg-muted/30 border-dashed">
-            <CardHeader>
-                <CardTitle className="text-sm font-bold uppercase tracking-widest flex items-center gap-2">
-                  <Terminal className="w-4 h-4" /> API Access Specs
-                </CardTitle>
-                <CardDescription className="text-xs">Direct endpoint configuration nodes.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <div className="bg-black/5 p-3 rounded font-mono text-[10px] text-muted-foreground mb-4">
-                  GET /v1/datasets/proj-1/nodes<br/>
-                  Authorization: Bearer [TOKEN]
-                </div>
-                <Button variant="outline" size="sm" className="w-full">View API Docs</Button>
-            </CardContent>
-        </Card>
+    <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <DataProductCard 
+            icon={FileJson} 
+            title="Dataset JSON" 
+            desc="Proprietary structured labeling objects for internal SDKs."
+            code='{ "node_id": "ND-891", "label": "KETO_SDR", "confidence": 0.998 }'
+            buttonText="Download JSON"
+        />
+        <DataProductCard 
+            icon={FileSpreadsheet} 
+            title="Research CSV" 
+            desc="Flattened tabular consumption signals for market analysis."
+            code="timestamp,node_id,label,conf,lat,lng\n2023-07-20,ND-891,KETO,0.99"
+            buttonText="Download CSV"
+        />
+        <DataProductCard 
+            icon={Terminal} 
+            title="API Access Specs" 
+            desc="Direct endpoint configuration for real-time node uplinks."
+            code="GET /v1/datasets/proj-1/nodes\nAuthorization: Bearer [TOKEN]"
+            buttonText="View API Docs"
+        />
     </div>
   )
+}
+
+function DataProductCard({ icon: Icon, title, desc, code, buttonText }: { icon: any; title: string; desc: string; code: string; buttonText: string }) {
+    return (
+        <Card className="bg-card border-2 shadow-sm flex flex-col h-full">
+            <CardHeader>
+                <CardTitle className="text-base font-bold uppercase tracking-widest flex items-center gap-3">
+                  <Icon className="w-5 h-5 text-primary" /> {title}
+                </CardTitle>
+                <CardDescription className="text-sm font-medium leading-relaxed">{desc}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1">
+                <div className="bg-black p-4 rounded-lg font-mono text-[11px] text-green-500/80 mb-6 border shadow-inner overflow-hidden">
+                    <code className="whitespace-pre-wrap">{code}</code>
+                </div>
+                <Button variant="outline" className="w-full h-12 font-bold uppercase tracking-widest border-2">
+                    {buttonText}
+                </Button>
+            </CardContent>
+        </Card>
+    )
 }
 
 function AssetGrid({ assets }: { assets: Asset[] }) {
@@ -195,8 +179,8 @@ function AssetGrid({ assets }: { assets: Asset[] }) {
             {assets.map(asset => {
                 const image = PlaceHolderImages.find(p => p.id === asset.imageId);
                 return (
-                    <Card key={asset.id} className="overflow-hidden group border shadow-sm hover:border-primary transition-colors">
-                        <div className="relative h-48 w-full bg-black">
+                    <Card key={asset.id} className="overflow-hidden group border-2 shadow-sm hover:border-primary transition-all duration-300">
+                        <div className="relative h-56 w-full bg-black">
                             {image && (
                                 <Image 
                                     src={image.imageUrl} 
@@ -206,15 +190,15 @@ function AssetGrid({ assets }: { assets: Asset[] }) {
                                     data-ai-hint={image.imageHint}
                                 />
                             )}
-                            <div className="absolute top-2 left-2 px-1.5 py-0.5 bg-black/60 text-[8px] text-primary font-mono rounded backdrop-blur-md">
+                            <div className="absolute top-3 left-3 px-2 py-1 bg-black/70 text-[10px] text-primary font-mono rounded backdrop-blur-md border border-primary/20 uppercase tracking-widest font-bold">
                                 NODE_ID_{asset.id.toUpperCase()}
                             </div>
                         </div>
-                         <CardHeader className="p-4">
-                            <CardTitle className="text-sm font-bold truncate">{asset.name}</CardTitle>
-                            <div className="flex items-center justify-between mt-2">
-                                <p className="text-[10px] text-muted-foreground uppercase font-bold">confidence</p>
-                                <p className="text-[10px] font-mono text-primary">99.2%</p>
+                         <CardHeader className="p-5">
+                            <CardTitle className="text-base font-bold truncate">{asset.name}</CardTitle>
+                            <div className="flex items-center justify-between mt-3">
+                                <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">Confidence Signal</p>
+                                <p className="text-xs font-mono font-bold text-primary">99.84%</p>
                             </div>
                          </CardHeader>
                     </Card>
@@ -227,18 +211,18 @@ function AssetGrid({ assets }: { assets: Asset[] }) {
 function AssetList({ assets }: { assets: Asset[] }) {
     if (assets.length === 0) return <EmptyState />;
     return (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
             {assets.map(asset => (
-                 <Card key={asset.id} className="bg-muted/30">
-                    <CardHeader className="pb-2">
+                 <Card key={asset.id} className="bg-card border-2 border-dashed">
+                    <CardHeader className="pb-3 p-6">
                         <div className="flex justify-between items-start">
-                            <CardTitle className="text-base font-bold leading-tight">{asset.name}</CardTitle>
-                            <Badge variant="outline" className="text-[9px] font-mono shrink-0">LABEL_SET_V1</Badge>
+                            <CardTitle className="text-lg font-bold leading-tight">{asset.name}</CardTitle>
+                            <Badge variant="outline" className="text-[10px] font-mono tracking-widest uppercase py-1">LABEL_V1</Badge>
                         </div>
-                        <CardDescription className="text-[10px]">TIMESTAMP: {new Date(asset.createdAt).toISOString()}</CardDescription>
+                        <CardDescription className="text-[10px] font-bold uppercase tracking-widest">TIMESTAMP: {new Date(asset.createdAt).toISOString()}</CardDescription>
                     </CardHeader>
-                    <CardContent>
-                        <div className="p-3 rounded bg-black/5 border font-mono text-xs text-muted-foreground line-clamp-4 leading-relaxed">
+                    <CardContent className="p-6 pt-0">
+                        <div className="p-4 rounded-lg bg-black/5 border font-mono text-xs text-muted-foreground leading-relaxed italic">
                             {asset.content}
                         </div>
                     </CardContent>
@@ -248,13 +232,15 @@ function AssetList({ assets }: { assets: Asset[] }) {
     )
 }
 
-
 function EmptyState() {
     return (
-      <div className="text-center py-20 border-2 border-dashed rounded-xl bg-muted/10">
-        <Activity className="w-10 h-10 text-muted-foreground mx-auto mb-4 opacity-20" />
-        <h3 className="text-lg font-medium">Data Pipeline Empty</h3>
-        <p className="text-sm text-muted-foreground">Trigger a scan deployment to populate this dataset.</p>
+      <div className="text-center py-24 border-4 border-dashed rounded-2xl bg-muted/5">
+        <Activity className="w-16 h-16 text-muted-foreground mx-auto mb-6 opacity-20" />
+        <h3 className="text-2xl font-bold font-headline">Data Pipeline Empty</h3>
+        <p className="text-lg text-muted-foreground max-w-sm mx-auto">Trigger a scan deployment to populate this dataset with high-fidelity nodes.</p>
       </div>
     );
-  }
+}
+
+import { cn } from '@/lib/utils';
+import { DropdownMenuLabel } from '@/components/ui/dropdown-menu';

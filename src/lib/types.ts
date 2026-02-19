@@ -58,3 +58,5 @@ export type Conversation = {
   lastMessageContent: string;
   unreadCount: number;
 };
+
+export type DataProductFormat = 'JSON' | 'CSV' | 'ONNX' | 'PyTorch' | 'TensorRT';

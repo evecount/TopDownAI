@@ -1,10 +1,9 @@
-
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Wand2, Image as ImageIcon, Share2, Save, Camera, ScanLine, RotateCcw, Trophy, Star, Zap } from 'lucide-react';
+import { Wand2, Image as ImageIcon, Share2, Save, Camera, ScanLine, RotateCcw, Trophy, Star, Zap, Terminal, FileJson, CheckCircle2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -118,6 +117,10 @@ export default function VisualStudioPage() {
                 } else {
                     setResultImage(result.image);
                     setResultRecipe(result.recipe);
+                    toast({
+                        title: "Node Captured Successfully",
+                        description: "Data signal has been structured and labeled.",
+                    });
                 }
 
             } catch (error) {
@@ -142,164 +145,190 @@ export default function VisualStudioPage() {
     };
 
     return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold font-headline">AI Research Studio</h1>
-        <p className="text-muted-foreground">
-          Deploy and test high-fidelity visual labeling models on real-world dishes.
-        </p>
+    <div className="space-y-10 pb-20 max-w-7xl mx-auto">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="text-left">
+            <h1 className="text-4xl font-bold font-headline tracking-tight">AI Research Studio</h1>
+            <p className="text-xl text-muted-foreground mt-2 font-medium">
+                Deploy and test high-fidelity visual labeling models on real-world consumption signals.
+            </p>
+        </div>
+        <div className="flex items-center gap-3 bg-primary/10 px-4 py-2 rounded-full border border-primary/20">
+            <CheckCircle2 className="w-5 h-5 text-primary" />
+            <span className="text-sm font-bold uppercase tracking-widest text-primary">Inference Engine v3.0 Ready</span>
+        </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="grid gap-12 lg:grid-cols-2">
         {/* INPUT COLUMN - MOBILE MOCKUP */}
         <div className="flex flex-col items-center">
-            <div className="relative w-full max-w-[320px] aspect-[9/18.5] bg-sidebar rounded-[3rem] border-8 border-sidebar-accent shadow-2xl overflow-hidden flex flex-col">
+            <div className="relative w-full max-w-[340px] aspect-[9/18.5] bg-sidebar rounded-[3.5rem] border-[10px] border-sidebar-accent shadow-2xl overflow-hidden flex flex-col">
                 {/* Notch */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-sidebar-accent rounded-b-xl z-20"></div>
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-8 bg-sidebar-accent rounded-b-2xl z-20"></div>
                 
                 {/* Mock App UI */}
-                <div className="flex-1 bg-background p-5 flex flex-col gap-4 pt-10 text-foreground overflow-y-auto">
+                <div className="flex-1 bg-background p-6 flex flex-col gap-6 pt-16 text-foreground overflow-y-auto">
                     <div className="flex justify-between items-center mb-2">
-                        <div className="space-y-0.5 text-left">
-                            <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Deployment Active</p>
-                            <h3 className="font-headline font-bold text-sm leading-tight">Artisan Bakery<br/>Data Uplink</h3>
+                        <div className="space-y-1 text-left">
+                            <p className="text-[11px] uppercase font-bold text-muted-foreground tracking-widest">Client Campaign</p>
+                            <h3 className="font-headline font-bold text-base leading-tight">Artisan Bakery<br/>Data Uplink</h3>
                         </div>
-                        <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-                            <Trophy className="w-4 h-4 text-primary" />
+                        <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                            <Zap className="w-5 h-5 text-primary" />
                         </div>
                     </div>
 
                     {/* Camera Feed Screen */}
-                    <div className="relative w-full aspect-square rounded-2xl bg-muted overflow-hidden flex items-center justify-center border">
+                    <div className="relative w-full aspect-square rounded-[2rem] bg-muted overflow-hidden flex items-center justify-center border-2 border-dashed border-primary/30 shadow-inner">
                         <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
                         <canvas ref={canvasRef} className="hidden" />
                         
                         {hasCameraPermission === false && (
-                            <div className="text-center text-muted-foreground p-4">
-                                <Camera className="mx-auto h-10 w-10 opacity-40" />
-                                <p className="mt-2 text-[10px] font-bold uppercase">Uplink Failed</p>
-                                <p className="text-[10px]">Camera access required for node capture.</p>
+                            <div className="text-center text-muted-foreground p-6">
+                                <Camera className="mx-auto h-12 w-12 opacity-30" />
+                                <p className="mt-4 text-[12px] font-bold uppercase tracking-widest">Uplink Offline</p>
+                                <p className="text-[12px] mt-1">Grant camera access to start data capture.</p>
                             </div>
                         )}
                         {hasCameraPermission === true && !isLoading && !resultRecipe && !funnyError && <div className="absolute inset-0 scanner-animation"></div>}
                         
                         {/* Technical Overlay */}
-                        <div className="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/60 text-[8px] text-primary font-mono rounded backdrop-blur-md z-10">
-                            LIVE_SIGNAL_ID: {signalId || 'INITIALIZING...'}
+                        <div className="absolute bottom-4 left-4 px-3 py-1 bg-black/70 text-[10px] text-primary font-mono rounded backdrop-blur-md z-10 font-bold uppercase tracking-widest border border-primary/20">
+                            SIGNAL_ID: {signalId || 'SYNCING...'}
                         </div>
                     </div>
 
                     {/* Diet Selection UI within Mockup */}
-                    <div className="space-y-3">
-                        <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground text-left">Research Parameters</h4>
-                        <div className="grid gap-2">
+                    <div className="space-y-4">
+                        <h4 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground text-left flex items-center gap-2">
+                           <Terminal className="w-3 h-3" /> Research Parameters
+                        </h4>
+                        <div className="grid gap-3">
                             {dietaryOptions.map(diet => (
-                                <div key={diet.id} className="flex items-center space-x-2 bg-muted/30 p-2 rounded-lg border border-dashed hover:border-primary transition-colors">
-                                    <Checkbox id={diet.id} onCheckedChange={() => handleDietChange(diet.id)} className="h-3 w-3" />
-                                    <Label htmlFor={diet.id} className="text-[12px] cursor-pointer font-medium">{diet.label}</Label>
+                                <div key={diet.id} className="flex items-center space-x-3 bg-muted/30 p-3 rounded-xl border-2 border-dashed hover:border-primary transition-all cursor-pointer group">
+                                    <Checkbox id={diet.id} onCheckedChange={() => handleDietChange(diet.id)} className="h-4 w-4 rounded-full border-primary" />
+                                    <Label htmlFor={diet.id} className="text-[14px] cursor-pointer font-bold uppercase tracking-tight group-hover:text-primary transition-colors">{diet.label}</Label>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-11 rounded-xl shadow-lg shadow-primary/20">
-                        <ScanLine className="mr-2 h-4 w-4" />
-                        <span className="text-xs font-bold uppercase tracking-widest">{isLoading ? 'Processing...' : 'Capture Node'}</span>
+                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-14 rounded-2xl shadow-2xl shadow-primary/30 text-base font-bold uppercase tracking-[0.2em]">
+                        <ScanLine className="mr-3 h-5 w-5" />
+                        {isLoading ? 'Processing Signal...' : 'Capture Research Node'}
                     </Button>
 
                     <div className="mt-2 text-center">
-                         <div className="flex flex-col items-center gap-1">
-                            <Zap className="w-3 h-3 text-primary animate-pulse" />
-                            <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-tighter">Real-Time Data Encryption Enabled</p>
-                        </div>
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest animate-pulse flex items-center justify-center gap-2">
+                           <Database className="w-3 h-3" /> Secure Data Encryption Active
+                        </p>
                     </div>
                 </div>
 
                 {/* Home Indicator */}
-                <div className="h-1 w-20 bg-muted mx-auto mb-2 rounded-full"></div>
+                <div className="h-1.5 w-24 bg-muted/40 mx-auto mb-4 rounded-full"></div>
             </div>
             
             {(capturedImageDataUri || resultRecipe || funnyError) && (
-                <Button variant="ghost" size="sm" onClick={handleReset} className="mt-4 text-muted-foreground hover:text-primary">
-                    <RotateCcw className="mr-2 h-3 w-3" />
+                <Button variant="ghost" size="sm" onClick={handleReset} className="mt-6 text-muted-foreground hover:text-primary font-bold uppercase tracking-widest text-xs">
+                    <RotateCcw className="mr-2 h-4 w-4" />
                     Reset Deployment
                 </Button>
             )}
         </div>
         
         {/* OUTPUT COLUMN */}
-        <Card className="h-fit border-2">
-            <CardHeader>
-                <CardTitle className="font-headline">3. AI-Generated Result</CardTitle>
-                <CardDescription>Review the structured data and synthetic imagery generated from the visual node.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <div className="space-y-6">
+        <div className="space-y-8">
+            <Card className="border-4 shadow-xl overflow-hidden">
+                <CardHeader className="bg-muted/10 border-b p-8">
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <CardTitle className="font-headline text-2xl">Resultant Data Product</CardTitle>
+                            <CardDescription className="text-lg font-medium">Synthetic imagery and structured signals ready for export.</CardDescription>
+                        </div>
+                        <Badge variant="outline" className="px-3 py-1 text-xs font-bold uppercase tracking-widest">Product V1.0</Badge>
+                    </div>
+                </CardHeader>
+                <CardContent className="p-8 space-y-8">
                     {funnyError ? (
-                         <Alert variant="destructive" className="bg-destructive/10 border-destructive/20">
-                            <AlertTitle className="text-lg font-headline">🚨 Validation Error</AlertTitle>
-                            <AlertDescription className="text-base italic">
+                         <Alert variant="destructive" className="bg-destructive/5 border-destructive/20 border-2">
+                            <AlertTitle className="text-xl font-headline font-bold">🚨 Logic Gap Detected</AlertTitle>
+                            <AlertDescription className="text-lg italic font-medium mt-2 leading-relaxed text-left">
                                 "{funnyError}"
                             </AlertDescription>
                         </Alert>
                     ) : (
                         <>
-                            <div>
-                                <h4 className="font-bold mb-2 text-sm uppercase tracking-widest text-muted-foreground flex justify-between">
-                                    <span>Synthetic Variant</span>
-                                    {resultImage && <span className="text-[10px] font-mono text-primary">NODE_VERIFIED</span>}
+                            <div className="space-y-4">
+                                <h4 className="font-bold text-sm uppercase tracking-widest text-muted-foreground flex justify-between items-center">
+                                    <span className="flex items-center gap-2"><ImageIcon className="w-4 h-4" /> Synthetic R&D Prototype</span>
+                                    {resultImage && <span className="text-[10px] font-mono text-primary bg-primary/10 px-2 py-1 rounded">VERIFIED_NODE</span>}
                                 </h4>
-                                <div className="aspect-video w-full rounded-lg bg-muted/50 flex items-center justify-center relative overflow-hidden border">
+                                <div className="aspect-[16/10] w-full rounded-2xl bg-muted/20 flex items-center justify-center relative overflow-hidden border-4 border-dashed border-muted shadow-inner">
                                     {isLoading ? (
                                         <Skeleton className="w-full h-full" />
                                     ) : resultImage ? (
-                                        <Image src={resultImage} alt="AI Generated Flat-Lay" fill className="object-cover" data-ai-hint="food flatlay"/>
+                                        <Image src={resultImage} alt="AI Generated Prototype" fill className="object-cover" data-ai-hint="food flatlay"/>
                                     ) : (
-                                        <div className="text-center text-muted-foreground">
-                                            <ImageIcon className="mx-auto h-12 w-12 opacity-20" />
-                                            <p className="text-xs uppercase font-bold tracking-widest">Uplink results will appear here</p>
+                                        <div className="text-center text-muted-foreground p-10">
+                                            <ImageIcon className="mx-auto h-20 w-20 opacity-10 mb-4" />
+                                            <p className="text-sm uppercase font-bold tracking-widest max-w-[200px] mx-auto opacity-40">Capture a node to generate a synthetic variant.</p>
                                         </div>
                                     )}
                                 </div>
                             </div>
-                            <div>
-                                <h4 className="font-bold mb-2 text-sm uppercase tracking-widest text-muted-foreground">Structured Labeling Data</h4>
-                                <div className="h-80 w-full rounded-lg bg-black p-4 overflow-y-auto border shadow-inner">
-                                {isLoading && !resultRecipe ? (
-                                        <div className="space-y-4">
-                                            <Skeleton className="h-4 w-1/3 bg-muted/20" />
-                                            <Skeleton className="h-4 w-3/4 bg-muted/20" />
-                                            <Skeleton className="h-4 w-full bg-muted/20" />
-                                            <Skeleton className="h-4 w-full bg-muted/20" />
-                                            <Skeleton className="h-4 w-1/2 bg-muted/20" />
+
+                            <div className="space-y-4">
+                                <h4 className="font-bold text-sm uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                                    <FileJson className="w-4 h-4" /> Structured Labeling Object
+                                </h4>
+                                <div className="h-96 w-full rounded-2xl bg-black p-6 overflow-y-auto border-4 border-black shadow-2xl relative group">
+                                    <div className="absolute top-4 right-4 text-[10px] font-mono text-green-500/50 uppercase tracking-widest font-bold">JSON_OUTPUT</div>
+                                    {isLoading && !resultRecipe ? (
+                                            <div className="space-y-6">
+                                                <Skeleton className="h-5 w-1/3 bg-muted/20" />
+                                                <Skeleton className="h-5 w-3/4 bg-muted/20" />
+                                                <Skeleton className="h-5 w-full bg-muted/20" />
+                                                <Skeleton className="h-5 w-1/2 bg-muted/20" />
+                                            </div>
+                                    ) : resultRecipe ? (
+                                            <div className="font-mono text-[13px] text-green-500/90 leading-relaxed text-left">
+                                                <div className="text-muted-foreground/50 italic mb-4">// TELEMETRY_SUCCESS: Signal parsed into research weights</div>
+                                                <article className="prose prose-sm prose-invert max-w-none whitespace-pre-wrap font-mono text-[13px]">{resultRecipe}</article>
+                                            </div>
+                                    ) : (
+                                        <div className="flex flex-col items-center justify-center h-full text-muted-foreground/30 text-center space-y-4">
+                                            <Terminal className="w-16 h-16 opacity-10" />
+                                            <p className="text-xs uppercase font-bold tracking-[0.3em]">Awaiting Uplink Stream</p>
                                         </div>
-                                ) : resultRecipe ? (
-                                        <div className="font-mono text-[11px] text-green-500/90 leading-relaxed">
-                                            <div className="text-muted-foreground italic mb-2">// NODE_SIGNAL_RESPONSE_V1</div>
-                                            <article className="prose prose-sm prose-invert max-w-none whitespace-pre-wrap font-mono">{resultRecipe}</article>
-                                        </div>
-                                ) : (
-                                    <div className="text-center text-muted-foreground pt-12">
-                                            <p className="text-[10px] uppercase font-bold tracking-[0.2em]">Awaiting JSON Telemetry</p>
-                                        </div>
-                                )}
+                                    )}
                                 </div>
                             </div>
                         </>
                     )}
-                </div>
-                 <div className="flex gap-4 mt-6">
-                     <Button disabled={!resultRecipe} className="w-full h-12 font-bold uppercase tracking-widest">
-                        <Save className="mr-2 h-4 w-4"/>
+                </CardContent>
+                <CardFooter className="bg-muted/10 p-8 pt-0 border-t flex flex-col sm:flex-row gap-4 mt-8">
+                     <Button size="lg" disabled={!resultRecipe} className="w-full h-16 font-bold uppercase tracking-widest shadow-2xl shadow-primary/20 text-lg">
+                        <Save className="mr-3 h-6 w-6"/>
                         Archive Node
                     </Button>
-                    <Button disabled={!resultRecipe} variant="outline" className="w-full h-12 font-bold uppercase tracking-widest">
-                        <Share2 className="mr-2 h-4 w-4"/>
+                    <Button size="lg" disabled={!resultRecipe} variant="outline" className="w-full h-16 font-bold uppercase tracking-widest border-2 text-lg">
+                        <Share2 className="mr-3 h-6 w-6"/>
                         Export Signal
                     </Button>
+                </CardFooter>
+            </Card>
+
+            <div className="p-8 rounded-3xl bg-primary/5 border border-primary/20 flex gap-6 items-start">
+                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <Star className="w-8 h-8 text-primary" />
                 </div>
-            </CardContent>
-        </Card>
+                <div className="text-left">
+                    <h5 className="text-lg font-bold uppercase tracking-tight text-foreground">Data Monetization Ready</h5>
+                    <p className="text-muted-foreground leading-relaxed font-medium">This signal can now be bundled into proprietary datasets and sold to CPG research partners through our enterprise data marketplace.</p>
+                </div>
+            </div>
+        </div>
       </div>
     </div>
   );
