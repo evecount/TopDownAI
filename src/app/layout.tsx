@@ -4,8 +4,32 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'TopDownAI',
-  description: 'AI-powered content generation for the F&B industry.',
+  title: {
+    default: 'TopDownAI | Enterprise Visual Intelligence',
+    template: '%s | TopDownAI',
+  },
+  description: 'Bespoke visual AI engines and high-fidelity datasets for global CPG brands. Engineered in Singapore.',
+  metadataBase: new URL('https://topdownfood.com'),
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'TopDownAI | Enterprise Visual Intelligence',
+    description: 'Proprietary visual data moats for the global food industry.',
+    url: 'https://topdownfood.com',
+    siteName: 'TopDownAI',
+    locale: 'en_SG',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TopDownAI | Enterprise Visual Intelligence',
+    description: 'Bespoke visual AI engines for CPG brands.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
