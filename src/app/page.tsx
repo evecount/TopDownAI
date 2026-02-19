@@ -6,7 +6,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, ScanLine, Globe, Database, BarChart3, Cpu, Layers, Microscope, Factory, ShoppingBasket, Trophy, Star, Zap } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 
 export default function Home() {
@@ -66,26 +65,27 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        <section className="w-full py-12 md:py-24 lg:py-32">
+        {/* HERO COLOR BLOCK */}
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-primary text-primary-foreground">
           <div className="container px-4 md:px-6">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
-                <div className="space-y-4 text-center lg:text-left">
-                  <div className="inline-flex items-center rounded-full border border-primary/20 px-3 py-1 text-xs font-semibold bg-primary/5 text-primary mb-2">
+                <div className="space-y-6 text-center lg:text-left">
+                  <div className="inline-flex items-center rounded-full border border-primary-foreground/20 px-3 py-1 text-xs font-semibold bg-primary-foreground/10 text-primary-foreground mb-2">
                     An Eve Count Singapore Property
                   </div>
-                  <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline">
+                  <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline leading-tight">
                     Turnkey Nutritional Intelligence for B2B
                   </h1>
-                  <p className="max-w-[700px] text-muted-foreground md:text-xl mx-auto lg:mx-0">
+                  <p className="max-w-[700px] text-primary-foreground/90 md:text-xl mx-auto lg:mx-0 leading-relaxed">
                     Our AI labeling pipeline transforms consumer food scans into high-fidelity, research-ready datasets. Deploy gamified scanner apps to your customer base and collect proprietary dietary data at scale.
                   </p>
                    <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                      <Button size="lg" asChild>
+                      <Button size="lg" variant="secondary" className="font-bold" asChild>
                         <Link href="/visual-studio">
                           Launch Deployment Demo
                         </Link>
                       </Button>
-                      <Button size="lg" variant="outline">
+                      <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary">
                         Request API Credentials
                       </Button>
                     </div>
@@ -98,11 +98,11 @@ export default function Home() {
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-sidebar-accent rounded-b-xl z-20"></div>
                         
                         {/* Mock App UI */}
-                        <div className="flex-1 bg-background p-6 flex flex-col gap-6 pt-10">
+                        <div className="flex-1 bg-background p-6 flex flex-col gap-6 pt-10 text-foreground">
                             <div className="flex justify-between items-center">
                                 <div className="space-y-1">
-                                    <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Client Campaign</p>
-                                    <h3 className="font-headline font-bold text-lg leading-tight">Artisan Bakery<br/>Summer Scan</h3>
+                                    <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest text-left">Client Campaign</p>
+                                    <h3 className="font-headline font-bold text-lg leading-tight text-left">Artisan Bakery<br/>Summer Scan</h3>
                                 </div>
                                 <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
                                     <Trophy className="w-5 h-5 text-primary" />
@@ -112,7 +112,7 @@ export default function Home() {
                             <div className="space-y-2">
                                 <div className="flex justify-between text-xs font-bold">
                                     <span className="flex items-center gap-1"><Star className="w-3 h-3 fill-primary text-primary" /> 450 Points</span>
-                                    <span className="text-muted-foreground">Goal: 500</span>
+                                    <span className="text-muted-foreground text-right">Goal: 500</span>
                                 </div>
                                 <Progress value={90} className="h-2" />
                                 <p className="text-[9px] text-muted-foreground italic text-center">Scan 1 more Keto dish for a free sourdough!</p>
@@ -136,8 +136,8 @@ export default function Home() {
                             </div>
 
                             <div className="bg-muted/30 p-3 rounded-xl border border-dashed border-muted">
-                                <p className="text-[9px] font-bold uppercase mb-1">How it works</p>
-                                <p className="text-[9px] text-muted-foreground">Scan your top-down meal flatlays. Our AI identifies dietary markers. You earn rewards, we get the data.</p>
+                                <p className="text-[9px] font-bold uppercase mb-1 text-left">How it works</p>
+                                <p className="text-[9px] text-muted-foreground text-left leading-relaxed">Scan your top-down meal flatlays. Our AI identifies dietary markers. You earn rewards, we get the data.</p>
                             </div>
                         </div>
 
