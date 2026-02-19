@@ -67,19 +67,19 @@ export default function Home() {
 
       <main className="flex-1">
         {/* HERO COLOR BLOCK */}
-        <section className="w-full py-12 md:py-20 lg:py-28 bg-primary overflow-hidden">
+        <section className="w-full py-8 md:py-12 lg:py-16 bg-primary overflow-hidden">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-2 lg:gap-8 items-center max-w-5xl mx-auto">
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-4 items-center max-w-5xl mx-auto">
                 {/* HERO TEXT CARD */}
                 <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit">
-                  <CardContent className="p-8 md:p-10 lg:p-12 space-y-6">
-                    <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline leading-tight text-foreground">
+                  <CardContent className="p-6 md:p-8 lg:p-10 space-y-4">
+                    <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline leading-tight text-foreground">
                       Turnkey Nutritional Intelligence for B2B
                     </h1>
-                    <p className="max-w-[700px] text-muted-foreground md:text-lg leading-relaxed">
+                    <p className="max-w-[700px] text-muted-foreground md:text-base leading-relaxed">
                       Our AI labeling pipeline transforms consumer food scans into high-fidelity, research-ready datasets. Deploy gamified scanner apps to your customer base and collect proprietary dietary data at scale.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                    <div className="flex flex-col sm:flex-row gap-4 pt-2">
                         <Button size="lg" className="font-bold shadow-lg shadow-primary/20" asChild>
                           <Link href="/visual-studio">
                             Launch Deployment Demo
@@ -94,19 +94,19 @@ export default function Home() {
                  
                  {/* MOBILE MOCKUP SECTION */}
                  <div className="flex justify-center lg:justify-end">
-                    <div className="relative w-[280px] h-[540px] md:w-[320px] md:h-[620px] bg-sidebar rounded-[3rem] border-8 border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group scale-90 md:scale-100 origin-center">
+                    <div className="relative w-[280px] h-[500px] md:w-[300px] md:h-[580px] bg-sidebar rounded-[3rem] border-8 border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group scale-90 md:scale-100 origin-center">
                         {/* Notch */}
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-sidebar-accent rounded-b-xl z-20"></div>
                         
                         {/* Mock App UI */}
-                        <div className="flex-1 bg-background p-6 flex flex-col gap-6 pt-10 text-foreground">
+                        <div className="flex-1 bg-background p-6 flex flex-col gap-4 pt-10 text-foreground">
                             <div className="flex justify-between items-center">
                                 <div className="space-y-1">
                                     <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest text-left">Client Campaign</p>
-                                    <h3 className="font-headline font-bold text-lg leading-tight text-left">Artisan Bakery<br/>Summer Scan</h3>
+                                    <h3 className="font-headline font-bold text-base leading-tight text-left">Artisan Bakery<br/>Summer Scan</h3>
                                 </div>
-                                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-                                    <Trophy className="w-5 h-5 text-primary" />
+                                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                                    <Trophy className="w-4 h-4 text-primary" />
                                 </div>
                             </div>
 
@@ -115,24 +115,24 @@ export default function Home() {
                                     <span className="flex items-center gap-1"><Star className="w-3 h-3 fill-primary text-primary" /> 450 Points</span>
                                     <span className="text-muted-foreground text-right">Goal: 500</span>
                                 </div>
-                                <Progress value={90} className="h-2" />
+                                <Progress value={90} className="h-1.5" />
                                 <p className="text-[9px] text-muted-foreground italic text-center">Scan 1 more Keto dish for a free sourdough!</p>
                             </div>
 
                             <div className="flex-1 flex flex-col items-center justify-center relative">
-                                <Link href="/visual-studio" className="relative w-36 h-36 md:w-44 md:h-44 group/scanner">
+                                <Link href="/visual-studio" className="relative w-32 h-32 md:w-40 md:h-40 group/scanner">
                                     <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/40 group-hover/scanner:border-primary transition-all duration-300 group-hover/scanner:scale-105 group-hover/scanner:rotate-6"></div>
                                     <div className="absolute inset-3 rounded-full bg-muted/50 flex items-center justify-center scanner-animation-container overflow-hidden shadow-inner">
                                          <div className="absolute inset-0 scanner-animation"></div>
                                          <div className="text-center text-primary z-10">
-                                            <ScanLine className="mx-auto h-12 w-12 md:h-16 md:w-16 opacity-80" />
+                                            <ScanLine className="mx-auto h-10 w-10 md:h-14 md:w-14 opacity-80" />
                                             <p className="mt-2 font-bold text-[10px] uppercase tracking-widest">Tap to Scan</p>
                                          </div>
                                     </div>
                                 </Link>
-                                <div className="mt-4 flex flex-col items-center gap-1">
-                                    <Zap className="w-4 h-4 text-primary animate-pulse" />
-                                    <p className="text-[10px] font-bold text-muted-foreground uppercase">Real-Time Data Uplink</p>
+                                <div className="mt-2 flex flex-col items-center gap-1">
+                                    <Zap className="w-3 h-3 text-primary animate-pulse" />
+                                    <p className="text-[9px] font-bold text-muted-foreground uppercase">Real-Time Data Uplink</p>
                                 </div>
                             </div>
 
@@ -143,7 +143,7 @@ export default function Home() {
                         </div>
 
                         {/* Home Indicator */}
-                        <div className="h-1 w-24 bg-muted mx-auto mb-2 rounded-full"></div>
+                        <div className="h-1 w-20 bg-muted mx-auto mb-2 rounded-full"></div>
                     </div>
                 </div>
             </div>
@@ -151,7 +151,7 @@ export default function Home() {
         </section>
 
         {/* B2B FOCUS CATEGORIES */}
-        <section className="w-full py-12 md:py-24 bg-muted/30">
+        <section className="w-full py-12 md:py-20 bg-muted/30">
             <div className="container px-4 md:px-6">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-4">Enterprise Data Vertical Solutions</h2>
@@ -175,7 +175,7 @@ export default function Home() {
             </div>
         </section>
 
-        <section className="w-full py-12 md:py-24">
+        <section className="w-full py-12 md:py-20">
             <div className="container px-4 md:px-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                     <div className="flex flex-col items-center text-center space-y-4">
@@ -209,7 +209,7 @@ export default function Home() {
             </div>
         </section>
 
-        <section className="w-full pb-12 md:pb-24 lg:pb-32 mt-12">
+        <section className="w-full pb-12 md:pb-20 lg:pb-24 mt-12">
             <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center mb-12 text-center">
                     <h2 className="text-3xl font-bold tracking-tighter font-headline mb-4">Sample High-Fidelity Outputs</h2>
