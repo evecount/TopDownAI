@@ -59,7 +59,7 @@ export default function AdminPage() {
               <CardHeader className="p-4">
                   <CardTitle className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2">
                     <Activity className="w-3 h-3" /> System Throughput
-                  </Avatar>
+                  </CardTitle>
                   <div className="text-2xl font-mono font-bold mt-2">14.2k <span className="text-xs text-muted-foreground">nodes/min</span></div>
               </CardHeader>
           </Card>
@@ -71,7 +71,7 @@ export default function AdminPage() {
           </Card>
           <Card>
               <CardHeader className="p-4">
-                  <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Intel Saturation</Avatar>
+                  <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Intel Saturation</CardTitle>
                   <div className="text-2xl font-mono font-bold mt-2">99.8% <span className="text-xs text-muted-foreground">verified</span></div>
               </CardHeader>
           </Card>
