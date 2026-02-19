@@ -48,7 +48,7 @@ export default function Home() {
             <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
               <Cpu className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-headline text-lg font-bold">TopDownAI</span>
+            <span className="font-headline text-lg font-bold text-foreground">TopDownAI</span>
           </Link>
           <div className="flex items-center gap-4">
              <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
@@ -73,10 +73,10 @@ export default function Home() {
                 {/* HERO TEXT CARD */}
                 <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit">
                   <CardContent className="p-8 md:p-10 lg:p-12 space-y-6">
-                    <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline leading-tight text-foreground">
+                    <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline leading-tight text-foreground text-left">
                       Turnkey Nutritional Intelligence for B2B
                     </h1>
-                    <p className="max-w-[700px] text-muted-foreground md:text-base leading-relaxed">
+                    <p className="max-w-[700px] text-muted-foreground md:text-base leading-relaxed text-left">
                       Our AI labeling pipeline transforms consumer food scans into high-fidelity, research-ready datasets. Deploy gamified scanner apps to your customer base and collect proprietary dietary data at scale.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -150,7 +150,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* DATA FLOW SECTION */}
+        {/* INTELLIGENCE PIPELINE SECTION */}
         <section className="w-full py-16 bg-background border-y">
             <div className="container px-4 md:px-6">
                 <div className="text-center mb-12">
@@ -209,11 +209,11 @@ export default function Home() {
                     </div>
                 </div>
 
-                <div className="mt-16 text-center max-w-3xl mx-auto p-8 rounded-2xl bg-muted/20 border border-dashed">
+                <div className="mt-16 text-center max-w-3xl mx-auto p-8 rounded-2xl bg-muted/20 border border-dashed text-left md:text-center">
                     <p className="text-xs font-bold text-primary uppercase tracking-[0.3em] mb-3">The ROI of Intelligence</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                         By capturing visual intent directly from your consumer base, we eliminate the 3-6 month lag time of traditional retail reporting. 
-                        Every dollar spent on consumer activations feeds directly into your R&D data moat, reducing new product development cycles by up to 40%.
+                        Every dollar spent on consumer activations feeds directly into your R&D data moat, reducing new product development and procurement forecasting cycles by up to 40%.
                     </p>
                 </div>
             </div>
@@ -335,7 +335,7 @@ export default function Home() {
       <footer className="border-t py-12 md:py-16 bg-muted/40">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            <div className="space-y-4">
+            <div className="space-y-4 text-left">
               <h4 className="font-headline font-bold text-primary">Data Engine</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="#" className="hover:text-primary transition-colors">Labelled Datasets</Link></li>
@@ -343,7 +343,7 @@ export default function Home() {
                 <li><Link href="#" className="hover:text-primary transition-colors">Synthetic Models</Link></li>
               </ul>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-4 text-left">
               <h4 className="font-headline font-bold text-primary">B2B Solutions</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="#" className="hover:text-primary transition-colors">Health-Tech Integration</Link></li>
@@ -351,7 +351,7 @@ export default function Home() {
                 <li><Link href="#" className="hover:text-primary transition-colors">Clinical Research</Link></li>
               </ul>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-4 text-left">
               <h4 className="font-headline font-bold text-primary">Corporate</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="#" className="hover:text-primary transition-colors">About Us</Link></li>
@@ -359,7 +359,7 @@ export default function Home() {
                 <li><Link href="#" className="hover:text-primary transition-colors">Ethics Board</Link></li>
               </ul>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-4 text-left">
               <h4 className="font-headline font-bold text-primary">Governance</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="#" className="hover:text-primary transition-colors">Privacy Charter</Link></li>
