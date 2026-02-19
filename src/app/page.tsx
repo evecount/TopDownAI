@@ -260,23 +260,23 @@ export default function Home() {
             </div>
         </section>
 
-        {/* SAMPLE HIGH-FIDELITY OUTPUTS */}
+        {/* SAMPLE PROPRIETARY RESEARCH NODES */}
         <section className="w-full py-12 md:py-20 lg:py-24">
             <div className="container px-4 md:px-6 mx-auto">
                 <div className="flex flex-col items-center mb-12 text-center">
-                    <h2 className="text-3xl font-bold tracking-tighter font-headline mb-4">Sample High-Fidelity Outputs</h2>
+                    <h2 className="text-3xl font-bold tracking-tighter font-headline mb-4">Proprietary Research Nodes</h2>
                     <p className="text-muted-foreground max-w-2xl">
-                        Review our library of synthetic and corrected nutritional labels. These assets are used by R&D teams to train proprietary health models.
+                        Explore the high-fidelity signals captured across our global deployment network. These visual assets inform the data moats of the world's leading CPG brands.
                     </p>
                 </div>
                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {galleryImages.map((image) => (
-                        <div key={image.id} className="relative aspect-square overflow-hidden rounded-xl group border-2 shadow-lg bg-black">
+                        <div key={image.id} className="relative aspect-square overflow-hidden rounded-xl border-2 shadow-lg bg-black">
                             <Image 
                                 src={image.imageUrl}
                                 alt={image.description}
                                 fill
-                                className="object-cover transition-all duration-700 group-hover:scale-110 group-hover:opacity-60"
+                                className="object-cover opacity-60"
                                 data-ai-hint={image.imageHint}
                             />
                             {/* PERMANENT TECHNICAL LABEL */}
@@ -284,25 +284,25 @@ export default function Home() {
                                 DATASET_{image.id.toUpperCase()}
                             </div>
                             
-                            {/* HOVER HUD OVERLAY */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6">
+                            {/* PERMANENT HUD OVERLAY */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent flex flex-col justify-end p-6">
                                 <div className="space-y-2">
                                     <div className="flex items-center gap-2">
                                         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                                        <span className="text-primary text-xs font-bold uppercase tracking-widest">Active Research Node</span>
+                                        <span className="text-primary text-[10px] font-bold uppercase tracking-widest">Active Research Signal</span>
                                     </div>
                                     <h4 className="text-white font-headline text-lg font-bold">{image.imageHint.split(' ')[0].toUpperCase()} ANALYSIS</h4>
                                     <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/20">
                                         <div>
-                                            <p className="text-[10px] text-white/60 uppercase">Mime-Type</p>
-                                            <p className="text-xs text-white font-mono">image/heic</p>
+                                            <p className="text-[10px] text-white/60 uppercase font-bold">Mime-Type</p>
+                                            <p className="text-[10px] text-white font-mono">image/heic</p>
                                         </div>
                                         <div>
-                                            <p className="text-[10px] text-white/60 uppercase">Confidence</p>
-                                            <p className="text-xs text-white font-mono">99.84%</p>
+                                            <p className="text-[10px] text-white/60 uppercase font-bold">Confidence</p>
+                                            <p className="text-[10px] text-white font-mono">99.84%</p>
                                         </div>
                                     </div>
-                                    <p className="text-[10px] text-white/40 font-mono mt-2 truncate">
+                                    <p className="text-[9px] text-white/40 font-mono mt-2 truncate">
                                         ORG_ID: EVE_COUNT_SG_REF_001
                                     </p>
                                 </div>
