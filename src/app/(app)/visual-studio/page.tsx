@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Wand2, Image as ImageIcon, Share2, Save, Camera, ScanLine, RotateCcw, Trophy, Star, Zap, Terminal, FileJson, CheckCircle2, Database } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -324,8 +324,8 @@ export default function VisualStudioPage() {
                     <Star className="w-8 h-8 text-primary" />
                 </div>
                 <div className="text-left">
-                    <h5 className="text-lg font-bold uppercase tracking-tight text-foreground">Data Monetization Ready</h5>
-                    <p className="text-muted-foreground leading-relaxed font-medium">This signal can now be bundled into proprietary datasets and sold to CPG research partners through our enterprise data marketplace.</p>
+                    <h5 className="text-lg font-bold uppercase tracking-tight text-foreground">Agency-Grade Resale Ready</h5>
+                    <p className="text-muted-foreground leading-relaxed font-medium">This high-fidelity signal can be white-labeled and bundled into proprietary research packages for high-margin upsells to CPG retail partners.</p>
                 </div>
             </div>
         </div>

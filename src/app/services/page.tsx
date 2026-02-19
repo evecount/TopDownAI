@@ -19,6 +19,8 @@ import {
   Sparkles,
   TrendingUp,
   BrainCircuit,
+  Handshake,
+  Coins
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -52,11 +54,11 @@ export default function ServicesPage() {
         <section className="text-center space-y-6 max-w-4xl mx-auto">
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
-            <span className="text-sm font-bold uppercase tracking-[0.4em] text-primary">Service Architecture V2.5</span>
+            <span className="text-sm font-bold uppercase tracking-[0.4em] text-primary">Strategic Service Framework V3.0</span>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold font-headline tracking-tight text-foreground">Strategic Service Framework</h1>
-          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed font-medium">
-            Tailored data engineering for the world's most ambitious CPG brands and SME innovators. Based in Singapore, delivering global market signals.
+          <h1 className="text-5xl md:text-6xl font-bold font-headline tracking-tight text-foreground text-left md:text-center">Proprietary Visual Intelligence</h1>
+          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed font-medium text-left md:text-center">
+            We engineer the data substrate for the world's most ambitious brands and marketing agencies. Based in Singapore, delivering global market signals that accumulate value.
           </p>
         </section>
 
@@ -71,14 +73,14 @@ export default function ServicesPage() {
                 <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
                    <ShieldCheck className="w-7 h-7 text-primary" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold font-headline tracking-tight">The Resultant Product: A Proprietary Visual Intelligence Moat</h2>
+                <h2 className="text-3xl md:text-4xl font-bold font-headline tracking-tight">The Resultant Product: A Proprietary Visual Moat</h2>
               </div>
               <p className="text-xl text-sidebar-foreground/70 leading-relaxed font-medium">
-                For high-stakes CPG brands and innovative SMEs, we don't just deliver data—we deliver a sovereign intelligence moat. You are acquiring high-fidelity assets engineered to inform multi-million dollar procurement and R&D cycles.
+                You are not just commissioning research; you are acquiring a **Sovereign Intelligence Asset**. Our high-fidelity outputs are designed to be owned, integrated, or even resold as proprietary market telemetry.
               </p>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               <ResultProductItem 
                 icon={FileJson}
                 title="Labeled Training Sets"
@@ -87,17 +89,27 @@ export default function ServicesPage() {
               <ResultProductItem 
                 icon={Box}
                 title="Optimized AI Weights"
-                desc="Inference-ready model files (.onnx, .pt) custom-trained for direct integration into your proprietary R&D pipelines."
+                desc="Inference-ready model files (.onnx, .pt) custom-trained for direct integration into proprietary R&D pipelines."
               />
               <ResultProductItem 
                 icon={Sparkles}
                 title="Synthetic Prototypes"
-                desc="AI-generated visual variants used to anticipate market shifts and skip months of expensive physical prototyping."
+                desc="AI-generated visual variants used to skip months of expensive physical prototyping for new product development."
               />
-              <ResultProductItem 
+               <ResultProductItem 
                 icon={TrendingUp}
                 title="Market Telemetry"
                 desc="A live, structured signal feed identifying micro-trends (e.g., '12% rise in Keto-intent') before they hit retail."
+              />
+              <ResultProductItem 
+                icon={Coins}
+                title="Monetization-Ready Assets"
+                desc="Structured datasets prepared for bundling into proprietary research products or resale via data marketplaces."
+              />
+              <ResultProductItem 
+                icon={Handshake}
+                title="Agency White-Labeling"
+                desc="Seamless integration for marketing agencies to upsell high-fidelity visual AI intelligence to their own CPG clients."
               />
             </div>
             
@@ -111,8 +123,8 @@ export default function ServicesPage() {
                             </div>
                             <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">The AI Readiness Mandate</p>
                         </div>
-                        <p className="text-xl md:text-2xl text-sidebar-foreground/90 leading-relaxed italic font-medium max-w-5xl">
-                            This is more than market research; it is strategic infrastructure. By reallocating ephemeral campaign spend into a visual intelligence asset, you are securing a data moat that accumulates value over time. This is how forward-thinking CPG brands prepare for the AI era—by owning the substrate of their own intelligence.
+                        <p className="text-xl md:text-2xl text-sidebar-foreground/90 leading-relaxed italic font-medium">
+                            Commissioning TopDownAI is a strategic pivot: you are reallocating ephemeral marketing spend into a visual intelligence asset that accumulates value over time. For agencies, this provides a recurring high-margin upsell. For brands, it builds the substrate required for the AI era.
                         </p>
                     </div>
                 </div>
@@ -123,8 +135,8 @@ export default function ServicesPage() {
         {/* Packages Section */}
         <section className="space-y-12 bg-muted/20 p-8 md:p-16 rounded-[2rem] border-2">
             <div className="text-center space-y-4">
-                <h2 className="text-4xl font-bold font-headline uppercase tracking-tighter">Strategic Engagement Packages</h2>
-                <p className="text-xl text-muted-foreground italic">Project-based timelines engineered for measurable ROI.</p>
+                <h2 className="text-4xl font-bold font-headline uppercase tracking-tighter">Engagement Architectures</h2>
+                <p className="text-xl text-muted-foreground italic">Engineered for measurable ROI and compounding data value.</p>
             </div>
 
             <div className="grid gap-8 lg:grid-cols-3">
@@ -161,7 +173,7 @@ export default function ServicesPage() {
                     </div>
                     <CardHeader className="p-8 text-left">
                         <div className="flex justify-between items-start mb-4">
-                            <Badge variant="default" className="text-xs font-bold tracking-widest uppercase">Growth / Mid-Market</Badge>
+                            <Badge variant="default" className="text-xs font-bold tracking-widest uppercase">Agency / Mid-Market</Badge>
                             <BarChart3 className="w-5 h-5 text-primary" />
                         </div>
                         <CardTitle className="text-3xl font-headline font-bold">Vertical Scaling Engine</CardTitle>
@@ -169,11 +181,11 @@ export default function ServicesPage() {
                     </CardHeader>
                     <CardContent className="p-8 pt-0 flex-1 space-y-6">
                         <div className="text-4xl font-bold font-mono">$12k<span className="text-sm font-normal text-muted-foreground"> / quarter</span></div>
-                        <p className="text-base text-muted-foreground leading-relaxed text-left">Our flagship analyst-led engine. Aggregate complex dietary shifts and map consumer intent across multiple retail nodes.</p>
+                        <p className="text-base text-muted-foreground leading-relaxed text-left">The flagship engine for growth brands and agencies. Aggregate complex dietary shifts and map consumer intent across multiple retail nodes.</p>
                         <ul className="space-y-3 text-sm font-bold text-left">
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> 50k Proprietary Data Nodes</li>
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Multi-Vertical Signal Mapping</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Live R&D Telemetry Dashboard</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> White-Label API Access Hooks</li>
                         </ul>
                     </CardContent>
                     <CardFooter className="p-8">
