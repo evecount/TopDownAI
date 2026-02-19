@@ -86,7 +86,7 @@ export default function Home() {
                     <div className="space-y-8">
                         <div className="flex items-center gap-2 mb-2">
                             <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                            <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Headquartered in Singapore</span>
+                            <span className="text-sm font-bold uppercase tracking-[0.3em] text-primary">Headquartered in Singapore</span>
                         </div>
                         <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline leading-[1.1] text-foreground">
                           Own the Data of Global Consumption
@@ -109,10 +109,9 @@ export default function Home() {
 
                     <div className="pt-10 flex flex-col sm:flex-row items-center gap-6 border-t border-primary/10">
                         <div className="flex items-center gap-4">
-                            <Globe className="w-8 h-8 text-primary" />
+                            <Globe className="w-10 h-10 text-primary" />
                             <div className="flex flex-col">
-                                <p className="text-sm font-bold uppercase tracking-[0.1em] text-foreground">Proudly Engineered in Singapore</p>
-                                <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">A Property of Eve Count Singapore</p>
+                                <p className="text-base font-bold uppercase tracking-[0.1em] text-foreground">Proudly Engineered in Singapore</p>
                             </div>
                         </div>
                     </div>
@@ -165,7 +164,7 @@ export default function Home() {
 
                             <div className="bg-muted/30 p-5 rounded-3xl border border-dashed border-muted">
                                 <p className="text-xs font-bold uppercase mb-2">How it works</p>
-                                <p className="text-xs text-muted-foreground leading-relaxed">Scan your top-down meal flatlays. Our AI identifies dietary markers. You earn rewards, we get the data.</p>
+                                <p className="text-xs text-muted-foreground leading-relaxed text-sm">Scan your top-down meal flatlays. Our AI identifies dietary markers. You earn rewards, we get the data.</p>
                             </div>
                         </div>
 
@@ -197,7 +196,7 @@ export default function Home() {
                         </div>
                         <div className="text-center space-y-2">
                             <h4 className="font-bold text-xl uppercase tracking-widest">1. Capture</h4>
-                            <p className="text-base text-muted-foreground max-w-[200px] leading-relaxed font-medium">Consumers capture meal flatlays via your gamified mobile interface.</p>
+                            <p className="text-lg text-muted-foreground max-w-[200px] leading-relaxed font-medium">Consumers capture meal flatlays via your gamified mobile interface.</p>
                         </div>
                     </div>
 
@@ -208,7 +207,7 @@ export default function Home() {
                         </div>
                         <div className="text-center space-y-2">
                             <h4 className="font-bold text-xl uppercase tracking-widest">2. Process</h4>
-                            <p className="text-base text-muted-foreground max-w-[200px] leading-relaxed font-medium">Our AI identifies ingredients, portions, and real-time dietary intent.</p>
+                            <p className="text-lg text-muted-foreground max-w-[200px] leading-relaxed font-medium">Our AI identifies ingredients, portions, and real-time dietary intent.</p>
                         </div>
                     </div>
 
@@ -219,7 +218,7 @@ export default function Home() {
                         </div>
                         <div className="text-center space-y-2">
                             <h4 className="font-bold text-xl uppercase tracking-widest">3. Structure</h4>
-                            <p className="text-base text-muted-foreground max-w-[200px] leading-relaxed font-medium">Visual pixels are converted into high-fidelity JSON research objects.</p>
+                            <p className="text-lg text-muted-foreground max-w-[200px] leading-relaxed font-medium">Visual pixels are converted into high-fidelity JSON research objects.</p>
                         </div>
                     </div>
 
@@ -230,14 +229,14 @@ export default function Home() {
                         </div>
                         <div className="text-center space-y-2">
                             <h4 className="font-bold text-xl uppercase tracking-widest">4. Inform</h4>
-                            <p className="text-base text-muted-foreground max-w-[200px] leading-relaxed font-medium">You receive aggregated market signals to inform global R&D and procurement cycles.</p>
+                            <p className="text-lg text-muted-foreground max-w-[200px] leading-relaxed font-medium">You receive aggregated market signals to inform global R&D and procurement cycles.</p>
                         </div>
                     </div>
                 </div>
 
                 <div className="mt-20 text-center max-w-4xl mx-auto p-12 rounded-[2rem] bg-muted/20 border border-dashed">
                     <p className="text-sm font-bold text-primary uppercase tracking-[0.4em] mb-4">The ROI of Intelligence</p>
-                    <p className="text-xl text-muted-foreground leading-relaxed font-medium">
+                    <p className="text-2xl text-muted-foreground leading-relaxed font-medium">
                         By capturing visual intent directly from your consumer base, we eliminate the 3-6 month lag time of traditional retail reporting. 
                         Every dollar spent on consumer activations feeds directly into your R&D data moat, reducing new product development and procurement forecasting cycles by up to 40%.
                     </p>
@@ -312,7 +311,7 @@ export default function Home() {
                                             <p className="text-xs text-white font-mono font-bold">99.84%</p>
                                         </div>
                                     </div>
-                                    <p className="text-xs text-white/40 font-mono mt-4 truncate uppercase tracking-tighter font-bold">
+                                    <p className="text-xs text-white/40 font-mono mt-4 truncate uppercase tracking-tighter font-bold text-[10px]">
                                         ORG_ID: EVE_COUNT_SG_REF_001
                                     </p>
                                 </div>
