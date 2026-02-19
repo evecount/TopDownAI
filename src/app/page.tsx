@@ -17,16 +17,6 @@ export default function Home() {
     setYear(new Date().getFullYear());
   }, []);
 
-  const getTechnicalTitle = (hint: string) => {
-    const firstWord = hint.split(' ')[0].toLowerCase();
-    switch (firstWord) {
-      case 'salad': return 'VEGETATIVE SPECTRAL MAPPING';
-      case 'pasta': return 'STARCH MATRIX DECOMPOSITION';
-      case 'cocktail': return 'LIQUID PHASE IDENTIFICATION';
-      default: return 'MULTIVARIATE DIETARY DECOMPOSITION';
-    }
-  };
-
   const b2bCategories = [
     {
       title: 'CPG Synthetic Data',
@@ -91,12 +81,12 @@ export default function Home() {
                         <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline leading-[1.1] text-foreground">
                           Own the Data of Global Consumption
                         </h1>
-                        <p className="max-w-2xl text-muted-foreground text-xl md:text-2xl leading-relaxed font-medium">
+                        <p className="max-w-lg text-muted-foreground text-xl md:text-2xl leading-relaxed font-medium">
                           The enterprise-grade visual engine for CPG brands and food manufacturers. Utilize computer vision with high-fidelity labeled datasets to optimize procurement and shorten R&D cycles.
                         </p>
                     </div>
                     
-                    <div className="flex flex-col sm:flex-row flex-wrap gap-6">
+                    <div className="flex flex-wrap gap-6">
                         <Button size="lg" className="h-14 px-10 text-xl font-bold shadow-2xl shadow-primary/20 w-full sm:w-auto" asChild>
                           <Link href="/visual-studio">
                             Launch Deployment Demo
@@ -111,7 +101,7 @@ export default function Home() {
                         <div className="flex items-center gap-4">
                             <Globe className="w-10 h-10 text-primary" />
                             <div className="flex flex-col">
-                                <p className="text-base font-bold uppercase tracking-[0.1em] text-foreground">Proudly Engineered in Singapore</p>
+                                <p className="text-lg font-bold uppercase tracking-[0.1em] text-foreground">Proudly Engineered in Singapore</p>
                             </div>
                         </div>
                     </div>
@@ -164,7 +154,7 @@ export default function Home() {
 
                             <div className="bg-muted/30 p-5 rounded-3xl border border-dashed border-muted">
                                 <p className="text-xs font-bold uppercase mb-2">How it works</p>
-                                <p className="text-xs text-muted-foreground leading-relaxed text-sm">Scan your top-down meal flatlays. Our AI identifies dietary markers. You earn rewards, we get the data.</p>
+                                <p className="text-sm text-muted-foreground leading-relaxed">Scan your top-down meal flatlays. Our AI identifies dietary markers. You earn rewards, we get the data.</p>
                             </div>
                         </div>
 
@@ -300,7 +290,6 @@ export default function Home() {
                                         <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
                                         <span className="text-primary text-sm font-bold uppercase tracking-[0.2em]">Active Research Signal</span>
                                     </div>
-                                    <h4 className="text-white font-headline text-2xl font-bold leading-tight">{getTechnicalTitle(image.imageHint)}</h4>
                                     <div className="grid grid-cols-2 gap-4 pt-6 border-t border-white/20">
                                         <div>
                                             <p className="text-xs text-white/60 uppercase font-bold tracking-widest">Format</p>
