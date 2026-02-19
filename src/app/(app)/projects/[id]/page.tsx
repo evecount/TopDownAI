@@ -1,15 +1,20 @@
+'use client';
+
 import { notFound } from 'next/navigation';
 import { projects, assets as allAssets } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { FileText, ImageIcon, MenuSquare } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { FileText, ImageIcon, MenuSquare, Download, Share2, Microscope, Activity, Database, ShieldCheck } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { Asset } from '@/lib/types';
+import React from 'react';
 
 export default function ProjectDetailPage({ params }: { params: { id: string } }) {
-  const project = projects.find((p) => p.id === params.id);
+  const { id } = React.use(params);
+  const project = projects.find((p) => p.id === id);
 
   if (!project) {
     notFound();
@@ -22,24 +27,80 @@ export default function ProjectDetailPage({ params }: { params: { id: string } }
 
   return (
     <div className="space-y-8">
-      <div>
-        <div className="flex items-center gap-4">
-            <h1 className="text-3xl font-bold font-headline">{project.name}</h1>
-            <Badge variant={project.status === 'active' ? 'secondary' : 'outline'}>
-                {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
-            </Badge>
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+        <div>
+            <div className="flex items-center gap-3 mb-2">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <Database className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                    <h1 className="text-3xl font-bold font-headline leading-none">{project.name}</h1>
+                    <p className="text-xs text-muted-foreground font-mono mt-1 uppercase tracking-widest">Dataset UID: {project.id}</p>
+                </div>
+            </div>
+            <div className="flex items-center gap-2 mt-4">
+                <Badge variant={project.status === 'active' ? 'default' : 'secondary'} className="uppercase text-[10px] tracking-widest">
+                    {project.status}
+                </Badge>
+                <Badge variant="outline" className="uppercase text-[10px] tracking-widest">
+                    CPG-NUTRITIONAL-V1
+                </Badge>
+            </div>
         </div>
-        <p className="text-muted-foreground">
-          Browse all assets associated with this project.
-        </p>
+        <div className="flex gap-2">
+            <Button variant="outline" size="sm">
+                <Share2 className="w-4 h-4 mr-2" />
+                Collaborate
+            </Button>
+            <Button size="sm">
+                <Download className="w-4 h-4 mr-2" />
+                Download Model Weights
+            </Button>
+        </div>
       </div>
 
-      <Tabs defaultValue="images">
-        <TabsList>
-          <TabsTrigger value="images"><ImageIcon className="mr-2 h-4 w-4" />Images</TabsTrigger>
-          <TabsTrigger value="blogs"><FileText className="mr-2 h-4 w-4" />Blog Posts</TabsTrigger>
-          <TabsTrigger value="menu-descriptions"><MenuSquare className="mr-2 h-4 w-4" />Menu Descriptions</TabsTrigger>
-        </TabsList>
+      <div className="grid gap-4 md:grid-cols-4">
+        <Card className="bg-primary/5 border-primary/20">
+            <CardHeader className="p-4 pb-2">
+                <CardDescription className="text-[10px] uppercase font-bold">Signal Accuracy</CardDescription>
+                <CardTitle className="text-2xl font-mono">99.8%</CardTitle>
+            </CardHeader>
+        </Card>
+        <Card>
+            <CardHeader className="p-4 pb-2">
+                <CardDescription className="text-[10px] uppercase font-bold">Total Tokens</Card-----------
+                <CardTitle className="text-2xl font-mono">142K</CardTitle>
+            </CardHeader>
+        </Card>
+        <Card>
+            <CardHeader className="p-4 pb-2">
+                <CardDescription className="text-[10px] uppercase font-bold">Uptime Status</CardDescription>
+                <CardTitle className="text-2xl font-mono text-green-500">STABLE</CardTitle>
+            </CardHeader>
+        </Card>
+        <Card>
+            <CardHeader className="p-4 pb-2">
+                <CardDescription className="text-[10px] uppercase font-bold">Compliance</CardDescription>
+                <CardTitle className="text-2xl font-mono">SOC2/HIPAA</CardTitle>
+            </CardHeader>
+        </Card>
+      </div>
+
+      <Tabs defaultValue="images" className="w-full">
+        <div className="flex items-center justify-between border-b pb-1">
+            <TabsList className="bg-transparent h-auto p-0 gap-6">
+                <TabsTrigger value="images" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 px-0">
+                    <ImageIcon className="mr-2 h-4 w-4" />Visual Nodes
+                </TabsTrigger>
+                <TabsTrigger value="blogs" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 px-0">
+                    <FileText className="mr-2 h-4 w-4" />Synthetic Labels
+                </TabsTrigger>
+                <TabsTrigger value="menu-descriptions" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-2 px-0">
+                    <ShieldCheck className="mr-2 h-4 w-4" />Audit Trails
+                </TabsTrigger>
+            </TabsList>
+        </div>
+
         <TabsContent value="images" className="mt-6">
             <AssetGrid assets={imageAssets} />
         </TabsContent>
@@ -61,13 +122,27 @@ function AssetGrid({ assets }: { assets: Asset[] }) {
             {assets.map(asset => {
                 const image = PlaceHolderImages.find(p => p.id === asset.imageId);
                 return (
-                    <Card key={asset.id} className="overflow-hidden">
-                        <div className="relative h-56 w-full">
-                            {image && <Image src={image.imageUrl} alt={asset.name} fill className="object-cover" data-ai-hint={image.imageHint}/>}
+                    <Card key={asset.id} className="overflow-hidden group border shadow-sm hover:border-primary transition-colors">
+                        <div className="relative h-48 w-full bg-black">
+                            {image && (
+                                <Image 
+                                    src={image.imageUrl} 
+                                    alt={asset.name} 
+                                    fill 
+                                    className="object-cover opacity-80 group-hover:scale-110 transition-transform duration-700" 
+                                    data-ai-hint={image.imageHint}
+                                />
+                            )}
+                            <div className="absolute top-2 left-2 px-1.5 py-0.5 bg-black/60 text-[8px] text-primary font-mono rounded backdrop-blur-md">
+                                NODE_ID_{asset.id.toUpperCase()}
+                            </div>
                         </div>
-                         <CardHeader>
-                            <CardTitle className="text-base truncate">{asset.name}</CardTitle>
-                            <CardDescription>Created on {new Date(asset.createdAt).toLocaleDateString()}</CardDescription>
+                         <CardHeader className="p-4">
+                            <CardTitle className="text-sm font-bold truncate">{asset.name}</CardTitle>
+                            <div className="flex items-center justify-between mt-2">
+                                <p className="text-[10px] text-muted-foreground uppercase font-bold">confidence</p>
+                                <p className="text-[10px] font-mono text-primary">99.2%</p>
+                            </div>
                          </CardHeader>
                     </Card>
                 );
@@ -79,15 +154,20 @@ function AssetGrid({ assets }: { assets: Asset[] }) {
 function AssetList({ assets }: { assets: Asset[] }) {
     if (assets.length === 0) return <EmptyState />;
     return (
-        <div className="space-y-4">
+        <div className="grid gap-4 md:grid-cols-2">
             {assets.map(asset => (
-                 <Card key={asset.id}>
-                    <CardHeader>
-                        <CardTitle className="text-lg">{asset.name}</CardTitle>
-                        <CardDescription>Created on {new Date(asset.createdAt).toLocaleDateString()}</CardDescription>
+                 <Card key={asset.id} className="bg-muted/30">
+                    <CardHeader className="pb-2">
+                        <div className="flex justify-between items-start">
+                            <CardTitle className="text-base font-bold">{asset.name}</CardTitle>
+                            <Badge variant="outline" className="text-[9px] font-mono">LABEL_SET_V1</Badge>
+                        </div>
+                        <CardDescription className="text-[10px]">TIMESTAMP: {new Date(asset.createdAt).toISOString()}</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-sm text-muted-foreground line-clamp-3">{asset.content}</p>
+                        <div className="p-3 rounded bg-black/5 border font-mono text-xs text-muted-foreground line-clamp-4">
+                            {asset.content}
+                        </div>
                     </CardContent>
                  </Card>
             ))}
@@ -98,9 +178,10 @@ function AssetList({ assets }: { assets: Asset[] }) {
 
 function EmptyState() {
     return (
-      <div className="text-center py-16 border-2 border-dashed rounded-lg">
-        <h3 className="text-lg font-medium">No assets found.</h3>
-        <p className="text-sm text-muted-foreground">Generate new assets to see them here.</p>
+      <div className="text-center py-20 border-2 border-dashed rounded-xl bg-muted/10">
+        <Activity className="w-10 h-10 text-muted-foreground mx-auto mb-4 opacity-20" />
+        <h3 className="text-lg font-medium">Data Pipeline Empty</h3>
+        <p className="text-sm text-muted-foreground">Trigger a scan deployment to populate this dataset.</p>
       </div>
     );
   }
