@@ -60,73 +60,7 @@ export default function ServicesPage() {
           </p>
         </section>
 
-        {/* The Three Pillars */}
-        <div className="grid gap-12 lg:grid-cols-3">
-          <div id="datasets" className="space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-              <Database className="w-10 h-10 text-primary" />
-            </div>
-            <h2 className="text-3xl font-bold font-headline">Labelled Datasets</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Proprietary visual nodes mapped with 99.8% precision. We generate high-fidelity training sets that identify dietary intent at the pixel level, allowing you to build proprietary data moats.
-            </p>
-            <ul className="space-y-3">
-              <li className="flex items-center gap-2 text-base font-bold text-foreground/80">
-                <CheckCircle2 className="w-5 h-5 text-primary" /> Vertical Spectral Mapping
-              </li>
-              <li className="flex items-center gap-2 text-base font-bold text-foreground/80">
-                <CheckCircle2 className="w-5 h-5 text-primary" /> Ingredient Vectorization
-              </li>
-              <li className="flex items-center gap-2 text-base font-bold text-foreground/80">
-                <CheckCircle2 className="w-5 h-5 text-primary" /> SOC2 Compliant Storage
-              </li>
-            </ul>
-          </div>
-
-          <div id="support" className="space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-              <Users className="w-10 h-10 text-primary" />
-            </div>
-            <h2 className="text-3xl font-bold font-headline">Strategic Support</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Direct access to our Singapore-based lead analysts. We punch above our weight, providing the personalized rigor of a boutique agency with the technical scale of a global engine.
-            </p>
-            <ul className="space-y-3">
-              <li className="flex items-center gap-2 text-base font-bold text-foreground/80">
-                <CheckCircle2 className="w-5 h-5 text-primary" /> SME Agility Coaching
-              </li>
-              <li className="flex items-center gap-2 text-base font-bold text-foreground/80">
-                <CheckCircle2 className="w-5 h-5 text-primary" /> Market Sentiment Audits
-              </li>
-              <li className="flex items-center gap-2 text-base font-bold text-foreground/80">
-                <CheckCircle2 className="w-5 h-5 text-primary" /> Custom API Engineering
-              </li>
-            </ul>
-          </div>
-
-          <div id="models" className="space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-              <Zap className="w-10 h-10 text-primary" />
-            </div>
-            <h2 className="text-3xl font-bold font-headline">Synthetic Models</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Future-proof your R&D cycles. We create synthetic meal variants to simulate future market shifts, allowing your procurement teams to anticipate trends before they hit the retail shelf.
-            </p>
-            <ul className="space-y-3">
-              <li className="flex items-center gap-2 text-base font-bold text-foreground/80">
-                <CheckCircle2 className="w-5 h-5 text-primary" /> R&D Prototyping (Visual)
-              </li>
-              <li className="flex items-center gap-2 text-base font-bold text-foreground/80">
-                <CheckCircle2 className="w-5 h-5 text-primary" /> Intent Projection AI
-              </li>
-              <li className="flex items-center gap-2 text-base font-bold text-foreground/80">
-                <CheckCircle2 className="w-5 h-5 text-primary" /> Cross-Vertical Synthesis
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* THE RESULTANT PRODUCT SECTION */}
+        {/* THE RESULTANT PRODUCT SECTION - Now the Primary Feature */}
         <section className="relative overflow-hidden rounded-[2.5rem] bg-sidebar p-1 px-1">
           <div className="absolute top-0 right-0 p-12 opacity-5">
               <Shield className="w-64 h-64 text-primary" />
@@ -139,7 +73,7 @@ export default function ServicesPage() {
                 </div>
                 <h2 className="text-3xl md:text-4xl font-bold font-headline tracking-tight">The Resultant Product: A Proprietary Visual Intelligence Moat</h2>
               </div>
-              <p className="text-xl text-sidebar-foreground/70 leading-relaxed font-medium">
+              <p className="text-xl text-sidebar-foreground/70 leading-relaxed font-medium text-left">
                 For high-stakes CPG brands and innovative SMEs, we don't just deliver data—we deliver a sovereign intelligence moat. You are acquiring high-fidelity assets engineered to inform multi-million dollar procurement and R&D cycles.
               </p>
             </div>
@@ -189,8 +123,8 @@ export default function ServicesPage() {
                     </CardHeader>
                     <CardContent className="p-8 pt-0 flex-1 space-y-6">
                         <div className="text-4xl font-bold font-mono">$4.5k<span className="text-sm font-normal text-muted-foreground"> / pilot</span></div>
-                        <p className="text-base text-muted-foreground leading-relaxed">Perfect for founders testing a single CPG vertical. Capture high-fidelity intent signals from a focused consumer segment.</p>
-                        <ul className="space-y-3 text-sm font-bold">
+                        <p className="text-base text-muted-foreground leading-relaxed text-left">Perfect for founders testing a single CPG vertical. Capture high-fidelity intent signals from a focused consumer segment.</p>
+                        <ul className="space-y-3 text-sm font-bold text-left">
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> 5k Proprietary Data Nodes</li>
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Single Vertical Analysis</li>
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Final Research PDF Report</li>
@@ -218,8 +152,8 @@ export default function ServicesPage() {
                     </CardHeader>
                     <CardContent className="p-8 pt-0 flex-1 space-y-6">
                         <div className="text-4xl font-bold font-mono">$12k<span className="text-sm font-normal text-muted-foreground"> / quarter</span></div>
-                        <p className="text-base text-muted-foreground leading-relaxed">Our flagship analyst-led engine. Aggregate complex dietary shifts and map consumer intent across multiple retail nodes.</p>
-                        <ul className="space-y-3 text-sm font-bold">
+                        <p className="text-base text-muted-foreground leading-relaxed text-left">Our flagship analyst-led engine. Aggregate complex dietary shifts and map consumer intent across multiple retail nodes.</p>
+                        <ul className="space-y-3 text-sm font-bold text-left">
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> 50k Proprietary Data Nodes</li>
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Multi-Vertical Signal Mapping</li>
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Live R&D Telemetry Dashboard</li>
@@ -236,7 +170,7 @@ export default function ServicesPage() {
                 <Card className="flex flex-col border-2 hover:border-primary transition-all shadow-xl">
                     <CardHeader className="p-8 text-left">
                         <div className="flex justify-between items-start mb-4">
-                            <Badge variant="outline" className="text-xs font-bold tracking-widest uppercase">Institutional / CPG</Badge>
+                            <Badge variant="outline" className="text-xs font-bold tracking-widest uppercase">Institutional / CPG Focus</Badge>
                             <ShieldCheck className="w-5 h-5 text-muted-foreground" />
                         </div>
                         <CardTitle className="text-3xl font-headline font-bold">Institutional Moat Architect</CardTitle>
@@ -244,8 +178,8 @@ export default function ServicesPage() {
                     </CardHeader>
                     <CardContent className="p-8 pt-0 flex-1 space-y-6">
                         <div className="text-4xl font-bold font-mono">Custom<span className="text-sm font-normal text-muted-foreground"> / annual</span></div>
-                        <p className="text-base text-muted-foreground leading-relaxed">For the world's leading food movers. Build a sovereign visual AI moat that informs global procurement and ESG cycles.</p>
-                        <ul className="space-y-3 text-sm font-bold">
+                        <p className="text-base text-muted-foreground leading-relaxed text-left">For the world's leading food movers. Build a sovereign visual AI moat that informs global procurement and ESG cycles.</p>
+                        <ul className="space-y-3 text-sm font-bold text-left">
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> 500k+ Proprietary Nodes / Year</li>
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Custom Synthetic Model Training</li>
                             <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> Sovereign Data Governance</li>
@@ -287,7 +221,7 @@ export default function ServicesPage() {
 
 function ResultProductItem({ icon: Icon, title, desc }: { icon: any; title: string; desc: string }) {
   return (
-    <div className="space-y-3 p-6 rounded-2xl bg-sidebar-accent/50 border border-sidebar-border hover:border-primary/50 transition-colors group">
+    <div className="space-y-3 p-6 rounded-2xl bg-sidebar-accent/50 border border-sidebar-border hover:border-primary/50 transition-colors group text-left">
       <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
         <Icon className="w-6 h-6 text-primary" />
       </div>
