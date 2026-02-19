@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, Camera, ScanLine, Globe, Database, BarChart3, ShieldCheck, Cpu } from 'lucide-react';
+import { ArrowRight, ScanLine, Globe, Database, BarChart3, Cpu, Layers, Microscope, Factory, ShoppingBasket } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -14,6 +14,29 @@ export default function Home() {
   useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
+
+  const b2bCategories = [
+    {
+      title: 'CPG Synthetic Data',
+      description: 'Generate thousands of labeled meal variants to train internal R&D models for new product development.',
+      icon: Factory,
+    },
+    {
+      title: 'Nutritional Compliance',
+      description: 'Automated verification of dietary claims (Keto, Celiac, Diabetic) for massive food manufacturing pipelines.',
+      icon: Microscope,
+    },
+    {
+      title: 'Supply Chain Provenance',
+      description: 'Visual breakdown of produce and raw ingredients to verify origin and freshness through visual AI markers.',
+      icon: ShoppingBasket,
+    },
+    {
+      title: 'Consumption Signals',
+      description: 'Aggregate anonymized user dietary shifts to identify the next big "mass mover" in global food trends.',
+      icon: Layers,
+    }
+  ];
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
@@ -28,7 +51,7 @@ export default function Home() {
           <div className="flex items-center gap-4">
              <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
                 <Link href="#" className="hover:text-primary transition-colors">Data Engine</Link>
-                <Link href="#" className="hover:text-primary transition-colors">API</Link>
+                <Link href="#" className="hover:text-primary transition-colors">API Access</Link>
                 <Link href="#" className="hover:text-primary transition-colors">Enterprise</Link>
             </nav>
             <Button asChild>
@@ -57,11 +80,11 @@ export default function Home() {
                    <div className="mt-8 flex flex-col sm:flex-row gap-4">
                       <Button size="lg" asChild>
                         <Link href="/visual-studio">
-                          Try Live Demo
+                          Launch Deployment Demo
                         </Link>
                       </Button>
                       <Button size="lg" variant="outline">
-                        Request API Access
+                        Request API Credentials
                       </Button>
                     </div>
                 </div>
@@ -73,7 +96,7 @@ export default function Home() {
                                  <div className="absolute inset-0 scanner-animation"></div>
                                  <div className="text-center text-primary z-10">
                                     <ScanLine className="mx-auto h-24 w-24 opacity-80" />
-                                    <p className="mt-4 font-bold text-xl uppercase tracking-widest">Deploy Scan</p>
+                                    <p className="mt-4 font-bold text-xl uppercase tracking-widest">Activate Scanner</p>
                                  </div>
                             </div>
                         </Link>
@@ -83,7 +106,32 @@ export default function Home() {
           </div>
         </section>
 
+        {/* B2B FOCUS CATEGORIES */}
         <section className="w-full py-12 md:py-24 bg-muted/30">
+            <div className="container px-4 md:px-6">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-4">Enterprise Data Vertical Solutions</h2>
+                    <p className="text-muted-foreground max-w-2xl mx-auto">
+                        Engineered for the massive movers of food. We provide the substrate for the next generation of global nutritional science.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    {b2bCategories.map((cat, i) => (
+                        <div key={i} className="flex flex-col space-y-4 p-6 bg-background rounded-xl border shadow-sm">
+                            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                                <cat.icon className="w-6 h-6 text-primary" />
+                            </div>
+                            <h3 className="text-xl font-bold font-headline">{cat.title}</h3>
+                            <p className="text-sm text-muted-foreground leading-relaxed">
+                                {cat.description}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section className="w-full py-12 md:py-24">
             <div className="container px-4 md:px-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                     <div className="flex flex-col items-center text-center space-y-4">
@@ -122,22 +170,46 @@ export default function Home() {
                 <div className="flex flex-col items-center mb-12 text-center">
                     <h2 className="text-3xl font-bold tracking-tighter font-headline mb-4">Sample High-Fidelity Outputs</h2>
                     <p className="text-muted-foreground max-w-2xl">
-                        Explore our growing library of synthetic and corrected nutritional labels, used by R&D teams to train next-gen health models.
+                        Review our library of synthetic and corrected nutritional labels. These assets are used by R&D teams to train proprietary health models.
                     </p>
                 </div>
-                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {galleryImages.map((image) => (
-                        <div key={image.id} className="relative aspect-square overflow-hidden rounded-lg group border shadow-sm">
+                        <div key={image.id} className="relative aspect-square overflow-hidden rounded-xl group border-2 shadow-lg bg-black">
                             <Image 
                                 src={image.imageUrl}
                                 alt={image.description}
                                 fill
-                                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                className="object-cover transition-all duration-700 group-hover:scale-110 group-hover:opacity-60"
                                 data-ai-hint={image.imageHint}
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
-                                <span className="text-white text-[10px] font-mono tracking-tighter mb-1">NODE_ID: {image.id.toUpperCase()}</span>
-                                <span className="text-primary text-[10px] font-bold uppercase">TRAINED: {image.imageHint}</span>
+                            {/* PERMANENT TECHNICAL LABEL */}
+                            <div className="absolute top-2 left-2 px-2 py-1 bg-black/70 text-primary text-[10px] font-mono rounded backdrop-blur-md">
+                                DATASET_{image.id.toUpperCase()}
+                            </div>
+                            
+                            {/* HOVER HUD OVERLAY */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6">
+                                <div className="space-y-2">
+                                    <div className="flex items-center gap-2">
+                                        <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                                        <span className="text-primary text-xs font-bold uppercase tracking-widest">Active Research Node</span>
+                                    </div>
+                                    <h4 className="text-white font-headline text-lg font-bold">{image.imageHint.split(' ')[0].toUpperCase()} ANALYSIS</h4>
+                                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/20">
+                                        <div>
+                                            <p className="text-[10px] text-white/60 uppercase">Mime-Type</p>
+                                            <p className="text-xs text-white font-mono">image/heic</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-[10px] text-white/60 uppercase">Confidence</p>
+                                            <p className="text-xs text-white font-mono">99.84%</p>
+                                        </div>
+                                    </div>
+                                    <p className="text-[10px] text-white/40 font-mono mt-2 truncate">
+                                        ORG_ID: EVE_COUNT_SG_REF_001
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     ))}
