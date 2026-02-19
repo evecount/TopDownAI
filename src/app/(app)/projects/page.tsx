@@ -11,7 +11,8 @@ import { useAuth } from '@/hooks/use-auth';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Search, Database, ArrowUpRight, Microscope, Factory, Activity, Filter, Download, Plus } from 'lucide-react';
+import { Search, Database, ArrowUpRight, Microscope, Factory, Activity, Filter, Download, Plus, FileJson, FileSpreadsheet } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 export default function ProjectsPage() {
   const { user } = useAuth();
@@ -25,16 +26,28 @@ export default function ProjectsPage() {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold font-headline">Enterprise Dataset Library</h1>
+          <h1 className="text-3xl font-bold font-headline text-foreground">Enterprise Dataset Library</h1>
           <p className="text-muted-foreground">
             Manage your high-fidelity research assets and labeled training sets.
           </p>
         </div>
         <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm">
-                <Download className="w-4 h-4 mr-2" />
-                Bulk Export
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm">
+                    <Download className="w-4 h-4 mr-2" />
+                    Bulk Export
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem className="gap-2">
+                  <FileJson className="w-4 h-4 text-primary" /> Export all as JSON
+                </DropdownMenuItem>
+                <DropdownMenuItem className="gap-2">
+                  <FileSpreadsheet className="w-4 h-4 text-green-500" /> Export all as CSV
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button size="sm">
                 <Plus className="w-4 h-4 mr-2" />
                 Initialize Set
@@ -100,7 +113,7 @@ export default function ProjectsPage() {
 
                 <CardHeader className="pb-2">
                     <div className="flex items-start justify-between gap-2">
-                        <CardTitle className="text-xl font-headline group-hover:text-primary transition-colors">{project.name}</CardTitle>
+                        <CardTitle className="text-xl font-headline group-hover:text-primary transition-colors leading-tight">{project.name}</CardTitle>
                         <Link href={`/projects/${project.id}`}>
                             <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                         </Link>
@@ -133,9 +146,18 @@ export default function ProjectsPage() {
                     <Button variant="ghost" size="sm" className="w-full text-xs" asChild>
                          <Link href={`/projects/${project.id}`}>Inspect Set</Link>
                     </Button>
-                    <Button variant="outline" size="icon" className="h-8 w-8">
-                        <Download className="h-4 w-4" />
-                    </Button>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="outline" size="icon" className="h-8 w-8 shrink-0">
+                            <Download className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                         <DropdownMenuItem className="gap-2"><FileJson className="w-3 h-3"/> JSON</DropdownMenuItem>
+                         <DropdownMenuItem className="gap-2"><FileSpreadsheet className="w-3 h-3"/> CSV</DropdownMenuItem>
+                         <DropdownMenuItem className="gap-2"><Database className="w-3 h-3"/> .bin weights</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                 </CardFooter>
             </Card>
           );
