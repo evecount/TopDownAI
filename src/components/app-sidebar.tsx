@@ -30,10 +30,7 @@ const menuItems = [
   { href: '/projects', label: 'Dataset Library', icon: Database },
   { href: '/visual-studio', label: 'Deployment Demo', icon: ScanLine },
   { href: '/messages', label: 'Analyst Support', icon: MessageSquare },
-];
-
-const adminMenuItems = [
-    { href: '/admin', label: 'System Admin', icon: Shield },
+  { href: '/admin', label: 'System Admin', icon: Shield },
 ];
 
 export default function AppSidebar() {
@@ -58,7 +55,7 @@ export default function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          {[...menuItems, ...adminMenuItems].map((item) => (
+          {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <Link href={item.href}>
                 <SidebarMenuButton
