@@ -68,7 +68,7 @@ export default function ServicesPage() {
         {/* THE RESULTANT PRODUCT SECTION */}
         <section className="relative overflow-hidden rounded-[2.5rem] bg-sidebar p-1 px-1">
           <div className="absolute top-0 right-0 p-12 opacity-5">
-              <Shield className="w-64 h-64 text-primary" />
+              <Database className="w-64 h-64 text-primary" />
           </div>
           <Card className="bg-sidebar border-sidebar-border text-sidebar-foreground p-8 md:p-16 space-y-12">
             <div className="max-w-4xl space-y-4 text-left">
@@ -106,7 +106,7 @@ export default function ServicesPage() {
               />
             </div>
             
-            {/* STRATEGIC REMARK - IMPROVED DIMENSIONS */}
+            {/* STRATEGIC REMARK */}
             <div className="pt-8 border-t border-sidebar-border">
                 <div className="flex flex-col md:flex-row gap-8 p-8 rounded-3xl bg-primary/5 border border-primary/20 text-left items-stretch">
                     <div className="flex-1 space-y-4">
