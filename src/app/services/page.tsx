@@ -19,7 +19,8 @@ import {
   Sparkles,
   TrendingUp,
   Shield,
-  Coins
+  Coins,
+  BrainCircuit
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -67,14 +68,14 @@ export default function ServicesPage() {
               <Shield className="w-64 h-64 text-primary" />
           </div>
           <Card className="bg-sidebar border-sidebar-border text-sidebar-foreground p-8 md:p-16 space-y-12">
-            <div className="max-w-4xl space-y-4">
+            <div className="max-w-4xl space-y-4 text-left">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
                    <ShieldCheck className="w-7 h-7 text-primary" />
                 </div>
                 <h2 className="text-3xl md:text-4xl font-bold font-headline tracking-tight">The Resultant Product: A Proprietary Visual Intelligence Moat</h2>
               </div>
-              <p className="text-xl text-sidebar-foreground/70 leading-relaxed font-medium text-left">
+              <p className="text-xl text-sidebar-foreground/70 leading-relaxed font-medium">
                 For high-stakes CPG brands and innovative SMEs, we don't just deliver data—we deliver a sovereign intelligence moat. You are acquiring high-fidelity assets engineered to inform multi-million dollar procurement and R&D cycles.
               </p>
             </div>
@@ -102,16 +103,16 @@ export default function ServicesPage() {
               />
             </div>
             
-            {/* TONGUE-IN-CHEEK REMARK */}
+            {/* STRATEGIC REMARK */}
             <div className="pt-8 border-t border-sidebar-border">
-                <div className="flex items-start gap-4 p-6 rounded-2xl bg-primary/10 border border-primary/20 max-w-2xl">
+                <div className="flex items-start gap-4 p-6 rounded-2xl bg-primary/10 border border-primary/20 max-w-2xl text-left">
                     <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
-                        <Coins className="w-5 h-5 text-primary" />
+                        <BrainCircuit className="w-5 h-5 text-primary" />
                     </div>
-                    <div className="text-left">
-                        <p className="text-sm font-bold uppercase tracking-widest text-primary mb-1">CFO-Approved Strategy</p>
+                    <div>
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-1">The AI Readiness Mandate</p>
                         <p className="text-lg text-sidebar-foreground/80 leading-relaxed italic font-medium">
-                            Think of this as an upgrade for your marketing budget. Stop burning capital on ephemeral clicks and start investing in a visual intelligence asset that actually accumulates value over time. It's the only line item your board will actually thank you for.
+                            This is more than market research; it is strategic infrastructure. By reallocating ephemeral campaign spend into a visual intelligence asset, you are securing a data moat that accumulates value over time. This is how forward-thinking CPG brands prepare for the AI era—by owning the substrate of their own intelligence.
                         </p>
                     </div>
                 </div>
