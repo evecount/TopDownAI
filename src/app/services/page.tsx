@@ -2,7 +2,24 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
-import { Microscope, Database, Zap, Globe, Cpu, Users, ArrowLeft, CheckCircle2, Clock, BarChart3, ShieldCheck } from 'lucide-react';
+import { 
+  Microscope, 
+  Database, 
+  Zap, 
+  Globe, 
+  Cpu, 
+  Users, 
+  ArrowLeft, 
+  CheckCircle2, 
+  Clock, 
+  BarChart3, 
+  ShieldCheck,
+  FileJson,
+  Box,
+  Sparkles,
+  TrendingUp,
+  Shield
+} from 'lucide-react';
 import Link from 'next/link';
 
 export default function ServicesPage() {
@@ -109,6 +126,49 @@ export default function ServicesPage() {
           </div>
         </div>
 
+        {/* THE RESULTANT PRODUCT SECTION */}
+        <section className="relative overflow-hidden rounded-[2.5rem] bg-sidebar p-1 px-1">
+          <div className="absolute top-0 right-0 p-12 opacity-5">
+              <Shield className="w-64 h-64 text-primary" />
+          </div>
+          <Card className="bg-sidebar border-sidebar-border text-sidebar-foreground p-8 md:p-16 space-y-12">
+            <div className="max-w-4xl space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                   <ShieldCheck className="w-7 h-7 text-primary" />
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold font-headline tracking-tight">The Resultant Product: A Proprietary Visual Intelligence Moat</h2>
+              </div>
+              <p className="text-xl text-sidebar-foreground/70 leading-relaxed font-medium">
+                For high-stakes CPG brands and innovative SMEs, we don't just deliver data—we deliver a sovereign intelligence moat. You are acquiring high-fidelity assets engineered to inform multi-million dollar procurement and R&D cycles.
+              </p>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+              <ResultProductItem 
+                icon={FileJson}
+                title="Labeled Training Sets"
+                desc="Thousands of visual 'Research Nodes' (JSON/CSV) capturing real-world consumption intent and dietary markers."
+              />
+              <ResultProductItem 
+                icon={Box}
+                title="Optimized AI Weights"
+                desc="Inference-ready model files (.onnx, .pt) custom-trained for direct integration into your proprietary R&D pipelines."
+              />
+              <ResultProductItem 
+                icon={Sparkles}
+                title="Synthetic Prototypes"
+                desc="AI-generated visual variants used to anticipate market shifts and skip months of expensive physical prototyping."
+              />
+              <ResultProductItem 
+                icon={TrendingUp}
+                title="Market Telemetry"
+                desc="A live, structured signal feed identifying micro-trends (e.g., '12% rise in Keto-intent') before they hit retail."
+              />
+            </div>
+          </Card>
+        </section>
+
         {/* Packages Section */}
         <section className="space-y-12 bg-muted/20 p-8 md:p-16 rounded-[2rem] border-2">
             <div className="text-center space-y-4">
@@ -121,7 +181,7 @@ export default function ServicesPage() {
                 <Card className="flex flex-col border-2 hover:border-primary transition-all shadow-xl">
                     <CardHeader className="p-8 text-left">
                         <div className="flex justify-between items-start mb-4">
-                            <Badge variant="outline" className="text-[10px] font-bold tracking-widest uppercase">SME / Startup focus</Badge>
+                            <Badge variant="outline" className="text-xs font-bold tracking-widest uppercase">SME / Startup focus</Badge>
                             <Clock className="w-5 h-5 text-muted-foreground" />
                         </div>
                         <CardTitle className="text-3xl font-headline font-bold">Agile Node Pilot</CardTitle>
@@ -145,12 +205,12 @@ export default function ServicesPage() {
 
                 {/* Package 2 */}
                 <Card className="flex flex-col border-4 border-primary relative shadow-2xl scale-105 z-10 bg-background">
-                    <div className="absolute top-0 right-8 -translate-y-1/2 bg-primary text-primary-foreground text-[10px] font-bold uppercase px-4 py-1.5 rounded-full tracking-widest shadow-lg">
+                    <div className="absolute top-0 right-8 -translate-y-1/2 bg-primary text-primary-foreground text-xs font-bold uppercase px-4 py-1.5 rounded-full tracking-widest shadow-lg">
                         Most Popular
                     </div>
                     <CardHeader className="p-8 text-left">
                         <div className="flex justify-between items-start mb-4">
-                            <Badge variant="default" className="text-[10px] font-bold tracking-widest uppercase">Growth / Mid-Market</Badge>
+                            <Badge variant="default" className="text-xs font-bold tracking-widest uppercase">Growth / Mid-Market</Badge>
                             <BarChart3 className="w-5 h-5 text-primary" />
                         </div>
                         <CardTitle className="text-3xl font-headline font-bold">Vertical Scaling Engine</CardTitle>
@@ -176,7 +236,7 @@ export default function ServicesPage() {
                 <Card className="flex flex-col border-2 hover:border-primary transition-all shadow-xl">
                     <CardHeader className="p-8 text-left">
                         <div className="flex justify-between items-start mb-4">
-                            <Badge variant="outline" className="text-[10px] font-bold tracking-widest uppercase">Institutional / CPG</Badge>
+                            <Badge variant="outline" className="text-xs font-bold tracking-widest uppercase">Institutional / CPG</Badge>
                             <ShieldCheck className="w-5 h-5 text-muted-foreground" />
                         </div>
                         <CardTitle className="text-3xl font-headline font-bold">Institutional Moat Architect</CardTitle>
@@ -223,6 +283,18 @@ export default function ServicesPage() {
       </footer>
     </div>
   );
+}
+
+function ResultProductItem({ icon: Icon, title, desc }: { icon: any; title: string; desc: string }) {
+  return (
+    <div className="space-y-3 p-6 rounded-2xl bg-sidebar-accent/50 border border-sidebar-border hover:border-primary/50 transition-colors group">
+      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+        <Icon className="w-6 h-6 text-primary" />
+      </div>
+      <h4 className="text-lg font-bold font-headline leading-tight">{title}</h4>
+      <p className="text-sm text-sidebar-foreground/60 leading-relaxed font-medium">{desc}</p>
+    </div>
+  )
 }
 
 function Badge({ children, variant = "default", className }: { children: React.ReactNode, variant?: any, className?: string }) {
