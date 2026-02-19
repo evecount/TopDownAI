@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, ScanLine, Globe, Database, BarChart3, Cpu, Layers, Microscope, Factory, ShoppingBasket, Trophy, Star, Zap } from 'lucide-react';
+import { ArrowRight, ScanLine, Globe, Database, BarChart3, Cpu, Layers, Microscope, Factory, ShoppingBasket, Trophy, Star, Zap, TrendingUp, Wand2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Progress } from '@/components/ui/progress';
@@ -69,10 +69,10 @@ export default function Home() {
         {/* HERO COLOR BLOCK */}
         <section className="w-full py-8 md:py-12 bg-primary overflow-hidden">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center max-w-6xl mx-auto">
+            <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 items-center max-w-6xl mx-auto">
                 {/* HERO TEXT CARD */}
                 <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit">
-                  <CardContent className="p-8 md:p-10 lg:p-12 space-y-4">
+                  <CardContent className="p-10 md:p-12 lg:p-14 space-y-6">
                     <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline leading-tight text-foreground">
                       Turnkey Nutritional Intelligence for B2B
                     </h1>
@@ -148,6 +148,75 @@ export default function Home() {
                 </div>
             </div>
           </div>
+        </section>
+
+        {/* DATA FLOW SECTION */}
+        <section className="w-full py-16 bg-background border-y">
+            <div className="container px-4 md:px-6">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-4 uppercase tracking-tighter">The Intelligence Pipeline</h2>
+                    <p className="text-muted-foreground max-w-2xl mx-auto italic text-sm">
+                        How your consumer activations transform into actionable B2B market intelligence.
+                    </p>
+                </div>
+                
+                <div className="flex flex-col md:flex-row items-start justify-between gap-8 max-w-5xl mx-auto relative px-4 md:px-0">
+                    {/* Decorative Line (Desktop Only) */}
+                    <div className="absolute top-10 left-0 w-full h-0.5 bg-primary/20 -translate-y-1/2 hidden md:block z-0" />
+                    
+                    {/* Step 1 */}
+                    <div className="flex flex-col items-center gap-4 relative z-10 bg-background md:px-4">
+                        <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center shadow-xl shadow-primary/20 ring-8 ring-background">
+                            <ScanLine className="w-10 h-10 text-primary-foreground" />
+                        </div>
+                        <div className="text-center">
+                            <h4 className="font-bold text-sm uppercase tracking-widest mb-1">1. Capture</h4>
+                            <p className="text-[11px] text-muted-foreground max-w-[140px] leading-relaxed">Consumers capture meal flatlays via your gamified mobile interface.</p>
+                        </div>
+                    </div>
+
+                    {/* Step 2 */}
+                    <div className="flex flex-col items-center gap-4 relative z-10 bg-background md:px-4">
+                        <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center shadow-xl shadow-primary/20 ring-8 ring-background">
+                            <Wand2 className="w-10 h-10 text-primary-foreground" />
+                        </div>
+                        <div className="text-center">
+                            <h4 className="font-bold text-sm uppercase tracking-widest mb-1">2. Process</h4>
+                            <p className="text-[11px] text-muted-foreground max-w-[140px] leading-relaxed">Our AI identifies ingredients, portions, and real-time dietary intent.</p>
+                        </div>
+                    </div>
+
+                    {/* Step 3 */}
+                    <div className="flex flex-col items-center gap-4 relative z-10 bg-background md:px-4">
+                        <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center shadow-xl shadow-primary/20 ring-8 ring-background">
+                            <Database className="w-10 h-10 text-primary-foreground" />
+                        </div>
+                        <div className="text-center">
+                            <h4 className="font-bold text-sm uppercase tracking-widest mb-1">3. Structure</h4>
+                            <p className="text-[11px] text-muted-foreground max-w-[140px] leading-relaxed">Visual pixels are converted into high-fidelity JSON research objects.</p>
+                        </div>
+                    </div>
+
+                    {/* Step 4 */}
+                    <div className="flex flex-col items-center gap-4 relative z-10 bg-background md:px-4">
+                        <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center shadow-xl shadow-primary/20 ring-8 ring-background">
+                            <TrendingUp className="w-10 h-10 text-primary-foreground" />
+                        </div>
+                        <div className="text-center">
+                            <h4 className="font-bold text-sm uppercase tracking-widest mb-1">4. Inform</h4>
+                            <p className="text-[11px] text-muted-foreground max-w-[140px] leading-relaxed">You receive aggregated market signals to inform global R&D cycles.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="mt-16 text-center max-w-3xl mx-auto p-8 rounded-2xl bg-muted/20 border border-dashed">
+                    <p className="text-xs font-bold text-primary uppercase tracking-[0.3em] mb-3">The ROI of Intelligence</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                        By capturing visual intent directly from your consumer base, we eliminate the 3-6 month lag time of traditional retail reporting. 
+                        Every dollar spent on consumer activations feeds directly into your R&D data moat, reducing new product development cycles by up to 40%.
+                    </p>
+                </div>
+            </div>
         </section>
 
         {/* B2B FOCUS CATEGORIES */}
