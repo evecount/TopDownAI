@@ -18,12 +18,7 @@ import {
   Box,
   Sparkles,
   TrendingUp,
-  Shield,
-  Coins,
   BrainCircuit,
-  Terminal,
-  Activity,
-  ShieldAlert
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -108,42 +103,17 @@ export default function ServicesPage() {
             
             {/* STRATEGIC REMARK */}
             <div className="pt-8 border-t border-sidebar-border">
-                <div className="flex flex-col md:flex-row gap-8 p-8 rounded-3xl bg-primary/5 border border-primary/20 text-left items-stretch">
-                    <div className="flex-1 space-y-4">
+                <div className="p-8 rounded-3xl bg-primary/5 border border-primary/20 text-left">
+                    <div className="space-y-4">
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
                                 <BrainCircuit className="w-5 h-5 text-primary" />
                             </div>
                             <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">The AI Readiness Mandate</p>
                         </div>
-                        <p className="text-xl text-sidebar-foreground/90 leading-relaxed italic font-medium">
+                        <p className="text-xl md:text-2xl text-sidebar-foreground/90 leading-relaxed italic font-medium max-w-5xl">
                             This is more than market research; it is strategic infrastructure. By reallocating ephemeral campaign spend into a visual intelligence asset, you are securing a data moat that accumulates value over time. This is how forward-thinking CPG brands prepare for the AI era—by owning the substrate of their own intelligence.
                         </p>
-                    </div>
-                    
-                    {/* STRATEGIC VERIFICATION SIDEBAR */}
-                    <div className="md:w-72 shrink-0 border-l border-sidebar-border md:pl-8 flex flex-col justify-center gap-4">
-                        <div className="space-y-1">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-sidebar-foreground/40">Uplink Status</p>
-                            <div className="flex items-center gap-2">
-                                <Activity className="w-3 h-3 text-green-500 animate-pulse" />
-                                <span className="text-xs font-mono font-bold text-green-500/80">LIVE_SIGNAL_SECURE</span>
-                            </div>
-                        </div>
-                        <div className="space-y-1">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-sidebar-foreground/40">Data Integrity</p>
-                            <div className="flex items-center gap-2">
-                                <ShieldAlert className="w-3 h-3 text-primary" />
-                                <span className="text-xs font-mono font-bold text-sidebar-foreground/70">SOC2_COMPLIANT_V2</span>
-                            </div>
-                        </div>
-                        <div className="space-y-1">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-sidebar-foreground/40">Analyst Lead</p>
-                            <div className="flex items-center gap-2">
-                                <Users className="w-3 h-3 text-sidebar-foreground/70" />
-                                <span className="text-xs font-mono font-bold text-sidebar-foreground/70">EVE_COUNT_SG_01</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
