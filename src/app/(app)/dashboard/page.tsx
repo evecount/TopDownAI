@@ -17,12 +17,12 @@ import {
   ShieldCheck, 
   Activity, 
   TrendingUp, 
-  Info, 
   FileText, 
   Zap, 
   Download,
   Target,
-  Globe
+  Globe,
+  ScanLine
 } from 'lucide-react';
 import Link from 'next/link';
 import {
