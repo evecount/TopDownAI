@@ -67,19 +67,16 @@ export default function Home() {
 
       <main className="flex-1">
         {/* HERO COLOR BLOCK */}
-        <section className="w-full py-12 md:py-20 lg:py-24 bg-primary overflow-hidden">
+        <section className="w-full py-12 md:py-20 lg:py-28 bg-primary overflow-hidden">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 items-center max-w-6xl mx-auto">
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-8 items-center max-w-5xl mx-auto">
                 {/* HERO TEXT CARD */}
-                <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm">
+                <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit">
                   <CardContent className="p-8 md:p-10 lg:p-12 space-y-6">
-                    <div className="inline-flex items-center rounded-full border border-primary/20 px-3 py-1 text-xs font-semibold bg-primary/10 text-primary mb-2">
-                      An Eve Count Singapore Property
-                    </div>
                     <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline leading-tight text-foreground">
                       Turnkey Nutritional Intelligence for B2B
                     </h1>
-                    <p className="max-w-[700px] text-muted-foreground md:text-xl leading-relaxed">
+                    <p className="max-w-[700px] text-muted-foreground md:text-lg leading-relaxed">
                       Our AI labeling pipeline transforms consumer food scans into high-fidelity, research-ready datasets. Deploy gamified scanner apps to your customer base and collect proprietary dietary data at scale.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -97,7 +94,7 @@ export default function Home() {
                  
                  {/* MOBILE MOCKUP SECTION */}
                  <div className="flex justify-center lg:justify-end">
-                    <div className="relative w-[280px] h-[560px] md:w-[320px] md:h-[640px] bg-sidebar rounded-[3rem] border-8 border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group scale-90 md:scale-100 origin-center">
+                    <div className="relative w-[280px] h-[540px] md:w-[320px] md:h-[620px] bg-sidebar rounded-[3rem] border-8 border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group scale-90 md:scale-100 origin-center">
                         {/* Notch */}
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-sidebar-accent rounded-b-xl z-20"></div>
                         
@@ -123,7 +120,7 @@ export default function Home() {
                             </div>
 
                             <div className="flex-1 flex flex-col items-center justify-center relative">
-                                <Link href="/visual-studio" className="relative w-40 h-40 md:w-48 md:h-48 group/scanner">
+                                <Link href="/visual-studio" className="relative w-36 h-36 md:w-44 md:h-44 group/scanner">
                                     <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/40 group-hover/scanner:border-primary transition-all duration-300 group-hover/scanner:scale-105 group-hover/scanner:rotate-6"></div>
                                     <div className="absolute inset-3 rounded-full bg-muted/50 flex items-center justify-center scanner-animation-container overflow-hidden shadow-inner">
                                          <div className="absolute inset-0 scanner-animation"></div>
