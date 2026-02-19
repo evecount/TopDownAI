@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -12,7 +13,6 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Progress } from '@/components/ui/progress';
 
 const dietaryOptions = [
   { id: 'keto', label: 'Keto' },
@@ -30,11 +30,14 @@ export default function VisualStudioPage() {
     const [resultImage, setResultImage] = useState<string | null>(null);
     const [resultRecipe, setResultRecipe] = useState<string | null>(null);
     const [funnyError, setFunnyError] = useState<string | null>(null);
+    const [signalId, setSignalId] = useState<string>('');
 
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
+        setSignalId(Math.random().toString(36).substring(7).toUpperCase());
+
         const getCameraPermission = async () => {
           try {
             const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
@@ -135,6 +138,7 @@ export default function VisualStudioPage() {
         setResultRecipe(null);
         setFunnyError(null);
         setCapturedImageDataUri(null);
+        setSignalId(Math.random().toString(36).substring(7).toUpperCase());
     };
 
     return (
@@ -157,7 +161,7 @@ export default function VisualStudioPage() {
                 <div className="flex-1 bg-background p-5 flex flex-col gap-4 pt-10 text-foreground overflow-y-auto">
                     <div className="flex justify-between items-center mb-2">
                         <div className="space-y-0.5 text-left">
-                            <p className="text-[9px] uppercase font-bold text-muted-foreground tracking-widest">Deployment Active</p>
+                            <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Deployment Active</p>
                             <h3 className="font-headline font-bold text-sm leading-tight">Artisan Bakery<br/>Data Uplink</h3>
                         </div>
                         <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
@@ -174,14 +178,14 @@ export default function VisualStudioPage() {
                             <div className="text-center text-muted-foreground p-4">
                                 <Camera className="mx-auto h-10 w-10 opacity-40" />
                                 <p className="mt-2 text-[10px] font-bold uppercase">Uplink Failed</p>
-                                <p className="text-[9px]">Camera access required for node capture.</p>
+                                <p className="text-[10px]">Camera access required for node capture.</p>
                             </div>
                         )}
                         {hasCameraPermission === true && !isLoading && !resultRecipe && !funnyError && <div className="absolute inset-0 scanner-animation"></div>}
                         
                         {/* Technical Overlay */}
-                        <div className="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/60 text-[7px] text-primary font-mono rounded backdrop-blur-md z-10">
-                            LIVE_SIGNAL_ID: {Math.random().toString(36).substring(7).toUpperCase()}
+                        <div className="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/60 text-[8px] text-primary font-mono rounded backdrop-blur-md z-10">
+                            LIVE_SIGNAL_ID: {signalId || 'INITIALIZING...'}
                         </div>
                     </div>
 
@@ -192,7 +196,7 @@ export default function VisualStudioPage() {
                             {dietaryOptions.map(diet => (
                                 <div key={diet.id} className="flex items-center space-x-2 bg-muted/30 p-2 rounded-lg border border-dashed hover:border-primary transition-colors">
                                     <Checkbox id={diet.id} onCheckedChange={() => handleDietChange(diet.id)} className="h-3 w-3" />
-                                    <Label htmlFor={diet.id} className="text-[11px] cursor-pointer font-medium">{diet.label}</Label>
+                                    <Label htmlFor={diet.id} className="text-[12px] cursor-pointer font-medium">{diet.label}</Label>
                                 </div>
                             ))}
                         </div>
@@ -206,7 +210,7 @@ export default function VisualStudioPage() {
                     <div className="mt-2 text-center">
                          <div className="flex flex-col items-center gap-1">
                             <Zap className="w-3 h-3 text-primary animate-pulse" />
-                            <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tighter">Real-Time Data Encryption Enabled</p>
+                            <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-tighter">Real-Time Data Encryption Enabled</p>
                         </div>
                     </div>
                 </div>
@@ -224,7 +228,7 @@ export default function VisualStudioPage() {
         </div>
         
         {/* OUTPUT COLUMN */}
-        <Card className="h-fit">
+        <Card className="h-fit border-2">
             <CardHeader>
                 <CardTitle className="font-headline">3. AI-Generated Result</CardTitle>
                 <CardDescription>Review the structured data and synthetic imagery generated from the visual node.</CardDescription>
@@ -241,7 +245,7 @@ export default function VisualStudioPage() {
                     ) : (
                         <>
                             <div>
-                                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wider text-muted-foreground flex justify-between">
+                                <h4 className="font-bold mb-2 text-sm uppercase tracking-widest text-muted-foreground flex justify-between">
                                     <span>Synthetic Variant</span>
                                     {resultImage && <span className="text-[10px] font-mono text-primary">NODE_VERIFIED</span>}
                                 </h4>
@@ -253,27 +257,30 @@ export default function VisualStudioPage() {
                                     ) : (
                                         <div className="text-center text-muted-foreground">
                                             <ImageIcon className="mx-auto h-12 w-12 opacity-20" />
-                                            <p className="text-xs">Uplink results will appear here</p>
+                                            <p className="text-xs uppercase font-bold tracking-widest">Uplink results will appear here</p>
                                         </div>
                                     )}
                                 </div>
                             </div>
                             <div>
-                                <h4 className="font-semibold mb-2 text-sm uppercase tracking-wider text-muted-foreground">Structured Labeling Data</h4>
-                                <div className="h-80 w-full rounded-lg bg-muted/50 p-4 overflow-y-auto border shadow-inner">
+                                <h4 className="font-bold mb-2 text-sm uppercase tracking-widest text-muted-foreground">Structured Labeling Data</h4>
+                                <div className="h-80 w-full rounded-lg bg-black p-4 overflow-y-auto border shadow-inner">
                                 {isLoading && !resultRecipe ? (
                                         <div className="space-y-4">
-                                            <Skeleton className="h-4 w-1/3" />
-                                            <Skeleton className="h-4 w-3/4" />
-                                            <Skeleton className="h-4 w-full" />
-                                            <Skeleton className="h-4 w-full" />
-                                            <Skeleton className="h-4 w-1/2" />
+                                            <Skeleton className="h-4 w-1/3 bg-muted/20" />
+                                            <Skeleton className="h-4 w-3/4 bg-muted/20" />
+                                            <Skeleton className="h-4 w-full bg-muted/20" />
+                                            <Skeleton className="h-4 w-full bg-muted/20" />
+                                            <Skeleton className="h-4 w-1/2 bg-muted/20" />
                                         </div>
                                 ) : resultRecipe ? (
-                                        <article className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap font-mono text-xs leading-relaxed">{resultRecipe}</article>
+                                        <div className="font-mono text-[11px] text-green-500/90 leading-relaxed">
+                                            <div className="text-muted-foreground italic mb-2">// NODE_SIGNAL_RESPONSE_V1</div>
+                                            <article className="prose prose-sm prose-invert max-w-none whitespace-pre-wrap font-mono">{resultRecipe}</article>
+                                        </div>
                                 ) : (
                                     <div className="text-center text-muted-foreground pt-12">
-                                            <p className="text-xs">JSON telemetry will be displayed here</p>
+                                            <p className="text-[10px] uppercase font-bold tracking-[0.2em]">Awaiting JSON Telemetry</p>
                                         </div>
                                 )}
                                 </div>
@@ -282,11 +289,11 @@ export default function VisualStudioPage() {
                     )}
                 </div>
                  <div className="flex gap-4 mt-6">
-                     <Button disabled={!resultRecipe} className="w-full">
+                     <Button disabled={!resultRecipe} className="w-full h-12 font-bold uppercase tracking-widest">
                         <Save className="mr-2 h-4 w-4"/>
                         Archive Node
                     </Button>
-                    <Button disabled={!resultRecipe} variant="outline" className="w-full">
+                    <Button disabled={!resultRecipe} variant="outline" className="w-full h-12 font-bold uppercase tracking-widest">
                         <Share2 className="mr-2 h-4 w-4"/>
                         Export Signal
                     </Button>

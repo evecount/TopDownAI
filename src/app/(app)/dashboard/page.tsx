@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useAuth } from '@/hooks/use-auth';
@@ -13,16 +14,13 @@ import { Button } from '@/components/ui/button';
 import { 
   ArrowUpRight, 
   Database, 
-  BarChart3, 
   ShieldCheck, 
-  Activity, 
-  TrendingUp, 
-  FileText, 
   Zap, 
   Download,
   Target,
   Globe,
-  ScanLine
+  ScanLine,
+  FileText
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -32,6 +30,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { RadialBar, RadialBarChart, PolarGrid, LabelList } from "recharts";
+import { cn } from '@/lib/utils';
 
 const chartData = [
   { vertical: "Keto", nodes: 1260, fill: "var(--color-keto)" },
@@ -72,7 +71,7 @@ export default function DashboardPage() {
         <div className="text-left">
           <div className="flex items-center gap-3 mb-3">
             <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
-            <span className="text-xs font-bold uppercase tracking-[0.4em] text-primary">System Online: Node Uplink Active</span>
+            <span className="text-sm font-bold uppercase tracking-[0.4em] text-primary">System Online: Node Uplink Active</span>
           </div>
           <h1 className="text-5xl font-bold font-headline tracking-tight">Enterprise Hub</h1>
           <p className="text-xl text-muted-foreground mt-2">
@@ -235,8 +234,4 @@ function SignalItem({ title, content, time }: { title: string; content: string; 
             <p className="text-base text-muted-foreground italic leading-relaxed font-medium">"{content}"</p>
         </div>
     )
-}
-
-function cn(...inputs: any[]) {
-    return inputs.filter(Boolean).join(' ');
 }
