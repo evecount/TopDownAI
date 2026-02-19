@@ -69,10 +69,10 @@ export default function Home() {
         {/* HERO COLOR BLOCK */}
         <section className="w-full py-8 md:py-12 bg-primary overflow-hidden">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 items-center max-w-6xl mx-auto">
+            <div className="grid gap-8 lg:grid-cols-2 lg:gap-16 items-center max-w-5xl mx-auto">
                 {/* HERO TEXT CARD */}
                 <Card className="border-none shadow-2xl bg-background/95 backdrop-blur-sm h-fit">
-                  <CardContent className="p-10 md:p-12 lg:p-14 space-y-6">
+                  <CardContent className="p-8 md:p-10 lg:p-12 space-y-6">
                     <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline leading-tight text-foreground">
                       Turnkey Nutritional Intelligence for B2B
                     </h1>
