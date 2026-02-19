@@ -9,7 +9,7 @@ import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { conversations, messages, users } from '@/lib/data';
 import { useAuth } from '@/hooks/use-auth';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { Conversation, Message, User } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { SendHorizonal, Search } from 'lucide-react';
@@ -17,18 +17,28 @@ import { SendHorizonal, Search } from 'lucide-react';
 export default function MessagesPage() {
   const { user: currentUser } = useAuth();
   
-  // Filter conversations that are relevant to the current user
-  // In our mock data, we define who sees what.
+  // Filter conversations that are relevant to the current user role
   const userConversations = useMemo(() => {
     if (currentUser.role === 'client') {
-        // Clients only see the conversation with their account manager (Eve)
-        return conversations.filter(c => c.participantId === 'user-1');
+        // Clients (John) see their specific convo threads
+        return conversations.filter(c => c.id.startsWith('convo-john-'));
     }
-    // Admins see conversations with clients and other internal analysts
-    return conversations.filter(c => c.participantId !== 'user-1');
+    // Admins (Eve) see their specific threads
+    return conversations.filter(c => c.id.startsWith('convo-eve-'));
   }, [currentUser]);
 
-  const [selectedConvo, setSelectedConvo] = useState<Conversation>(userConversations[0]);
+  const [selectedConvo, setSelectedConvo] = useState<Conversation | null>(null);
+
+  // Set default selected convo when userConversations change
+  useEffect(() => {
+    if (userConversations.length > 0 && !selectedConvo) {
+        setSelectedConvo(userConversations[0]);
+    } else if (userConversations.length > 0) {
+        // If user switched roles, make sure the selected convo is still in the new list
+        const exists = userConversations.find(c => c.id === selectedConvo?.id);
+        if (!exists) setSelectedConvo(userConversations[0]);
+    }
+  }, [userConversations, selectedConvo]);
 
   const handleSelectConvo = (convo: Conversation) => {
     setSelectedConvo(convo);
@@ -60,7 +70,7 @@ export default function MessagesPage() {
           />
         </div>
         <div className="w-2/3 flex flex-col bg-background">
-          {participant ? (
+          {participant && selectedConvo ? (
             <ChatWindow conversation={selectedConvo} participant={participant} currentUser={currentUser} />
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center text-muted-foreground p-12 text-center">
