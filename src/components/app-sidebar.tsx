@@ -58,7 +58,7 @@ export default function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          {[...menuItems, ...(user.role === 'admin' ? adminMenuItems : [])].map((item) => (
+          {[...menuItems, ...adminMenuItems].map((item) => (
             <SidebarMenuItem key={item.href}>
               <Link href={item.href}>
                 <SidebarMenuButton

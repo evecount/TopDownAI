@@ -11,19 +11,48 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { clients, users } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/hooks/use-auth';
-import { ShieldAlert, Users, Globe2, Target, TrendingUp, Radar, Activity, Zap } from 'lucide-react';
+import { ShieldAlert, Users, Globe2, Target, TrendingUp, Radar, Activity, Zap, Lock } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function AdminPage() {
     const { user } = useAuth();
 
     if (user.role !== 'admin') {
         return (
-            <div className="flex flex-col items-center justify-center h-full text-center">
-                <ShieldAlert className="w-16 h-16 text-destructive mb-4" />
-                <h1 className="text-2xl font-bold font-headline">Access Denied</h1>
-                <p className="text-muted-foreground">You do not have permission to view this page.</p>
+            <div className="flex flex-col items-center justify-center min-h-[70vh] text-center space-y-8 max-w-md mx-auto p-6">
+                <div className="relative">
+                    <div className="w-24 h-24 rounded-full bg-destructive/10 flex items-center justify-center mx-auto">
+                        <ShieldAlert className="w-12 h-12 text-destructive" />
+                    </div>
+                    <div className="absolute -bottom-2 -right-2 bg-background border rounded-full p-2 shadow-sm">
+                        <Lock className="w-4 h-4 text-muted-foreground" />
+                    </div>
+                </div>
+                
+                <div className="space-y-3">
+                    <h1 className="text-3xl font-bold font-headline tracking-tight">Access Denied</h1>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                        You are currently authenticated with <span className="font-bold text-foreground">Standard Client Clearance</span>. This Strategic Intelligence Command is restricted to personnel with administrative credentials.
+                    </p>
+                </div>
+
+                <div className="w-full p-5 rounded-xl bg-primary/5 border border-primary/20 text-left space-y-3 shadow-inner">
+                    <div className="flex items-center gap-2">
+                        <Activity className="w-3 h-3 text-primary animate-pulse" />
+                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Protocol for Elevation:</span>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        To access global competitive telemetry and client pipeline data, open your <span className="font-bold text-foreground">Profile Menu</span> (top-right avatar) and use the <span className="font-bold text-foreground">"Switch Role"</span> toggle to elevate to <span className="font-bold text-foreground italic">Admin</span> status.
+                    </p>
+                </div>
+
+                <div className="flex flex-col w-full gap-3 pt-4">
+                    <Button variant="outline" asChild className="w-full">
+                        <Link href="/dashboard">Return to Enterprise Hub</Link>
+                    </Button>
+                </div>
             </div>
         )
     }
@@ -43,7 +72,7 @@ export default function AdminPage() {
                 <Radar className="w-4 h-4 text-primary animate-pulse" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Strategic Reconnaissance Active</span>
             </div>
-            <h1 className="text-4xl font-bold font-headline">Intelligence Command</h1>
+            <h1 className="text-4xl font-bold font-headline text-foreground">Intelligence Command</h1>
             <p className="text-muted-foreground mt-1">
                 Overseeing the competitive landscape and client data uplinks for Eve Count Singapore.
             </p>
@@ -92,7 +121,7 @@ export default function AdminPage() {
         <TabsContent value="intelligence" className="mt-6 space-y-6">
             <Card>
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2 font-headline">
+                    <CardTitle className="flex items-center gap-2 font-headline text-foreground">
                         <Globe2 className="w-5 h-5 text-primary" />
                         Competitive Landscape
                     </CardTitle>
@@ -112,7 +141,7 @@ export default function AdminPage() {
                         <TableBody>
                             {competitors.map((comp) => (
                                 <TableRow key={comp.name} className="group cursor-default hover:bg-muted/20">
-                                    <TableCell className="font-bold font-headline">{comp.name}</TableCell>
+                                    <TableCell className="font-bold font-headline text-foreground">{comp.name}</TableCell>
                                     <TableCell className="text-sm">{comp.focus}</TableCell>
                                     <TableCell className="text-xs font-mono text-muted-foreground">{comp.moat}</TableCell>
                                     <TableCell className="text-sm">{comp.region}</TableCell>
@@ -153,7 +182,7 @@ export default function AdminPage() {
         <TabsContent value="clients" className="mt-6">
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">Active Deployment Pipeline</CardTitle>
+                    <CardTitle className="font-headline text-foreground">Active Deployment Pipeline</CardTitle>
                     <CardDescription>Managing the data flow and plan compliance for all enterprise clients.</CardDescription>
                 </CardHeader>
                 <CardContent>
