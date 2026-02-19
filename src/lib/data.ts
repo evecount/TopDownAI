@@ -49,15 +49,15 @@ export const assets: Asset[] = [
 ];
 
 export const messages: Message[] = [
-    { id: 'msg-1', senderId: 'user-2', receiverId: 'user-1', content: 'Eve, can we increase the scanning threshold for the Keto vertical?', timestamp: '2023-07-20T10:00:00Z', read: true },
-    { id: 'msg-2', senderId: 'user-1', receiverId: 'user-2', content: 'Adjustment initiated. We are now capturing higher fidelity grain-structure vectors.', timestamp: '2023-07-20T10:01:00Z', read: true },
-    { id: 'msg-3', senderId: 'user-2', receiverId: 'user-1', content: 'Great. This will significantly reduce our R&D cycle for the new product line.', timestamp: '2023-07-20T10:02:00Z', read: true },
-    { id: 'msg-4', senderId: 'user-1', receiverId: 'user-2', content: 'Understood. Initial report generation is at 74% completion.', timestamp: '2023-07-20T10:03:00Z', read: false },
+    { id: 'msg-1', senderId: 'user-2', receiverId: 'user-1', content: 'Eve, the preliminary Keto signals are massive. Can we scale capture to the EU retail nodes by next week? We need that moat solidified before the Q3 procurement cycle.', timestamp: '2023-07-20T10:00:00Z', read: true },
+    { id: 'msg-2', senderId: 'user-1', receiverId: 'user-2', content: 'Deployment to EU nodes is already in staging. We are seeing a 99.8% signal accuracy on the new synthetic weights. Your R&D team will have the full inference package by Monday.', timestamp: '2023-07-20T10:01:00Z', read: true },
+    { id: 'msg-3', senderId: 'user-2', receiverId: 'user-1', content: 'Incredible. This puts us 6 months ahead of Spoon Guru. Let\'s discuss the white-label API for our partner agencies in the morning.', timestamp: '2023-07-20T10:02:00Z', read: true },
+    { id: 'msg-4', senderId: 'user-1', receiverId: 'user-2', content: 'Provisioning the agency-tier keys now. The data value accumulation is already trending 15% above the pilot forecast.', timestamp: '2023-07-20T10:03:00Z', read: false },
 ];
 
 export const conversations: Conversation[] = [
-    { id: 'convo-1', participantId: 'user-2', lastMessageTimestamp: '2023-07-20T10:03:00Z', lastMessageContent: 'Initial report generation is at 74%...', unreadCount: 1 },
-    { id: 'convo-2', participantId: 'user-3', lastMessageTimestamp: '2023-07-19T15:30:00Z', lastMessageContent: 'Team sync tomorrow at 10 AM.', unreadCount: 0 },
+    { id: 'convo-1', participantId: 'user-2', lastMessageTimestamp: '2023-07-20T10:03:00Z', lastMessageContent: 'Provisioning agency-tier keys now...', unreadCount: 1 },
+    { id: 'convo-2', participantId: 'user-3', lastMessageTimestamp: '2023-07-19T15:30:00Z', lastMessageContent: 'EU Market Telemetry expected in T-minus 14h.', unreadCount: 0 },
 ]
 
 export const getAssetImage = (asset: Asset) => {
