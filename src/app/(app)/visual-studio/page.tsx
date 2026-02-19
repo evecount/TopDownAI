@@ -171,8 +171,8 @@ export default function VisualStudioPage() {
                 <div className="flex-1 bg-background p-6 flex flex-col gap-5 pt-16 text-foreground overflow-y-auto">
                     <div className="flex justify-between items-center mb-1">
                         <div className="space-y-1 text-left">
-                            <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Client Campaign</p>
-                            <h3 className="font-headline font-bold text-base leading-tight">Artisan Bakery<br/>Data Uplink</h3>
+                            <p className="text-[12px] uppercase font-bold text-muted-foreground tracking-widest">Active Rewards</p>
+                            <h3 className="font-headline font-bold text-base leading-tight">Artisan Bakery<br/>Summer Scan</h3>
                         </div>
                         <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
                             <Zap className="w-5 h-5 text-primary" />
@@ -194,15 +194,15 @@ export default function VisualStudioPage() {
                         {hasCameraPermission === true && !isLoading && !resultRecipe && !funnyError && <div className="absolute inset-0 scanner-animation"></div>}
                         
                         {/* Technical Overlay */}
-                        <div className="absolute bottom-4 left-4 px-3 py-1 bg-black/70 text-[10px] text-primary font-mono rounded backdrop-blur-md z-10 font-bold uppercase tracking-widest border border-primary/20">
-                            SIGNAL_ID: {signalId || 'SYNCING...'}
+                        <div className="absolute bottom-4 left-4 px-3 py-1 bg-black/70 text-[12px] text-primary font-mono rounded backdrop-blur-md z-10 font-bold uppercase tracking-widest border border-primary/20">
+                            ID: {signalId || 'SYNCING...'}
                         </div>
                     </div>
 
                     {/* Diet Selection UI within Mockup */}
                     <div className="space-y-3">
-                        <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground text-left flex items-center gap-2">
-                           <Terminal className="w-3 h-3" /> Research Parameters
+                        <h4 className="text-[12px] font-bold uppercase tracking-widest text-muted-foreground text-left flex items-center gap-2">
+                           <Star className="w-3 h-3 text-primary" /> My Dietary Tags
                         </h4>
                         <div className="grid gap-2">
                             {dietaryOptions.map(diet => (
@@ -214,13 +214,13 @@ export default function VisualStudioPage() {
                         </div>
                     </div>
 
-                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-12 rounded-2xl shadow-2xl shadow-primary/30 text-xs font-bold uppercase tracking-widest">
+                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-12 rounded-2xl shadow-2xl shadow-primary/30 text-xs font-bold uppercase tracking-[0.1em] px-2 whitespace-nowrap">
                         <ScanLine className="mr-2 h-4 w-4" />
-                        {isLoading ? 'Processing Signal...' : 'Capture Research Node'}
+                        {isLoading ? 'Uploading Signal...' : 'Scan & Submit Entry'}
                     </Button>
 
-                    <div className="mt-1 text-center">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest animate-pulse flex items-center justify-center gap-2">
+                    <div className="mt-2 text-center">
+                        <p className="text-[12px] font-bold text-muted-foreground uppercase tracking-widest animate-pulse flex items-center justify-center gap-2">
                            <Database className="w-3 h-3" /> Secure Data Encryption Active
                         </p>
                     </div>
