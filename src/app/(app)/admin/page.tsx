@@ -2,7 +2,6 @@
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -12,8 +11,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { clients, users } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/hooks/use-auth';
-import { ShieldAlert, BarChart, Users, Globe2, Target } from 'lucide-react';
+import { ShieldAlert, Users, Globe2, Target, TrendingUp, Radar, Activity, Zap } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
 
 export default function AdminPage() {
     const { user } = useAuth();
@@ -29,64 +29,156 @@ export default function AdminPage() {
     }
 
   const competitors = [
-    { name: 'Spoon Guru', focus: 'Retailer Dietary Compliance', threat: 'High', region: 'Europe/US' },
-    { name: 'Label Insight', focus: 'CPG Product Transparency', threat: 'Moderate', region: 'Global' },
-    { name: 'Passio.ai', focus: 'Mobile AI SDKs', threat: 'Medium', region: 'US' },
-    { name: 'Pinto (SPINS)', focus: 'Grocery Structured Data', threat: 'Moderate', region: 'US' },
+    { name: 'Spoon Guru', focus: 'Retailer Dietary Compliance', threat: 'High', region: 'Europe/US', moat: 'Static Database' },
+    { name: 'Label Insight', focus: 'CPG Product Transparency', threat: 'Moderate', region: 'Global', moat: 'OCR Scanning' },
+    { name: 'Passio.ai', focus: 'Mobile AI SDKs', threat: 'Medium', region: 'US', moat: 'On-Device CV' },
+    { name: 'Pinto (SPINS)', focus: 'Grocery Structured Data', threat: 'Moderate', region: 'US', moat: 'Retail Partnerships' },
   ];
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold font-headline">Enterprise Management</h1>
-        <p className="text-muted-foreground">
-          System oversight and market intelligence for Eve Count Singapore.
-        </p>
+      <div className="flex justify-between items-end">
+        <div>
+            <div className="flex items-center gap-2 mb-2">
+                <Radar className="w-4 h-4 text-primary animate-pulse" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Strategic Reconnaissance Active</span>
+            </div>
+            <h1 className="text-4xl font-bold font-headline">Intelligence Command</h1>
+            <p className="text-muted-foreground mt-1">
+                Overseeing the competitive landscape and client data uplinks for Eve Count Singapore.
+            </p>
+        </div>
+        <div className="flex flex-col items-end">
+            <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest">Global Data Share</span>
+            <span className="text-2xl font-mono font-bold text-primary">12.4% <TrendingUp className="inline w-4 h-4 ml-1" /></span>
+        </div>
       </div>
 
-      <Tabs defaultValue="clients">
-        <TabsList className="grid w-full grid-cols-2 max-w-[400px]">
-          <TabsTrigger value="clients">
-            <Users className="w-4 h-4 mr-2" />
-            Clients
+      <div className="grid gap-4 md:grid-cols-3">
+          <Card className="bg-primary/5 border-primary/20">
+              <CardHeader className="p-4">
+                  <CardTitle className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+                    <Activity className="w-3 h-3" /> System Throughput
+                  </Avatar>
+                  <div className="text-2xl font-mono font-bold mt-2">14.2k <span className="text-xs text-muted-foreground">nodes/min</span></div>
+              </CardHeader>
+          </Card>
+          <Card>
+              <CardHeader className="p-4">
+                  <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Active Uplinks</CardTitle>
+                  <div className="text-2xl font-mono font-bold mt-2">42 <span className="text-xs text-muted-foreground">active nodes</span></div>
+              </CardHeader>
+          </Card>
+          <Card>
+              <CardHeader className="p-4">
+                  <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Intel Saturation</Avatar>
+                  <div className="text-2xl font-mono font-bold mt-2">99.8% <span className="text-xs text-muted-foreground">verified</span></div>
+              </CardHeader>
+          </Card>
+      </div>
+
+      <Tabs defaultValue="intelligence" className="w-full">
+        <TabsList className="bg-muted/50 p-1">
+          <TabsTrigger value="intelligence" className="gap-2">
+            <Target className="w-4 h-4" />
+            Strategic Intel
           </TabsTrigger>
-          <TabsTrigger value="intelligence">
-            <Target className="w-4 h-4 mr-2" />
-            Market Intelligence
+          <TabsTrigger value="clients" className="gap-2">
+            <Users className="w-4 h-4" />
+            Client Pipeline
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="intelligence" className="mt-6 space-y-6">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2 font-headline">
+                        <Globe2 className="w-5 h-5 text-primary" />
+                        Competitive Landscape
+                    </CardTitle>
+                    <CardDescription>Visualizing global movers in the nutritional data-labeling and CPG intelligence space.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Table>
+                        <TableHeader>
+                            <TableRow className="bg-muted/30">
+                                <TableHead className="uppercase text-[10px] font-bold">Competitor</TableHead>
+                                <TableHead className="uppercase text-[10px] font-bold">Primary Focus</TableHead>
+                                <TableHead className="uppercase text-[10px] font-bold">Legacy Moat</TableHead>
+                                <TableHead className="uppercase text-[10px] font-bold">Region</TableHead>
+                                <TableHead className="text-right uppercase text-[10px] font-bold">Threat Level</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {competitors.map((comp) => (
+                                <TableRow key={comp.name} className="group cursor-default hover:bg-muted/20">
+                                    <TableCell className="font-bold font-headline">{comp.name}</TableCell>
+                                    <TableCell className="text-sm">{comp.focus}</TableCell>
+                                    <TableCell className="text-xs font-mono text-muted-foreground">{comp.moat}</TableCell>
+                                    <TableCell className="text-sm">{comp.region}</TableCell>
+                                    <TableCell className="text-right">
+                                        <Badge variant={comp.threat === 'High' ? 'destructive' : 'outline'} className="uppercase text-[9px] tracking-tighter">
+                                            {comp.threat} Priority
+                                        </Badge>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
+
+            <div className="grid gap-6 md:grid-cols-2">
+                <Card className="bg-sidebar border-sidebar-border overflow-hidden">
+                    <CardHeader>
+                        <CardTitle className="text-sidebar-foreground font-headline text-lg">TopDown Strategic Moat</CardTitle>
+                        <CardDescription className="text-sidebar-foreground/60">Why our data ingestion outperforms static competitors.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                            <MoatPoint icon={Zap} title="Real-Time Intent" description="Static databases miss active consumer dietary shifts. We capture visual intent at point-of-consumption." />
+                            <MoatPoint icon={Target} title="Synthetic Refinement" description="Our AI generates 'Future Variants' for CPG R&D, shortening the prototyping cycle by 40%." />
+                            <MoatPoint icon={ShieldAlert} title="Sovereign Data" description="Compliance with Singaporean rigor provides an ethical moat for high-stakes healthcare clients." />
+                        </div>
+                    </CardContent>
+                </Card>
+                <Card className="border-dashed flex flex-col items-center justify-center p-8 text-center bg-muted/20">
+                    <Globe2 className="w-12 h-12 text-muted-foreground mb-4 opacity-20" />
+                    <h4 className="font-bold text-muted-foreground uppercase tracking-widest text-xs">Awaiting Regional Update</h4>
+                    <p className="text-xs text-muted-foreground italic mt-2">EU/US Market Telemetry expected in T-minus 14h.</p>
+                </Card>
+            </div>
+        </TabsContent>
 
         <TabsContent value="clients" className="mt-6">
             <Card>
                 <CardHeader>
-                    <CardTitle>Client Pipeline</CardTitle>
-                    <CardDescription>Review client profiles and their active data usage.</CardDescription>
+                    <CardTitle className="font-headline">Active Deployment Pipeline</CardTitle>
+                    <CardDescription>Managing the data flow and plan compliance for all enterprise clients.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Table>
                     <TableHeader>
-                        <TableRow>
-                        <TableHead>Company</TableHead>
-                        <TableHead>Admin User</TableHead>
-                        <TableHead>Plan</TableHead>
-                        <TableHead className="text-right">Image Usage</TableHead>
-                        <TableHead className="text-right">Post Usage</TableHead>
-                        <TableHead className="text-right">Description Usage</TableHead>
+                        <TableRow className="bg-muted/30">
+                            <TableHead className="uppercase text-[10px] font-bold">Deployment Target</TableHead>
+                            <TableHead className="uppercase text-[10px] font-bold">Admin Lead</TableHead>
+                            <TableHead className="uppercase text-[10px] font-bold">Service Tier</TableHead>
+                            <TableHead className="text-right uppercase text-[10px] font-bold">Node Capture</TableHead>
+                            <TableHead className="text-right uppercase text-[10px] font-bold">Labeling Saturation</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
                         {clients.map((client) => {
                             const clientAdmin = users.find(u => u.id === client.adminUserId);
                             return (
-                                <TableRow key={client.id}>
-                                    <TableCell className="font-medium">{client.companyName}</TableCell>
-                                    <TableCell>{clientAdmin ? clientAdmin.name : 'N/A'}</TableCell>
+                                <TableRow key={client.id} className="hover:bg-muted/20">
+                                    <TableCell className="font-bold font-headline text-primary">{client.companyName}</TableCell>
+                                    <TableCell className="text-sm">{clientAdmin ? clientAdmin.name : 'Unassigned'}</TableCell>
                                     <TableCell>
-                                        <Badge variant="outline" className="capitalize">{client.plan}</Badge>
+                                        <Badge variant="outline" className="capitalize text-[10px]">{client.plan}</Badge>
                                     </TableCell>
-                                    <TableCell className="text-right">{client.usage.images}</TableCell>
-                                    <TableCell className="text-right">{client.usage.posts}</TableCell>
-                                    <TableCell className="text-right">{client.usage.descriptions}</TableCell>
+                                    <TableCell className="text-right font-mono font-bold">{client.usage.images.toLocaleString()}</TableCell>
+                                    <TableCell className="text-right font-mono text-muted-foreground">{client.usage.descriptions.toLocaleString()}</TableCell>
                                 </TableRow>
                             )
                         })}
@@ -95,69 +187,21 @@ export default function AdminPage() {
                 </CardContent>
             </Card>
         </TabsContent>
-
-        <TabsContent value="intelligence" className="mt-6">
-            <div className="grid gap-6">
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                            <Globe2 className="w-5 h-5 text-primary" />
-                            Competitive Landscape
-                        </CardTitle>
-                        <CardDescription>Key players in the nutritional data-labeling and CPG intelligence space.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Competitor</TableHead>
-                                    <TableHead>Primary Focus</TableHead>
-                                    <TableHead>Region</TableHead>
-                                    <TableHead className="text-right">Threat Level</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {competitors.map((comp) => (
-                                    <TableRow key={comp.name}>
-                                        <TableCell className="font-bold">{comp.name}</TableCell>
-                                        <TableCell>{comp.focus}</TableCell>
-                                        <TableCell>{comp.region}</TableCell>
-                                        <TableCell className="text-right">
-                                            <Badge variant={comp.threat === 'High' ? 'destructive' : 'secondary'}>
-                                                {comp.threat}
-                                            </Badge>
-                                        </TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </CardContent>
-                </Card>
-
-                <Card className="bg-primary/5 border-primary/20">
-                    <CardHeader>
-                        <CardTitle className="text-primary font-headline">Eve Count Strategic Advantage</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="grid gap-4 md:grid-cols-3">
-                            <div className="p-4 rounded-lg bg-background border">
-                                <h4 className="font-bold text-sm mb-1 uppercase tracking-tighter">Real-Time Intent</h4>
-                                <p className="text-xs text-muted-foreground">Unlike Label Insight's static DB, we capture active consumer dietary shifts via scans.</p>
-                            </div>
-                            <div className="p-4 rounded-lg bg-background border">
-                                <h4 className="font-bold text-sm mb-1 uppercase tracking-tighter">Synthetic Correction</h4>
-                                <p className="text-xs text-muted-foreground">Our AI doesn't just label; it modifies plates to generate "Corrected Future Variants" for R&D.</p>
-                            </div>
-                            <div className="p-4 rounded-lg bg-background border">
-                                <h4 className="font-bold text-sm mb-1 uppercase tracking-tighter">Singapore Rigor</h4>
-                                <p className="text-xs text-muted-foreground">Compliance with Singaporean data ethical standards provides a unique moat in high-trust markets.</p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-            </div>
-        </TabsContent>
       </Tabs>
     </div>
   );
+}
+
+function MoatPoint({ icon: Icon, title, description }: { icon: any; title: string; description: string }) {
+    return (
+        <div className="flex gap-4 items-start p-3 rounded-lg bg-sidebar-accent/50 border border-sidebar-border">
+            <div className="w-8 h-8 rounded bg-primary/20 flex items-center justify-center shrink-0">
+                <Icon className="w-4 h-4 text-primary" />
+            </div>
+            <div>
+                <h5 className="text-[11px] font-bold uppercase tracking-widest text-sidebar-foreground">{title}</h5>
+                <p className="text-[11px] text-sidebar-foreground/70 leading-relaxed mt-0.5">{description}</p>
+            </div>
+        </div>
+    )
 }

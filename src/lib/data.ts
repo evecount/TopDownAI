@@ -10,53 +10,53 @@ export const clients: Client[] = [
   { 
     id: 'client-1', 
     orgId: 'org-bakery', 
-    companyName: 'The Artisan Bakery', 
+    companyName: 'Artisan Bakery Group (SG)', 
     adminUserId: 'user-2', 
     plan: 'premium', 
-    usage: { images: 42, posts: 5, descriptions: 112 } 
+    usage: { images: 1242, posts: 45, descriptions: 890 } 
   },
   { 
     id: 'client-2', 
     orgId: 'org-cafe', 
-    companyName: 'Morning Brew Cafe', 
+    companyName: 'Morning Brew Global', 
     adminUserId: 'user-placeholder', 
     plan: 'basic', 
-    usage: { images: 12, posts: 2, descriptions: 34 } 
+    usage: { images: 412, posts: 12, descriptions: 134 } 
   },
   { 
     id: 'client-3', 
     orgId: 'org-bistro', 
-    companyName: 'Evening Eats Bistro', 
+    companyName: 'Bistro Sentiment Labs', 
     adminUserId: 'user-placeholder', 
     plan: 'enterprise', 
-    usage: { images: 256, posts: 34, descriptions: 540 } 
+    usage: { images: 12560, posts: 340, descriptions: 5400 } 
   },
 ];
 
 export const projects: Project[] = [
-  { id: 'proj-1', name: 'Summer Menu Launch', status: 'active', imageId: 'project-1', orgId: 'org-bakery' },
-  { id: 'proj-2', name: 'Brunch Specials', status: 'active', imageId: 'project-2', orgId: 'org-bakery' },
-  { id: 'proj-3', name: 'Holiday Campaign', status: 'archived', imageId: 'project-3', orgId: 'org-bakery' },
+  { id: 'proj-1', name: 'Dataset Vertical: Baked Goods (Keto)', status: 'active', imageId: 'project-1', orgId: 'org-bakery' },
+  { id: 'proj-2', name: 'Consumption Stream: Brunch Intent', status: 'active', imageId: 'project-2', orgId: 'org-bakery' },
+  { id: 'proj-3', name: 'Legacy Archive: Q4 Sentiment Study', status: 'archived', imageId: 'project-3', orgId: 'org-bakery' },
 ];
 
 export const assets: Asset[] = [
-  { id: 'asset-1', projectId: 'proj-1', type: 'image', name: 'Grilled Peach Salad', content: '', imageId: 'asset-image-1', createdAt: '2023-06-15' },
-  { id: 'asset-2', projectId: 'proj-1', type: 'blog', name: 'Top 5 Summer Dishes', content: 'Our new summer menu is here! Featuring light, refreshing dishes perfect for warm weather. We are excited to introduce our grilled peach salad...', createdAt: '2023-06-16' },
-  { id: 'asset-3', projectId: 'proj-1', type: 'menu_description', name: 'Peach Salad Description', content: 'A vibrant mix of grilled peaches, arugula, goat cheese, and a balsamic glaze.', createdAt: '2023-06-14' },
-  { id: 'asset-4', projectId: 'proj-2', type: 'image', name: 'Avocado Toast', content: '', imageId: 'asset-image-2', createdAt: '2023-05-20' },
-  { id: 'asset-5', projectId: 'proj-2', type: 'menu_description', name: 'Avocado Toast Description', content: 'Creamy avocado on toasted sourdough, topped with chili flakes and a squeeze of lime.', createdAt: '2023-05-19' },
-  { id: 'asset-6', projectId: 'proj-3', type: 'image', name: 'Gingerbread Cookies', content: '', imageId: 'asset-image-3', createdAt: '2022-12-01' },
+  { id: 'node-1', projectId: 'proj-1', type: 'image', name: 'Visual Node: Keto Sourdough', content: '', imageId: 'asset-image-1', createdAt: '2023-06-15' },
+  { id: 'node-2', projectId: 'proj-1', type: 'blog', name: 'Synthetic Label: Grain-Free Compliance', content: 'Proprietary analysis indicates 99.2% visual alignment with Keto-compliant grain structures. Training weight adjustment recommended for Q3...', createdAt: '2023-06-16' },
+  { id: 'node-3', projectId: 'proj-1', type: 'menu_description', name: 'Audit Trail: Ingredient Vector', content: 'A vibrant mix of grilled peaches, arugula, goat cheese, and a balsamic glaze.', createdAt: '2023-06-14' },
+  { id: 'node-4', projectId: 'proj-2', type: 'image', name: 'Visual Node: Avocado Substitute Analysis', content: '', imageId: 'asset-image-2', createdAt: '2023-05-20' },
+  { id: 'node-5', projectId: 'proj-2', type: 'menu_description', name: 'Signal: Plant-Based Intent', content: 'Creamy avocado on toasted sourdough, topped with chili flakes and a squeeze of lime.', createdAt: '2023-05-19' },
+  { id: 'node-6', projectId: 'proj-3', type: 'image', name: 'Archive Node: Festive Sentiment Capture', content: '', imageId: 'asset-image-3', createdAt: '2022-12-01' },
 ];
 
 export const messages: Message[] = [
-    { id: 'msg-1', senderId: 'user-2', receiverId: 'user-1', content: 'Hi Eve, I have a question about the copy engine.', timestamp: '2023-07-20T10:00:00Z', read: true },
-    { id: 'msg-2', senderId: 'user-1', receiverId: 'user-2', content: 'Of course, John. How can I help?', timestamp: '2023-07-20T10:01:00Z', read: true },
-    { id: 'msg-3', senderId: 'user-2', receiverId: 'user-1', content: 'The generated blog post is great, but can I request a different tone?', timestamp: '2023-07-20T10:02:00Z', read: true },
-    { id: 'msg-4', senderId: 'user-1', receiverId: 'user-2', content: 'Absolutely. You can add tone instructions to the prompt. For example, try "Write a blog post about summer salads with a playful and casual tone."', timestamp: '2023-07-20T10:03:00Z', read: false },
+    { id: 'msg-1', senderId: 'user-2', receiverId: 'user-1', content: 'Eve, can we increase the scanning threshold for the Keto vertical?', timestamp: '2023-07-20T10:00:00Z', read: true },
+    { id: 'msg-2', senderId: 'user-1', receiverId: 'user-2', content: 'Adjustment initiated. We are now capturing higher fidelity grain-structure vectors.', timestamp: '2023-07-20T10:01:00Z', read: true },
+    { id: 'msg-3', senderId: 'user-2', receiverId: 'user-1', content: 'Great. This will significantly reduce our R&D cycle for the new product line.', timestamp: '2023-07-20T10:02:00Z', read: true },
+    { id: 'msg-4', senderId: 'user-1', receiverId: 'user-2', content: 'Understood. Initial report generation is at 74% completion.', timestamp: '2023-07-20T10:03:00Z', read: false },
 ];
 
 export const conversations: Conversation[] = [
-    { id: 'convo-1', participantId: 'user-2', lastMessageTimestamp: '2023-07-20T10:03:00Z', lastMessageContent: 'Absolutely. You can add tone instructions...', unreadCount: 1 },
+    { id: 'convo-1', participantId: 'user-2', lastMessageTimestamp: '2023-07-20T10:03:00Z', lastMessageContent: 'Initial report generation is at 74%...', unreadCount: 1 },
     { id: 'convo-2', participantId: 'user-3', lastMessageTimestamp: '2023-07-19T15:30:00Z', lastMessageContent: 'Team sync tomorrow at 10 AM.', unreadCount: 0 },
 ]
 
