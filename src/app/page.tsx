@@ -59,8 +59,8 @@ export default function Home() {
           </Link>
           <div className="flex items-center gap-6">
              <nav className="hidden md:flex items-center gap-8 text-base font-bold text-foreground/80">
-                <Link href="#" className="hover:text-primary transition-colors">Data Engine</Link>
-                <Link href="/contact" className="hover:text-primary transition-colors">Services</Link>
+                <Link href="/services" className="hover:text-primary transition-colors">Data Engine</Link>
+                <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
                 <Link href="/dashboard" className="hover:text-primary transition-colors">Client Portal</Link>
             </nav>
             <Button size="lg" className="font-bold px-8 h-12 text-base shadow-lg shadow-primary/20" asChild>
@@ -220,7 +220,7 @@ export default function Home() {
             </div>
         </section>
 
-        {/* B2B FOCUS CATEGORIES */}
+        {/* B2B FOCUS CATEGORIES Teaser */}
         <section className="w-full py-24 md:py-32 bg-muted/30">
             <div className="container px-4 md:px-6 mx-auto">
                 <div className="text-center mb-20">
@@ -241,6 +241,11 @@ export default function Home() {
                             </p>
                         </div>
                     ))}
+                </div>
+                <div className="mt-16 text-center">
+                    <Button size="lg" variant="outline" className="h-14 px-10 text-xl font-bold border-2" asChild>
+                        <Link href="/services">Explore Strategic Packages</Link>
+                    </Button>
                 </div>
             </div>
         </section>
@@ -340,17 +345,17 @@ export default function Home() {
             <div className="space-y-8 text-left">
               <h4 className="font-headline font-bold text-2xl text-primary">Data Engine</h4>
               <ul className="space-y-5 text-lg text-muted-foreground font-medium">
-                <li><Link href="#" className="hover:text-primary transition-colors">Labelled Datasets</Link></li>
-                <li><Link href="/contact" className="hover:text-primary transition-colors">Support Services</Link></li>
-                <li><Link href="#" className="hover:text-primary transition-colors">Synthetic Models</Link></li>
+                <li><Link href="/services#datasets" className="hover:text-primary transition-colors">Labelled Datasets</Link></li>
+                <li><Link href="/services#support" className="hover:text-primary transition-colors">Support Services</Link></li>
+                <li><Link href="/services#models" className="hover:text-primary transition-colors">Synthetic Models</Link></li>
               </ul>
             </div>
             <div className="space-y-8 text-left">
               <h4 className="font-headline font-bold text-2xl text-primary">B2B Solutions</h4>
               <ul className="space-y-5 text-lg text-muted-foreground font-medium">
-                <li><Link href="#" className="hover:text-primary transition-colors">Health-Tech Integration</Link></li>
-                <li><Link href="#" className="hover:text-primary transition-colors">CPG Intelligence</Link></li>
-                <li><Link href="#" className="hover:text-primary transition-colors">Clinical Research</Link></li>
+                <li><Link href="/services" className="hover:text-primary transition-colors">Health-Tech Integration</Link></li>
+                <li><Link href="/services" className="hover:text-primary transition-colors">CPG Intelligence</Link></li>
+                <li><Link href="/services" className="hover:text-primary transition-colors">Clinical Research</Link></li>
               </ul>
             </div>
             <div className="space-y-8 text-left">
