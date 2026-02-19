@@ -168,10 +168,10 @@ export default function VisualStudioPage() {
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-8 bg-sidebar-accent rounded-b-2xl z-20"></div>
                 
                 {/* Mock App UI */}
-                <div className="flex-1 bg-background p-6 flex flex-col gap-6 pt-16 text-foreground overflow-y-auto">
-                    <div className="flex justify-between items-center mb-2">
+                <div className="flex-1 bg-background p-6 flex flex-col gap-5 pt-16 text-foreground overflow-y-auto">
+                    <div className="flex justify-between items-center mb-1">
                         <div className="space-y-1 text-left">
-                            <p className="text-xs uppercase font-bold text-muted-foreground tracking-widest">Client Campaign</p>
+                            <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Client Campaign</p>
                             <h3 className="font-headline font-bold text-base leading-tight">Artisan Bakery<br/>Data Uplink</h3>
                         </div>
                         <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
@@ -194,33 +194,33 @@ export default function VisualStudioPage() {
                         {hasCameraPermission === true && !isLoading && !resultRecipe && !funnyError && <div className="absolute inset-0 scanner-animation"></div>}
                         
                         {/* Technical Overlay */}
-                        <div className="absolute bottom-4 left-4 px-3 py-1 bg-black/70 text-xs text-primary font-mono rounded backdrop-blur-md z-10 font-bold uppercase tracking-widest border border-primary/20">
+                        <div className="absolute bottom-4 left-4 px-3 py-1 bg-black/70 text-[10px] text-primary font-mono rounded backdrop-blur-md z-10 font-bold uppercase tracking-widest border border-primary/20">
                             SIGNAL_ID: {signalId || 'SYNCING...'}
                         </div>
                     </div>
 
                     {/* Diet Selection UI within Mockup */}
-                    <div className="space-y-4">
-                        <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground text-left flex items-center gap-2">
+                    <div className="space-y-3">
+                        <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground text-left flex items-center gap-2">
                            <Terminal className="w-3 h-3" /> Research Parameters
                         </h4>
-                        <div className="grid gap-3">
+                        <div className="grid gap-2">
                             {dietaryOptions.map(diet => (
-                                <div key={diet.id} className="flex items-center space-x-3 bg-muted/30 p-3 rounded-xl border-2 border-dashed hover:border-primary transition-all cursor-pointer group">
+                                <div key={diet.id} className="flex items-center space-x-3 bg-muted/30 p-2.5 rounded-xl border-2 border-dashed hover:border-primary transition-all cursor-pointer group">
                                     <Checkbox id={diet.id} onCheckedChange={() => handleDietChange(diet.id)} className="h-4 w-4 rounded-full border-primary" />
-                                    <Label htmlFor={diet.id} className="text-[14px] cursor-pointer font-bold uppercase tracking-tight group-hover:text-primary transition-colors">{diet.label}</Label>
+                                    <Label htmlFor={diet.id} className="text-[13px] cursor-pointer font-bold uppercase tracking-tight group-hover:text-primary transition-colors">{diet.label}</Label>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-14 rounded-2xl shadow-2xl shadow-primary/30 text-base font-bold uppercase tracking-[0.2em]">
-                        <ScanLine className="mr-3 h-5 w-5" />
+                    <Button onClick={handleCaptureAndGenerate} disabled={hasCameraPermission !== true || isLoading || selectedDiets.length === 0} className="w-full h-12 rounded-2xl shadow-2xl shadow-primary/30 text-xs font-bold uppercase tracking-widest">
+                        <ScanLine className="mr-2 h-4 w-4" />
                         {isLoading ? 'Processing Signal...' : 'Capture Research Node'}
                     </Button>
 
-                    <div className="mt-2 text-center">
-                        <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest animate-pulse flex items-center justify-center gap-2">
+                    <div className="mt-1 text-center">
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest animate-pulse flex items-center justify-center gap-2">
                            <Database className="w-3 h-3" /> Secure Data Encryption Active
                         </p>
                     </div>
