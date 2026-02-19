@@ -2,10 +2,10 @@
 import type { User, Client, Project, Asset, Message, Conversation } from './types';
 
 export const users: User[] = [
-  { id: 'user-1', name: 'Eve', email: 'eve@topdown.ai', avatarId: 'user-1', role: 'admin', orgId: 'org-admin' },
+  { id: 'user-1', name: 'Eve', email: 'eve@topdownfood.com', avatarId: 'user-1', role: 'admin', orgId: 'org-admin' },
   { id: 'user-2', name: 'John Dough', email: 'john@thebakery.com', avatarId: 'user-2', role: 'client', orgId: 'org-bakery' },
-  { id: 'user-3', name: 'Alice', email: 'alice@topdown.ai', avatarId: 'user-3', role: 'admin', orgId: 'org-admin' },
-  { id: 'user-4', name: 'Foodie the AI Analyst', email: 'foodie@topdown.ai', avatarId: 'user-4', role: 'admin', orgId: 'org-admin' },
+  { id: 'user-3', name: 'Alice', email: 'alice@topdownfood.com', avatarId: 'user-3', role: 'admin', orgId: 'org-admin' },
+  { id: 'user-4', name: 'Foodie the AI Analyst', email: 'foodie@topdownfood.com', avatarId: 'user-4', role: 'admin', orgId: 'org-admin' },
 ];
 
 export const clients: Client[] = [
@@ -23,7 +23,7 @@ export const clients: Client[] = [
     companyName: 'Morning Brew Global', 
     adminUserId: 'user-placeholder', 
     plan: 'basic', 
-    usage: { images: 412, posts: 12, descriptions: 134 } 
+    usage: { images: 412,巡 posts: 12, descriptions: 134 } 
   },
   { 
     id: 'client-3', 

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -138,7 +139,7 @@ export default function ContactPage() {
             </Card>
 
             <div className="grid sm:grid-cols-2 gap-4">
-                <ContactInfoItem icon={Mail} label="Email Uplink" value="analysts@topdown.ai" />
+                <ContactInfoItem icon={Mail} label="Email Uplink" value="analysts@topdownfood.com" />
                 <ContactInfoItem icon={MapPin} label="HQ Location" value="Singapore Science Park II" />
             </div>
           </div>
