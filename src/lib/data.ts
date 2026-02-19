@@ -1,4 +1,3 @@
-
 import type { User, Client, Project, Asset, Message, Conversation } from './types';
 
 export const users: User[] = [
@@ -23,7 +22,7 @@ export const clients: Client[] = [
     companyName: 'Morning Brew Global', 
     adminUserId: 'user-placeholder', 
     plan: 'basic', 
-    usage: { images: 412,巡 posts: 12, descriptions: 134 } 
+    usage: { images: 412, posts: 12, descriptions: 134 } 
   },
   { 
     id: 'client-3', 
