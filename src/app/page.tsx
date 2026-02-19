@@ -278,16 +278,15 @@ export default function Home() {
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent flex flex-col justify-end p-8">
                                     <div className="space-y-4 text-left">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
-                                            <span className="text-primary text-sm font-bold uppercase tracking-[0.2em]">{item.label}</span>
+                                            <span className="text-white text-sm font-bold uppercase tracking-[0.2em]">{item.label}</span>
                                         </div>
                                         <div className="grid grid-cols-2 gap-4 pt-6 border-t border-white/20">
                                             <div>
-                                                <p className="text-xs text-white/60 uppercase font-bold tracking-widest">Format</p>
+                                                <p className="text-xs text-white uppercase font-bold tracking-widest">Format</p>
                                                 <p className="text-xs text-white font-mono font-bold">image/heic</p>
                                             </div>
                                             <div>
-                                                <p className="text-xs text-white/60 uppercase font-bold tracking-widest">Confidence</p>
+                                                <p className="text-xs text-white uppercase font-bold tracking-widest">Confidence</p>
                                                 <p className="text-xs text-white font-mono font-bold">99.84%</p>
                                             </div>
                                         </div>
