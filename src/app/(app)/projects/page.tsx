@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -96,7 +95,7 @@ export default function ProjectsPage() {
                     
                     {/* HUD OVERLAY */}
                     <div className="absolute top-3 left-3 flex gap-2">
-                         <Badge variant="outline" className="bg-black/40 backdrop-blur-md text-primary border-primary/30 text-[10px] uppercase font-mono">
+                         <Badge variant="outline" className="bg-black/40 backdrop-blur-md text-primary border-primary/30 text-xs uppercase font-mono">
                             ID: {project.id.toUpperCase()}
                         </Badge>
                     </div>
@@ -104,7 +103,7 @@ export default function ProjectsPage() {
                     <div className="absolute bottom-3 left-3 right-3 flex justify-between items-end">
                         <div className="flex items-center gap-2">
                              <div className={cn("w-2 h-2 rounded-full", project.status === 'active' ? "bg-green-500 animate-pulse" : "bg-muted-foreground")} />
-                             <span className="text-[10px] text-white font-bold uppercase tracking-widest">{project.status} UPLINK</span>
+                             <span className="text-xs text-white font-bold uppercase tracking-widest">{project.status} UPLINK</span>
                         </div>
                         <div className="flex gap-1">
                             <Microscope className="w-3 h-3 text-white/60" />
@@ -125,7 +124,7 @@ export default function ProjectsPage() {
                 
                 <CardContent className="space-y-4">
                     <div className="space-y-1.5">
-                        <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider">
+                        <div className="flex justify-between text-xs font-bold uppercase tracking-wider">
                             <span>Saturation</span>
                             <span className="text-primary">{progressValue}%</span>
                         </div>
@@ -134,11 +133,11 @@ export default function ProjectsPage() {
                     
                     <div className="grid grid-cols-2 gap-4">
                         <div className="p-3 rounded-lg bg-muted/40 border">
-                            <p className="text-[9px] uppercase font-bold text-muted-foreground tracking-widest mb-1">Nodes</p>
+                            <p className="text-xs uppercase font-bold text-muted-foreground tracking-widest mb-1">Nodes</p>
                             <p className="text-lg font-bold font-mono">{projectAssets.length}</p>
                         </div>
                         <div className="p-3 rounded-lg bg-muted/40 border">
-                            <p className="text-[9px] uppercase font-bold text-muted-foreground tracking-widest mb-1">Confidence</p>
+                            <p className="text-xs uppercase font-bold text-muted-foreground tracking-widest mb-1">Confidence</p>
                             <p className="text-lg font-bold font-mono">{project.status === 'active' ? '98.4%' : '99.9%'}</p>
                         </div>
                     </div>

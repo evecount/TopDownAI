@@ -41,9 +41,9 @@ export default function AdminPage() {
                 <div className="w-full p-5 rounded-xl bg-primary/5 border border-primary/20 text-left space-y-3 shadow-inner">
                     <div className="flex items-center gap-2">
                         <Activity className="w-3 h-3 text-primary animate-pulse" />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Protocol for Elevation:</span>
+                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Protocol for Elevation:</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    <p className="text-xs text-muted-foreground leading-relaxed">
                         To access global competitive telemetry and client pipeline data, open your <span className="font-bold text-foreground">Profile Menu</span> (top-right avatar) and use the <span className="font-bold text-foreground">"Switch Role"</span> toggle to elevate to <span className="font-bold text-foreground italic">Admin</span> status.
                     </p>
                 </div>
@@ -70,7 +70,7 @@ export default function AdminPage() {
         <div>
             <div className="flex items-center gap-2 mb-2">
                 <Radar className="w-4 h-4 text-primary animate-pulse" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Strategic Reconnaissance Active</span>
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Strategic Reconnaissance Active</span>
             </div>
             <h1 className="text-4xl font-bold font-headline text-foreground">Intelligence Command</h1>
             <p className="text-muted-foreground mt-1">
@@ -78,7 +78,7 @@ export default function AdminPage() {
             </p>
         </div>
         <div className="flex flex-col items-end">
-            <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest">Global Data Share</span>
+            <span className="text-xs font-bold uppercase text-muted-foreground tracking-widest">Global Data Share</span>
             <span className="text-2xl font-mono font-bold text-primary">12.4% <TrendingUp className="inline w-4 h-4 ml-1" /></span>
         </div>
       </div>
@@ -131,11 +131,11 @@ export default function AdminPage() {
                     <Table>
                         <TableHeader>
                             <TableRow className="bg-muted/30">
-                                <TableHead className="uppercase text-[10px] font-bold">Competitor</TableHead>
-                                <TableHead className="uppercase text-[10px] font-bold">Primary Focus</TableHead>
-                                <TableHead className="uppercase text-[10px] font-bold">Legacy Moat</TableHead>
-                                <TableHead className="uppercase text-[10px] font-bold">Region</TableHead>
-                                <TableHead className="text-right uppercase text-[10px] font-bold">Threat Level</TableHead>
+                                <TableHead className="uppercase text-xs font-bold">Competitor</TableHead>
+                                <TableHead className="uppercase text-xs font-bold">Primary Focus</TableHead>
+                                <TableHead className="uppercase text-xs font-bold">Legacy Moat</TableHead>
+                                <TableHead className="uppercase text-xs font-bold">Region</TableHead>
+                                <TableHead className="text-right uppercase text-xs font-bold">Threat Level</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -146,7 +146,7 @@ export default function AdminPage() {
                                     <TableCell className="text-xs font-mono text-muted-foreground">{comp.moat}</TableCell>
                                     <TableCell className="text-sm">{comp.region}</TableCell>
                                     <TableCell className="text-right">
-                                        <Badge variant={comp.threat === 'High' ? 'destructive' : 'outline'} className="uppercase text-[9px] tracking-tighter">
+                                        <Badge variant={comp.threat === 'High' ? 'destructive' : 'outline'} className="uppercase text-xs tracking-tighter">
                                             {comp.threat} Priority
                                         </Badge>
                                     </TableCell>
@@ -189,11 +189,11 @@ export default function AdminPage() {
                     <Table>
                     <TableHeader>
                         <TableRow className="bg-muted/30">
-                            <TableHead className="uppercase text-[10px] font-bold">Deployment Target</TableHead>
-                            <TableHead className="uppercase text-[10px] font-bold">Admin Lead</TableHead>
-                            <TableHead className="uppercase text-[10px] font-bold">Service Tier</TableHead>
-                            <TableHead className="text-right uppercase text-[10px] font-bold">Node Capture</TableHead>
-                            <TableHead className="text-right uppercase text-[10px] font-bold">Labeling Saturation</TableHead>
+                            <TableHead className="uppercase text-xs font-bold">Deployment Target</TableHead>
+                            <TableHead className="uppercase text-xs font-bold">Admin Lead</TableHead>
+                            <TableHead className="uppercase text-xs font-bold">Service Tier</TableHead>
+                            <TableHead className="text-right uppercase text-xs font-bold">Node Capture</TableHead>
+                            <TableHead className="text-right uppercase text-xs font-bold">Labeling Saturation</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -204,7 +204,7 @@ export default function AdminPage() {
                                     <TableCell className="font-bold font-headline text-primary">{client.companyName}</TableCell>
                                     <TableCell className="text-sm">{clientAdmin ? clientAdmin.name : 'Unassigned'}</TableCell>
                                     <TableCell>
-                                        <Badge variant="outline" className="capitalize text-[10px]">{client.plan}</Badge>
+                                        <Badge variant="outline" className="capitalize text-xs">{client.plan}</Badge>
                                     </TableCell>
                                     <TableCell className="text-right font-mono font-bold">{client.usage.images.toLocaleString()}</TableCell>
                                     <TableCell className="text-right font-mono text-muted-foreground">{client.usage.descriptions.toLocaleString()}</TableCell>
@@ -228,8 +228,8 @@ function MoatPoint({ icon: Icon, title, description }: { icon: any; title: strin
                 <Icon className="w-4 h-4 text-primary" />
             </div>
             <div>
-                <h5 className="text-[11px] font-bold uppercase tracking-widest text-sidebar-foreground">{title}</h5>
-                <p className="text-[11px] text-sidebar-foreground/70 leading-relaxed mt-0.5">{description}</p>
+                <h5 className="text-xs font-bold uppercase tracking-widest text-sidebar-foreground">{title}</h5>
+                <p className="text-xs text-sidebar-foreground/70 leading-relaxed mt-0.5">{description}</p>
             </div>
         </div>
     )

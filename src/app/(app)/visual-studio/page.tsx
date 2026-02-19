@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Wand2, Image as ImageIcon, Share2, Save, Camera, ScanLine, RotateCcw, Trophy, Star, Zap, Terminal, FileJson, CheckCircle2 } from 'lucide-react';
+import { Wand2, Image as ImageIcon, Share2, Save, Camera, ScanLine, RotateCcw, Trophy, Star, Zap, Terminal, FileJson, CheckCircle2, Database } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -170,7 +170,7 @@ export default function VisualStudioPage() {
                 <div className="flex-1 bg-background p-6 flex flex-col gap-6 pt-16 text-foreground overflow-y-auto">
                     <div className="flex justify-between items-center mb-2">
                         <div className="space-y-1 text-left">
-                            <p className="text-[11px] uppercase font-bold text-muted-foreground tracking-widest">Client Campaign</p>
+                            <p className="text-xs uppercase font-bold text-muted-foreground tracking-widest">Client Campaign</p>
                             <h3 className="font-headline font-bold text-base leading-tight">Artisan Bakery<br/>Data Uplink</h3>
                         </div>
                         <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
@@ -186,21 +186,21 @@ export default function VisualStudioPage() {
                         {hasCameraPermission === false && (
                             <div className="text-center text-muted-foreground p-6">
                                 <Camera className="mx-auto h-12 w-12 opacity-30" />
-                                <p className="mt-4 text-[12px] font-bold uppercase tracking-widest">Uplink Offline</p>
-                                <p className="text-[12px] mt-1">Grant camera access to start data capture.</p>
+                                <p className="mt-4 text-xs font-bold uppercase tracking-widest">Uplink Offline</p>
+                                <p className="text-xs mt-1">Grant camera access to start data capture.</p>
                             </div>
                         )}
                         {hasCameraPermission === true && !isLoading && !resultRecipe && !funnyError && <div className="absolute inset-0 scanner-animation"></div>}
                         
                         {/* Technical Overlay */}
-                        <div className="absolute bottom-4 left-4 px-3 py-1 bg-black/70 text-[10px] text-primary font-mono rounded backdrop-blur-md z-10 font-bold uppercase tracking-widest border border-primary/20">
+                        <div className="absolute bottom-4 left-4 px-3 py-1 bg-black/70 text-xs text-primary font-mono rounded backdrop-blur-md z-10 font-bold uppercase tracking-widest border border-primary/20">
                             SIGNAL_ID: {signalId || 'SYNCING...'}
                         </div>
                     </div>
 
                     {/* Diet Selection UI within Mockup */}
                     <div className="space-y-4">
-                        <h4 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground text-left flex items-center gap-2">
+                        <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground text-left flex items-center gap-2">
                            <Terminal className="w-3 h-3" /> Research Parameters
                         </h4>
                         <div className="grid gap-3">
@@ -219,7 +219,7 @@ export default function VisualStudioPage() {
                     </Button>
 
                     <div className="mt-2 text-center">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest animate-pulse flex items-center justify-center gap-2">
+                        <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest animate-pulse flex items-center justify-center gap-2">
                            <Database className="w-3 h-3" /> Secure Data Encryption Active
                         </p>
                     </div>
@@ -262,7 +262,7 @@ export default function VisualStudioPage() {
                             <div className="space-y-4">
                                 <h4 className="font-bold text-sm uppercase tracking-widest text-muted-foreground flex justify-between items-center">
                                     <span className="flex items-center gap-2"><ImageIcon className="w-4 h-4" /> Synthetic R&D Prototype</span>
-                                    {resultImage && <span className="text-[10px] font-mono text-primary bg-primary/10 px-2 py-1 rounded">VERIFIED_NODE</span>}
+                                    {resultImage && <span className="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded">VERIFIED_NODE</span>}
                                 </h4>
                                 <div className="aspect-[16/10] w-full rounded-2xl bg-muted/20 flex items-center justify-center relative overflow-hidden border-4 border-dashed border-muted shadow-inner">
                                     {isLoading ? (
@@ -283,7 +283,7 @@ export default function VisualStudioPage() {
                                     <FileJson className="w-4 h-4" /> Structured Labeling Object
                                 </h4>
                                 <div className="h-96 w-full rounded-2xl bg-black p-6 overflow-y-auto border-4 border-black shadow-2xl relative group">
-                                    <div className="absolute top-4 right-4 text-[10px] font-mono text-green-500/50 uppercase tracking-widest font-bold">JSON_OUTPUT</div>
+                                    <div className="absolute top-4 right-4 text-xs font-mono text-green-500/50 uppercase tracking-widest font-bold">JSON_OUTPUT</div>
                                     {isLoading && !resultRecipe ? (
                                             <div className="space-y-6">
                                                 <Skeleton className="h-5 w-1/3 bg-muted/20" />
