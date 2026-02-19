@@ -18,7 +18,8 @@ import {
   Box,
   Sparkles,
   TrendingUp,
-  Shield
+  Shield,
+  Coins
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -54,13 +55,13 @@ export default function ServicesPage() {
             <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
             <span className="text-sm font-bold uppercase tracking-[0.4em] text-primary">Service Architecture V2.5</span>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold font-headline tracking-tight">Strategic Service Framework</h1>
+          <h1 className="text-5xl md:text-6xl font-bold font-headline tracking-tight text-foreground">Strategic Service Framework</h1>
           <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed font-medium">
             Tailored data engineering for the world's most ambitious CPG brands and SME innovators. Based in Singapore, delivering global market signals.
           </p>
         </section>
 
-        {/* THE RESULTANT PRODUCT SECTION - Now the Primary Feature */}
+        {/* THE RESULTANT PRODUCT SECTION */}
         <section className="relative overflow-hidden rounded-[2.5rem] bg-sidebar p-1 px-1">
           <div className="absolute top-0 right-0 p-12 opacity-5">
               <Shield className="w-64 h-64 text-primary" />
@@ -99,6 +100,21 @@ export default function ServicesPage() {
                 title="Market Telemetry"
                 desc="A live, structured signal feed identifying micro-trends (e.g., '12% rise in Keto-intent') before they hit retail."
               />
+            </div>
+            
+            {/* TONGUE-IN-CHEEK REMARK */}
+            <div className="pt-8 border-t border-sidebar-border">
+                <div className="flex items-start gap-4 p-6 rounded-2xl bg-primary/10 border border-primary/20 max-w-2xl">
+                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                        <Coins className="w-5 h-5 text-primary" />
+                    </div>
+                    <div className="text-left">
+                        <p className="text-sm font-bold uppercase tracking-widest text-primary mb-1">CFO-Approved Strategy</p>
+                        <p className="text-lg text-sidebar-foreground/80 leading-relaxed italic font-medium">
+                            Think of this as an upgrade for your marketing budget. Stop burning capital on ephemeral clicks and start investing in a visual intelligence asset that actually accumulates value over time. It's the only line item your board will actually thank you for.
+                        </p>
+                    </div>
+                </div>
             </div>
           </Card>
         </section>
