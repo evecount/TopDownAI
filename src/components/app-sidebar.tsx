@@ -13,26 +13,27 @@ import {
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
-  FolderKanban,
-  Camera,
+  Database,
+  ScanLine,
   MessageSquare,
   Shield,
   Settings,
   LifeBuoy,
+  Cpu,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 
 const menuItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/projects', label: 'My Recipes', icon: FolderKanban },
-  { href: '/visual-studio', label: 'AI Recipe Studio', icon: Camera },
-  { href: '/messages', label: 'Messages', icon: MessageSquare },
+  { href: '/dashboard', label: 'Enterprise Hub', icon: LayoutDashboard },
+  { href: '/projects', label: 'Dataset Library', icon: Database },
+  { href: '/visual-studio', label: 'Deployment Demo', icon: ScanLine },
+  { href: '/messages', label: 'Analyst Support', icon: MessageSquare },
 ];
 
 const adminMenuItems = [
-    { href: '/admin', label: 'Admin', icon: Shield },
+    { href: '/admin', label: 'System Admin', icon: Shield },
 ];
 
 export default function AppSidebar() {
@@ -49,9 +50,9 @@ export default function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2 p-2 flex-1">
             <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                <Camera className="w-5 h-5 text-primary-foreground" />
+                <Cpu className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-headline text-lg font-bold text-sidebar-foreground">TopDownAI</span>
+            {!isCollapsed && <span className="font-headline text-lg font-bold text-sidebar-foreground">TopDownAI</span>}
         </div>
         <SidebarCollapseButton />
       </SidebarHeader>
@@ -77,19 +78,19 @@ export default function AppSidebar() {
             <SidebarMenuItem>
                 <SidebarMenuButton tooltip="Support">
                     <LifeBuoy />
-                    <span>Support</span>
+                    <span>Technical Support</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton tooltip="Settings">
                     <Settings />
-                    <span>Settings</span>
+                    <span>API Settings</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
         {!isCollapsed && (
-          <div className="px-4 py-2 mt-2 text-[10px] text-muted-foreground/40 border-t border-sidebar-border text-center font-medium">
-            &copy; {new Date().getFullYear()} Eve Count Singapore
+          <div className="px-4 py-2 mt-2 text-[9px] text-muted-foreground/40 border-t border-sidebar-border text-center font-bold uppercase tracking-widest">
+            Eve Count Singapore
           </div>
         )}
       </SidebarFooter>
