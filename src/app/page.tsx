@@ -3,9 +3,11 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, ScanLine, Globe, Database, BarChart3, Cpu, Layers, Microscope, Factory, ShoppingBasket } from 'lucide-react';
+import { ArrowRight, ScanLine, Globe, Database, BarChart3, Cpu, Layers, Microscope, Factory, ShoppingBasket, Trophy, Star, Zap } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Card, CardContent } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
 
 export default function Home() {
   const [year, setYear] = useState<number>(2025);
@@ -67,17 +69,17 @@ export default function Home() {
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
-                <div className="space-y-4">
+                <div className="space-y-4 text-center lg:text-left">
                   <div className="inline-flex items-center rounded-full border border-primary/20 px-3 py-1 text-xs font-semibold bg-primary/5 text-primary mb-2">
                     An Eve Count Singapore Property
                   </div>
                   <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline">
                     Turnkey Nutritional Intelligence for B2B
                   </h1>
-                  <p className="max-w-[700px] text-muted-foreground md:text-xl">
-                    Our AI labeling pipeline transforms consumer food scans into high-fidelity, research-ready datasets. Power your CPG, health-tech, or clinical platform with TopDownAI.
+                  <p className="max-w-[700px] text-muted-foreground md:text-xl mx-auto lg:mx-0">
+                    Our AI labeling pipeline transforms consumer food scans into high-fidelity, research-ready datasets. Deploy gamified scanner apps to your customer base and collect proprietary dietary data at scale.
                   </p>
-                   <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                   <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                       <Button size="lg" asChild>
                         <Link href="/visual-studio">
                           Launch Deployment Demo
@@ -88,18 +90,59 @@ export default function Home() {
                       </Button>
                     </div>
                 </div>
+                 
+                 {/* MOBILE MOCKUP SECTION */}
                  <div className="flex justify-center">
-                    <div className="relative w-80 h-80 group">
-                        <Link href="/visual-studio">
-                            <div className="absolute inset-0 rounded-full border-4 border-dashed border-muted group-hover:border-primary transition-all duration-300 group-hover:scale-105 group-hover:rotate-6"></div>
-                            <div className="absolute inset-4 rounded-full bg-muted/50 flex items-center justify-center scanner-animation-container overflow-hidden">
-                                 <div className="absolute inset-0 scanner-animation"></div>
-                                 <div className="text-center text-primary z-10">
-                                    <ScanLine className="mx-auto h-24 w-24 opacity-80" />
-                                    <p className="mt-4 font-bold text-xl uppercase tracking-widest">Activate Scanner</p>
-                                 </div>
+                    <div className="relative w-[320px] h-[640px] bg-sidebar rounded-[3rem] border-8 border-sidebar-accent shadow-2xl overflow-hidden flex flex-col group">
+                        {/* Notch */}
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-sidebar-accent rounded-b-xl z-20"></div>
+                        
+                        {/* Mock App UI */}
+                        <div className="flex-1 bg-background p-6 flex flex-col gap-6 pt-10">
+                            <div className="flex justify-between items-center">
+                                <div className="space-y-1">
+                                    <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Client Campaign</p>
+                                    <h3 className="font-headline font-bold text-lg leading-tight">Artisan Bakery<br/>Summer Scan</h3>
+                                </div>
+                                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                                    <Trophy className="w-5 h-5 text-primary" />
+                                </div>
                             </div>
-                        </Link>
+
+                            <div className="space-y-2">
+                                <div className="flex justify-between text-xs font-bold">
+                                    <span className="flex items-center gap-1"><Star className="w-3 h-3 fill-primary text-primary" /> 450 Points</span>
+                                    <span className="text-muted-foreground">Goal: 500</span>
+                                </div>
+                                <Progress value={90} className="h-2" />
+                                <p className="text-[9px] text-muted-foreground italic text-center">Scan 1 more Keto dish for a free sourdough!</p>
+                            </div>
+
+                            <div className="flex-1 flex flex-col items-center justify-center relative">
+                                <Link href="/visual-studio" className="relative w-48 h-48 group/scanner">
+                                    <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/40 group-hover/scanner:border-primary transition-all duration-300 group-hover/scanner:scale-105 group-hover/scanner:rotate-6"></div>
+                                    <div className="absolute inset-3 rounded-full bg-muted/50 flex items-center justify-center scanner-animation-container overflow-hidden shadow-inner">
+                                         <div className="absolute inset-0 scanner-animation"></div>
+                                         <div className="text-center text-primary z-10">
+                                            <ScanLine className="mx-auto h-16 w-16 opacity-80" />
+                                            <p className="mt-2 font-bold text-[10px] uppercase tracking-widest">Tap to Scan</p>
+                                         </div>
+                                    </div>
+                                </Link>
+                                <div className="mt-4 flex flex-col items-center gap-1">
+                                    <Zap className="w-4 h-4 text-primary animate-pulse" />
+                                    <p className="text-[10px] font-bold text-muted-foreground uppercase">Real-Time Data Uplink</p>
+                                </div>
+                            </div>
+
+                            <div className="bg-muted/30 p-3 rounded-xl border border-dashed border-muted">
+                                <p className="text-[9px] font-bold uppercase mb-1">How it works</p>
+                                <p className="text-[9px] text-muted-foreground">Scan your top-down meal flatlays. Our AI identifies dietary markers. You earn rewards, we get the data.</p>
+                            </div>
+                        </div>
+
+                        {/* Home Indicator */}
+                        <div className="h-1 w-24 bg-muted mx-auto mb-2 rounded-full"></div>
                     </div>
                 </div>
             </div>
