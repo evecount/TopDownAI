@@ -1,9 +1,11 @@
+
 import type { User, Client, Project, Asset, Message, Conversation } from './types';
 
 export const users: User[] = [
   { id: 'user-1', name: 'Eve', email: 'eve@topdown.ai', avatarId: 'user-1', role: 'admin', orgId: 'org-admin' },
   { id: 'user-2', name: 'John Dough', email: 'john@thebakery.com', avatarId: 'user-2', role: 'client', orgId: 'org-bakery' },
   { id: 'user-3', name: 'Alice', email: 'alice@topdown.ai', avatarId: 'user-3', role: 'admin', orgId: 'org-admin' },
+  { id: 'user-4', name: 'Sentinel-1', email: 'sentinel@topdown.ai', avatarId: 'user-4', role: 'admin', orgId: 'org-admin' },
 ];
 
 export const clients: Client[] = [
@@ -53,12 +55,27 @@ export const messages: Message[] = [
     { id: 'msg-2', senderId: 'user-1', receiverId: 'user-2', content: 'Deployment to EU nodes is already in staging. We are seeing a 99.8% signal accuracy on the new synthetic weights. Your R&D team will have the full inference package by Monday.', timestamp: '2023-07-20T10:01:00Z', read: true },
     { id: 'msg-3', senderId: 'user-2', receiverId: 'user-1', content: 'Incredible. This puts us 6 months ahead of Spoon Guru. Let\'s discuss the white-label API for our partner agencies in the morning.', timestamp: '2023-07-20T10:02:00Z', read: true },
     { id: 'msg-4', senderId: 'user-1', receiverId: 'user-2', content: 'Provisioning the agency-tier keys now. The data value accumulation is already trending 15% above the pilot forecast.', timestamp: '2023-07-20T10:03:00Z', read: false },
+    
+    // Internal Admin-AI Conversations
+    { id: 'msg-5', senderId: 'user-4', receiverId: 'user-1', content: 'Anomalous consumption intent detected in North-East SG quadrant. 42% surge in Keto-compliance visual markers.', timestamp: '2023-07-21T08:00:00Z', read: true },
+    { id: 'msg-6', senderId: 'user-1', receiverId: 'user-4', content: 'Is this organic or a marketing signal artifact?', timestamp: '2023-07-21T08:05:00Z', read: true },
+    { id: 'msg-7', senderId: 'user-4', receiverId: 'user-1', content: 'Organic. 98.4% confidence. This is a pre-market move. I\'ve initiated the \'Alpha Capture\' protocol. Revenue projection for our agency partners: +$2.4M in Q3 data resale value.', timestamp: '2023-07-21T08:10:00Z', read: true },
+    { id: 'msg-8', senderId: 'user-1', receiverId: 'user-4', content: 'Lock it in. Prepare the white-label weights for the Morning Brew Global team.', timestamp: '2023-07-21T08:15:00Z', read: true },
+
+    // Alice-Eve Internal Strategy
+    { id: 'msg-9', senderId: 'user-3', receiverId: 'user-1', content: 'Eve, the Singapore Science Park II nodes just went dark. Temporary downlink failure or security breach?', timestamp: '2023-07-21T09:00:00Z', read: true },
+    { id: 'msg-10', senderId: 'user-1', receiverId: 'user-3', content: 'Routine encryption cycle. We\'re rotating the SOC2 compliant keys. Back online in T-minus 5 minutes.', timestamp: '2023-07-21T09:02:00Z', read: true },
 ];
 
 export const conversations: Conversation[] = [
-    { id: 'convo-1', participantId: 'user-2', lastMessageTimestamp: '2023-07-20T10:03:00Z', lastMessageContent: 'Provisioning agency-tier keys now...', unreadCount: 1 },
-    { id: 'convo-2', participantId: 'user-3', lastMessageTimestamp: '2023-07-19T15:30:00Z', lastMessageContent: 'EU Market Telemetry expected in T-minus 14h.', unreadCount: 0 },
-]
+    // For John Dough (Client)
+    { id: 'convo-1', participantId: 'user-1', lastMessageTimestamp: '2023-07-20T10:03:00Z', lastMessageContent: 'Provisioning agency-tier keys now...', unreadCount: 1 },
+    
+    // For Eve (Admin)
+    { id: 'convo-2', participantId: 'user-2', lastMessageTimestamp: '2023-07-20T10:03:00Z', lastMessageContent: 'Provisioning agency-tier keys now...', unreadCount: 0 },
+    { id: 'convo-3', participantId: 'user-4', lastMessageTimestamp: '2023-07-21T08:15:00Z', lastMessageContent: 'Prepare white-label weights...', unreadCount: 0 },
+    { id: 'convo-4', participantId: 'user-3', lastMessageTimestamp: '2023-07-21T09:02:00Z', lastMessageContent: 'Back online in T-minus 5 mins.', unreadCount: 0 },
+];
 
 export const getAssetImage = (asset: Asset) => {
     return assets.find(a => a.id === asset.id && a.type === 'image');

@@ -19,6 +19,12 @@
       "imageHint": "person portrait"
     },
     {
+      "id": "user-4",
+      "description": "AI Analyst avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1675271591211-126ad94e495d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyb2JvdCUyMGZhY2V8ZW58MHx8fHwxNzY3ODY5ODQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robot face"
+    },
+    {
       "id": "project-1",
       "description": "Project image for Summer Menu",
       "imageUrl": "https://images.unsplash.com/photo-1624286372434-2581e8f44334?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3VtbWVyJTIwZm9vZHxlbnwwfHx8fDE3Njc4Njk4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -57,7 +63,7 @@
     {
       "id": "visual-studio-output",
       "description": "Placeholder for AI Visual Studio output",
-      "imageUrl": "https://images.unsplash.com/photo-1683260644159-e8423e0fb44f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmb29kJTIwZmxhdGxheXxlbnwwfHx8fDE3Njc4Njk4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1683260644159-e8423e0fb44f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmb29kJTIwZmxhdGxheXxlbnwwfHx8fDE3Njc4Njk4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "food flatlay"
     }
   ]
